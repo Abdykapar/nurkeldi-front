@@ -1,10 +1,12 @@
 import Image from "next/image";
 import SearchIcon from "./icons/SearchIcon";
 import ProfileIcon from "./icons/ProfileIcon";
+import GreenButton from "./buttons/GreenButton";
+import IconButton from "./buttons/IconButton";
 
 export default function Header() {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between h-[96px]">
       <Image src="/logo.png" alt="Logo" width={160} height={48} />
 
       <ul className="flex items-center justify-center gap-8">
@@ -16,15 +18,15 @@ export default function Header() {
         <li>Контакты</li>
       </ul>
 
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-8">
         <div>Рус</div>
-        <button>
+        <IconButton>
           <SearchIcon />
-        </button>
-        <button>
+        </IconButton>
+        <IconButton>
           <ProfileIcon />
-        </button>
-        <button>Войти</button>
+        </IconButton>
+        <GreenButton label="Войти" />
       </div>
     </div>
   );

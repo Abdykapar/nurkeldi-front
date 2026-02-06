@@ -9,7 +9,7 @@ export default function Header() {
     <div className="flex items-center justify-between h-[96px]">
       <Image src="/logo.png" alt="Logo" width={160} height={48} />
 
-      <ul className="flex items-center justify-center gap-8">
+      <ul className="flex text-white items-center justify-center gap-8">
         <li>О Нас</li>
         <li>Объекты</li>
         <li>Новости</li>
@@ -19,7 +19,7 @@ export default function Header() {
       </ul>
 
       <div className="flex items-center justify-center gap-8">
-        <div>Рус</div>
+        <div className="text-white">Рус</div>
         <IconButton>
           <SearchIcon />
         </IconButton>

@@ -35,7 +35,7 @@ function FeedbackCard({
 
 export default function Feedback() {
   return (
-    <div className="max-w-[1320px] mx-auto mt-[172px]">
+    <div className="max-w-[1320px] mx-auto mt-[172px]" id="feedback">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
         ОТЗЫВЫ
       </h2>

@@ -15,6 +15,7 @@ import Feedback from "./Feedback";
 import FAQ from "./FAQ";
 import Contact from "./Contact";
 import Script from "next/script";
+import Footer from "./Footer";
 
 export default function Main() {
   return (
@@ -103,6 +104,7 @@ export default function Main() {
       <Feedback />
       <FAQ />
       <Contact />
+      <Footer />
     </>
   );
 }

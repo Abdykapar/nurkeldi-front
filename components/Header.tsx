@@ -10,12 +10,24 @@ export default function Header() {
       <Image src="/logo.png" alt="Logo" width={160} height={48} />
 
       <ul className="flex text-white items-center justify-center gap-8">
-        <li>О Нас</li>
-        <li>Объекты</li>
-        <li>Новости</li>
-        <li>Полезное</li>
-        <li>Отзывы</li>
-        <li>Контакты</li>
+        <li>
+          <a href="#about-us">О Нас</a>
+        </li>
+        <li>
+          <a href="#objects">Объекты</a>
+        </li>
+        <li>
+          <a href="#news">Новости</a>
+        </li>
+        <li>
+          <a href="#additional-info">Полезное</a>
+        </li>
+        <li>
+          <a href="#feedback">Отзывы</a>
+        </li>
+        <li>
+          <a href="#contact">Контакты</a>
+        </li>
       </ul>
 
       <div className="flex items-center justify-center gap-8">

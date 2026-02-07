@@ -1,6 +1,4 @@
 import Image from "next/image";
-import React from "react";
-import BlackButton from "./buttons/BlackButton";
 import IconButton from "./buttons/IconButton";
 import LeftCircleArrow from "./icons/LeftCircleArrow";
 import RightCircleArrow from "./icons/RightCircleArrow";

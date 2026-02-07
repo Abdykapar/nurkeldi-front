@@ -11,10 +11,18 @@ import AboutUs from "./AboutUs";
 import Objects from "./Objects";
 import News from "./News";
 import AdditionalInfo from "./AdditionalInfo";
+import Feedback from "./Feedback";
+import FAQ from "./FAQ";
+import Contact from "./Contact";
+import Script from "next/script";
 
 export default function Main() {
   return (
     <>
+      <Script
+        src="https://api-maps.yandex.ru/v3/?apikey=952898bc-4386-4dff-a192-65bbb697050f&lang=en_US"
+        strategy="beforeInteractive"
+      />
       <div className="main-component">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex justify-between flex-col h-screen pb-[104px]">
@@ -92,6 +100,9 @@ export default function Main() {
       <Objects />
       <News />
       <AdditionalInfo />
+      <Feedback />
+      <FAQ />
+      <Contact />
     </>
   );
 }

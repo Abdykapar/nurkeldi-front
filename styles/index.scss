@@ -35,3 +35,14 @@
   align-items: center;
   flex-direction: column;
 }
+
+.additional-info {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-template-areas:
+    "barter faq vacancies gallery"
+    "barter rassrochka rassrochka gallery"
+    "docs docs camera gallery";
+  margin-top: 32px;
+  gap: 1rem;
+}

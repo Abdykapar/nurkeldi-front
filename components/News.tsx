@@ -1,6 +1,9 @@
 import Image from "next/image";
 import React from "react";
 import BlackButton from "./buttons/BlackButton";
+import IconButton from "./buttons/IconButton";
+import LeftCircleArrow from "./icons/LeftCircleArrow";
+import RightCircleArrow from "./icons/RightCircleArrow";
 
 function NewsCard({ title, imageSrc }: { title: string; imageSrc: string }) {
   return (
@@ -34,6 +37,15 @@ export default function News() {
         <NewsCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
         <NewsCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
         <NewsCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
+      </div>
+
+      <div className="mt-8 flex justify-center gap-4">
+        <IconButton>
+          <LeftCircleArrow />
+        </IconButton>
+        <IconButton>
+          <RightCircleArrow />
+        </IconButton>
       </div>
     </div>
   );

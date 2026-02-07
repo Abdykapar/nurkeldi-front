@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
 }
 
 @theme inline {
   --color-red: #e40613;
   --color-black: #2c2c2c;
   --color-green: #2ba81d;
+  --color-gray: #eeeff2;
 }
 
 @media (prefers-color-scheme: dark) {

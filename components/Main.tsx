@@ -10,6 +10,7 @@ import Telegram from "./icons/Telegram";
 import AboutUs from "./AboutUs";
 import Objects from "./Objects";
 import News from "./News";
+import AdditionalInfo from "./AdditionalInfo";
 
 export default function Main() {
   return (
@@ -90,6 +91,7 @@ export default function Main() {
       <AboutUs />
       <Objects />
       <News />
+      <AdditionalInfo />
     </>
   );
 }

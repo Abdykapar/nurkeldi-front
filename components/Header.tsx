@@ -3,6 +3,8 @@ import SearchIcon from "./icons/SearchIcon";
 import ProfileIcon from "./icons/ProfileIcon";
 import GreenButton from "./buttons/GreenButton";
 import IconButton from "./buttons/IconButton";
+import SearchButton from "./SearchButton";
+import LoginIn from "./LoginIn";
 
 export default function Header() {
   return (
@@ -32,13 +34,11 @@ export default function Header() {
 
       <div className="flex items-center justify-center gap-8">
         <div className="text-white">Рус</div>
-        <IconButton>
-          <SearchIcon />
-        </IconButton>
+        <SearchButton />
         <IconButton>
           <ProfileIcon />
         </IconButton>
-        <GreenButton label="Войти" />
+        <LoginIn />
       </div>
     </div>
   );

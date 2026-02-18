@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+}
+
+@theme inline {
+  --color-red: #e40613;
+  --color-black: #2c2c2c;
+  --color-green: #2ba81d;
+  --color-gray: #eeeff2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* --background: #0a0a0a;
+    --foreground: #ededed; */
+  }
+}
+
+@font-face {
+  font-family: Gilroy;
+  src: url("/fonts/Gilroy-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src: url("/fonts/Gilroy-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src: url("/fonts/Gilroy-Bold.ttf");
+  font-weight: 700;
+}
+
+* {
+  font-family: Gilroy;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Gilroy, Arial, Helvetica, sans-serif;
+}

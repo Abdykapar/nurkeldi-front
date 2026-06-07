@@ -16,13 +16,40 @@ import Contact from "./Contact";
 import Footer from "./Footer";
 import RequestCall from "./RequestCall";
 
+const menus = [
+  {
+    name: "О Нас",
+    link: "#about-us"
+  },
+  {
+    name: "Объекты",
+    link: "#objects"
+  },
+  {
+    name: "Новости",
+    link: "#news"
+  },
+  {
+    name: "Полезное",
+    link: "#additional-info"
+  },
+  {
+    name: "Отзывы",
+    link: "#feedback"
+  },
+  {
+    name: "Контакты",
+    link: "#contact"
+  }
+];
+
 export default function Main() {
   return (
     <>
       <div className="main-component">
         <div className="max-w-330 mx-auto">
           <div className="flex justify-between flex-col h-screen pb-26">
-            <Header />
+            <Header menus={menus} />
 
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
               <h1 className="text-white text-5xl font-bold">

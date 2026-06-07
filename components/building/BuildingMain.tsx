@@ -1,0 +1,62 @@
+import React from "react";
+import Header from "../Header";
+import WhiteButton from "../buttons/WhiteButton";
+import BuildingAbout from "./BuildingAbout";
+
+const menus = [
+  {
+    name: "О жилом комплексе",
+    link: "#about-it"
+  },
+  {
+    name: "Преимущество",
+    link: "#advantage"
+  },
+  {
+    name: "Локация",
+    link: "#location"
+  },
+  {
+    name: "Планировки",
+    link: "#plans"
+  },
+  {
+    name: "Отчет",
+    link: "#report"
+  },
+  {
+    name: "Контакт",
+    link: "#contact"
+  }
+];
+
+export default function BuildingMain() {
+  return (
+    <>
+      <div className="main-component">
+        <div className="max-w-330 mx-auto">
+          <div className="flex justify-between flex-col h-screen pb-26">
+            <Header menus={menus} />
+
+            <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
+              <h3 className="text-white text-[32px] font-medium">АЛИНУР 3</h3>
+              <p className="text-white text-lg font-medium mb-8">
+                Опыт, профессионализм и современные технологии в каждом проекте. Мы создаём надёжные и
+                эстетичные объекты, учитывая все ваши пожелания. Гарантируем качество, соблюдение сроков и
+                индивидуальный подход!
+              </p>
+              <div className="flex gap-4">
+                <WhiteButton label="Выбрать квартиру" />
+                <WhiteButton styles="text-(--color-red)!" label="3D TOUR" />
+                <WhiteButton label="Скачать презентацию" />
+                <WhiteButton label="Онлайн камера" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <BuildingAbout />
+    </>
+  );
+}

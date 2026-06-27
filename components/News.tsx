@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
+import { useSwiper } from "swiper/react";
 import IconButton from "./buttons/IconButton";
 import LeftCircleArrow from "./icons/LeftCircleArrow";
 import RightCircleArrow from "./icons/RightCircleArrow";
-import { useSwiper } from "swiper/react";
+import SimpleSlider from "./elements/SimpleSlider";
 
 const newsItems = [
   { title: "ЖК «Город Солнца»", imageSrc: "/about-us.png" },
@@ -16,19 +16,17 @@ const newsItems = [
   { title: "ЖК «Город Солнца»", imageSrc: "/about-us.png" }
 ];
 
-const VISIBLE = 3;
-
-function NewsCard({ title, imageSrc }: { title: string; imageSrc: string }) {
+function NewsCard({ data }: { data: { title: string; imageSrc: string } }) {
   return (
     <div className="rounded-lg overflow-hidden flex flex-col gap-2">
       <Image
-        src={imageSrc}
-        alt={title}
+        src={data.imageSrc}
+        alt={data.title}
         width={429}
         height={265}
         style={{ borderRadius: "8px", objectFit: "cover" }}
       />
-      <p className="text-(--color-black) text-[24px]">{title}</p>
+      <p className="text-(--color-black) text-[24px]">{data.title}</p>
     </div>
   );
 }
@@ -48,12 +46,6 @@ function NextPrevButtons() {
 }
 
 export default function News() {
-  const [index, setIndex] = useState(0);
-  const maxIndex = newsItems.length - VISIBLE;
-
-  const prev = () => setIndex((i) => Math.max(i - 1, 0));
-  const next = () => setIndex((i) => Math.min(i + 1, maxIndex));
-
   return (
     <div className="max-w-[1320px] mx-auto mt-[172px]" id="news">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">НОВОСТИ</h2>
@@ -63,32 +55,13 @@ export default function News() {
         type and scrambled it to make a type specimen book.
       </p>
 
-      <div className="overflow-hidden mt-8">
-        <div
-          className="flex gap-4 transition-transform duration-500 ease-in-out"
-          style={{
-            transform: `translateX(calc(-${index} * (100% / ${VISIBLE} + ${(16 * (VISIBLE - 1)) / VISIBLE}px)))`
-          }}
-        >
-          {newsItems.map((item, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0"
-              style={{ width: `calc((100% - ${(VISIBLE - 1) * 16}px) / ${VISIBLE})` }}
-            >
-              <NewsCard title={item.title} imageSrc={item.imageSrc} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-8 flex justify-center gap-4">
-        <IconButton onClick={prev} disabled={index === 0}>
-          <LeftCircleArrow />
-        </IconButton>
-        <IconButton onClick={next} disabled={index === maxIndex}>
-          <RightCircleArrow />
-        </IconButton>
+      <div className="mt-8">
+        <SimpleSlider
+          slides={newsItems}
+          Content={NewsCard}
+          NextPrevButtons={NextPrevButtons}
+          slidesPerView={3}
+        />
       </div>
     </div>
   );

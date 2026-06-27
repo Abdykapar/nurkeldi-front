@@ -1,9 +1,19 @@
+"use client";
+
 import Image from "next/image";
-import React from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+const blockItems = [
+  { value: "2", label: "Малоэтажных блока" },
+  { value: "2", label: "Малоэтажных блока" },
+  { value: "2", label: "Малоэтажных блока" },
+  { value: "2", label: "Малоэтажных блока" }
+];
 
 export default function BuildingAbout() {
   return (
-    <div className="max-w-330 mx-auto mt-14" id="about-us">
+    <div className="max-w-330 mx-auto" id="about-us">
       <div className="grid grid-cols-2 gap-8 h-236">
         <div className="flex flex-col items-start justify-center gap-4">
           <h2 className="text-(--color-red) text-[32px] font-medium">О ЖИЛОМ КОМПЛЕКСЕ</h2>
@@ -74,8 +84,8 @@ export default function BuildingAbout() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-8 mt-100">
-        <h2 className="text-(--color-red) text-[32px] text-center font-medium">О ЖИЛОМ КОМПЛЕКСЕ</h2>
+      <div className="flex flex-col gap-8 mt-16">
+        <h2 className="text-(--color-red) text-[32px] text-center font-medium">ГЕНЕРАЛЬНЫЙ ПЛАН (БЛОКИ)</h2>
 
         <Image
           src="/general-block.png"
@@ -83,7 +93,40 @@ export default function BuildingAbout() {
           width={1320}
           height={656}
           style={{ objectFit: "cover", borderRadius: "8px" }}
+          className="!h-[656px]"
         />
+      </div>
+
+      <div className="flex flex-col gap-8 mt-16">
+        <h2 className="text-(--color-red) text-[32px] text-center font-medium">АЛИНУР 3 В ЦИФРАХ</h2>
+
+        <Swiper
+          modules={[Autoplay]}
+          spaceBetween={16}
+          slidesPerView={4}
+          loop
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          className="w-full mt-8"
+        >
+          {blockItems.map((item, i) => (
+            <SwiperSlide key={i}>
+              <div className="h-52 relative rounded-lg flex items-center justify-center text-white">
+                <Image
+                  src="/general-block.png"
+                  alt="General block"
+                  fill
+                  className="object-cover rounded-[8px]"
+                />
+                <div className="w-full absolute bottom-0 left-0 right-0 rounded-lg bg-gradient-to-b from-transparent to-black">
+                  <div className="flex flex-col p-4">
+                    <div className="text-[96px] leading-none">{item.value}</div>
+                    <div className="text-[24px]">{item.label}</div>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </div>
   );

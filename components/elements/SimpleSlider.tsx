@@ -1,30 +1,34 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-// Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
 
 export default function SimpleSlider({
   slides,
   NextPrevButtons,
   Content,
-  slidesPerView = 3
+  slidesPerView = 3,
+  autoplayDelay
 }: {
-  slides: { title: string; imageSrc: string }[];
+  slides: any[];
   NextPrevButtons?: React.ComponentType;
   Content: React.ComponentType<{ data: any }>;
   slidesPerView?: number;
+  autoplayDelay?: number;
 }) {
   return (
     <Swiper
       className="w-full"
+      modules={autoplayDelay ? [Autoplay] : []}
       spaceBetween={16}
       slidesPerView={slidesPerView}
-      loop={slides.length > 3}
+      loop={slides.length > slidesPerView}
       watchOverflow
+      autoplay={autoplayDelay ? { delay: autoplayDelay, disableOnInteraction: false } : false}
     >
       {slides.map((slide, index) => (
-        <SwiperSlide key={`${slide.title}-${index}`}>
+        <SwiperSlide key={index}>
           <Content data={slide} />
         </SwiperSlide>
       ))}

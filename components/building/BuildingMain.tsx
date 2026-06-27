@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Header from "../Header";
 import WhiteButton from "../buttons/WhiteButton";
 import BuildingAbout from "./BuildingAbout";
+import BuildingAdvantage from "./BuildingAdvantage";
 
 const menus = [
   {
@@ -57,6 +60,7 @@ export default function BuildingMain() {
       </div>
 
       <BuildingAbout />
+      <BuildingAdvantage />
     </>
   );
 }

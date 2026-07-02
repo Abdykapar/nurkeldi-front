@@ -5,32 +5,41 @@ import Header from "../Header";
 import WhiteButton from "../buttons/WhiteButton";
 import BuildingAbout from "./BuildingAbout";
 import BuildingAdvantage from "./BuildingAdvantage";
+import BuildingLocation from "./BuildingLocation";
+import BuildingGallery from "./BuildingGallery";
+import BuildingFiltering from "./BuildingFiltering";
+import BuildingNearby from "./BuildingNearby";
+import BuildingReport from "./BuildingReport";
+import BuildingDocs from "./BuildingDocs";
+import BuildingMedia from "./BuildingMedia";
+import Footer from "../Footer";
+import Contact from "../Contact";
 
 const menus = [
   {
     name: "О жилом комплексе",
-    link: "#about-it"
+    link: "#about-it",
   },
   {
     name: "Преимущество",
-    link: "#advantage"
+    link: "#advantage",
   },
   {
     name: "Локация",
-    link: "#location"
+    link: "#location",
   },
   {
     name: "Планировки",
-    link: "#plans"
+    link: "#plans",
   },
   {
     name: "Отчет",
-    link: "#report"
+    link: "#report",
   },
   {
     name: "Контакт",
-    link: "#contact"
-  }
+    link: "#contact",
+  },
 ];
 
 export default function BuildingMain() {
@@ -44,8 +53,9 @@ export default function BuildingMain() {
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
               <h3 className="text-white text-[32px] font-medium">АЛИНУР 3</h3>
               <p className="text-white text-lg font-medium mb-8">
-                Опыт, профессионализм и современные технологии в каждом проекте. Мы создаём надёжные и
-                эстетичные объекты, учитывая все ваши пожелания. Гарантируем качество, соблюдение сроков и
+                Опыт, профессионализм и современные технологии в каждом проекте.
+                Мы создаём надёжные и эстетичные объекты, учитывая все ваши
+                пожелания. Гарантируем качество, соблюдение сроков и
                 индивидуальный подход!
               </p>
               <div className="flex gap-4">
@@ -61,6 +71,15 @@ export default function BuildingMain() {
 
       <BuildingAbout />
       <BuildingAdvantage />
+      <BuildingLocation />
+      <BuildingGallery />
+      <BuildingFiltering />
+      <BuildingNearby />
+      <BuildingReport />
+      <BuildingDocs />
+      <BuildingMedia />
+      <Contact />
+      <Footer />
     </>
   );
 }

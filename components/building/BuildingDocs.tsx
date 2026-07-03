@@ -15,13 +15,13 @@ const DOCS = [
   { label: "Красная книга" },
 ];
 
-export default function BuildingDocs() {
+export default function BuildingDocs({ title = "ДОКУМЕНТАЦИИ" }: { title?: string }) {
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
     <section className="max-w-330 mx-auto mt-[80px] mb-[60px]">
       <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">
-        ДОКУМЕНТАЦИИ
+        {title}
       </h2>
 
       <Swiper

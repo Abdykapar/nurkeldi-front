@@ -1,13 +1,21 @@
 import Image from "next/image";
 import React from "react";
+import BackButton from "./buttons/BackButton";
 
-export default function AboutUs() {
+export default function AboutUs({
+  back,
+  title,
+}: {
+  back?: boolean;
+  title?: string;
+}) {
   return (
     <div className="max-w-[1320px] mx-auto mt-[56px]" id="about-us">
+      <div className="relative mb-[-56px]">{back && <BackButton />}</div>
       <div className="grid grid-cols-2 gap-8 h-[944px]">
         <div className="flex flex-col items-start justify-center gap-4">
           <h2 className="text-[var(--color-red)] text-[32px] font-medium">
-            О НАС
+            {title || "О НАС"}
           </h2>
           <Image src="/logo-2.png" alt="About Us" width={240} height={96} />
           <p className="text-[var(--color-black)]">

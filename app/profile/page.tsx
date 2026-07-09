@@ -33,12 +33,12 @@ export default function ProfilePage() {
   return (
     <>
       <div className="header-component">
-        <div className="max-w-[1320px] mx-auto">
+        <div className="max-w-[1320px] mx-auto px-4 md:px-0">
           <Header menus={menus} />
         </div>
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-4 py-10">
+      <div className="max-w-[1320px] mx-auto px-4 md:px-6 py-10">
         {/* Page title */}
         <div className="flex items-center gap-4 mb-8">
           <BackButton />
@@ -48,12 +48,12 @@ export default function ProfilePage() {
         </div>
 
         {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left column */}
           <div className="flex flex-col gap-6">
             <ProfileInfo data={profileData} />
             <ProfileChat />
-            <div className="rounded-xl overflow-hidden">
+            {/* <div className="rounded-xl overflow-hidden">
               <Image
                 src="/general-block.png"
                 alt="Стройка"
@@ -61,7 +61,7 @@ export default function ProfilePage() {
                 height={220}
                 className="w-full object-cover rounded-xl"
               />
-            </div>
+            </div> */}
           </div>
 
           {/* Right column */}

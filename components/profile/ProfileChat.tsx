@@ -37,6 +37,46 @@ const initialMessages: Message[] = [
     isOwn: true,
     avatar: "/customer.png",
   },
+  {
+    id: 3,
+    sender: "Вы",
+    text: "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+    time: "12:53",
+    isOwn: true,
+    avatar: "/customer.png",
+  },
+  {
+    id: 3,
+    sender: "Вы",
+    text: "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+    time: "12:53",
+    isOwn: true,
+    avatar: "/customer.png",
+  },
+  {
+    id: 3,
+    sender: "Вы",
+    text: "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+    time: "12:53",
+    isOwn: true,
+    avatar: "/customer.png",
+  },
+  {
+    id: 3,
+    sender: "Вы",
+    text: "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+    time: "12:53",
+    isOwn: true,
+    avatar: "/customer.png",
+  },
+  {
+    id: 3,
+    sender: "Вы",
+    text: "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+    time: "12:53",
+    isOwn: true,
+    avatar: "/customer.png",
+  },
 ];
 
 export default function ProfileChat() {
@@ -52,7 +92,10 @@ export default function ProfileChat() {
         id: Date.now(),
         sender: "Вы",
         text,
-        time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }),
+        time: new Date().toLocaleTimeString("ru-RU", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
         isOwn: true,
         avatar: "/customer.png",
       },
@@ -68,12 +111,14 @@ export default function ProfileChat() {
       </div>
 
       {/* Messages */}
-      <div className="flex flex-col gap-3 px-4 py-4 max-h-[280px] overflow-y-auto bg-white">
+      <div className="flex flex-col gap-3 px-4 py-4 h-[400px] overflow-y-auto bg-[#EEEFF2]">
         {messages.map((msg) =>
           msg.isOwn ? (
             <div key={msg.id} className="flex items-end gap-2 justify-end">
-              <div className="bg-white border border-gray-200 rounded-2xl rounded-br-none px-3 py-2 max-w-[70%] shadow-sm">
-                <p className="font-semibold text-sm text-gray-900">{msg.sender}</p>
+              <div className="bg-white border border-gray-200 rounded-2xl rounded-br-none px-3 py-2 max-w-[70%]">
+                <p className="font-semibold text-sm text-gray-900">
+                  {msg.sender}
+                </p>
                 <p className="text-sm text-gray-700 mt-0.5">{msg.text}</p>
                 <div className="flex items-center justify-end gap-1 mt-1">
                   <span className="text-[10px] text-gray-400">{msg.time}</span>
@@ -83,9 +128,9 @@ export default function ProfileChat() {
               <Image
                 src={msg.avatar || "/customer.png"}
                 alt={msg.sender}
-                width={36}
-                height={36}
-                className="rounded-full object-cover flex-shrink-0"
+                width={40}
+                height={"40"}
+                className="rounded-full object-cover flex-shrink-0 !h-[40px] w-[40px]"
               />
             </div>
           ) : (
@@ -93,19 +138,21 @@ export default function ProfileChat() {
               <Image
                 src={msg.avatar || "/customer.png"}
                 alt={msg.sender}
-                width={36}
-                height={36}
-                className="rounded-full object-cover flex-shrink-0"
+                width={40}
+                height={"40"}
+                className="rounded-full object-cover flex-shrink-0 !h-[40px] w-[40px]"
               />
-              <div className="bg-gray-50 border border-gray-200 rounded-2xl rounded-bl-none px-3 py-2 max-w-[70%] shadow-sm">
-                <p className="font-semibold text-sm text-gray-900">{msg.sender}</p>
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl rounded-bl-none px-3 py-2 max-w-[70%]">
+                <p className="font-semibold text-sm text-gray-900">
+                  {msg.sender}
+                </p>
                 <p className="text-sm text-gray-700 mt-0.5">{msg.text}</p>
                 <div className="flex items-center justify-end mt-1">
                   <span className="text-[10px] text-gray-400">{msg.time}</span>
                 </div>
               </div>
             </div>
-          )
+          ),
         )}
       </div>
 

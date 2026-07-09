@@ -24,7 +24,7 @@ function FAQCard({ question, answer }: { question: string; answer: string }) {
 
 export default function FAQ() {
   return (
-    <div className="max-w-[1320px] mx-auto mt-[172px]">
+    <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
         FAQ
       </h2>

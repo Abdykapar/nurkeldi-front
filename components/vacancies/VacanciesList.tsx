@@ -20,7 +20,7 @@ const VACANCIES = [
 
 export default function VacanciesList() {
   return (
-    <section className="max-w-[1320px] mx-auto mt-[80px]">
+    <section className="max-w-[1320px] mx-auto mt-[80px] px-4 md:px-0">
       <h2 className="text-center text-[var(--color-red)] text-[28px] font-medium mb-10">
         ВАКАНСИИ
       </h2>

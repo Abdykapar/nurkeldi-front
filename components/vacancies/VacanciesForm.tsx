@@ -5,7 +5,7 @@ import RedButton from "@/components/buttons/RedButton";
 
 export default function VacanciesForm() {
   return (
-    <section className="max-w-[1320px] mx-auto mt-[80px] mb-[80px]">
+    <section className="max-w-[1320px] mx-auto mt-[80px] mb-[80px] px-4 md:px-0">
       <h2 className="text-center text-[var(--color-red)] text-[28px] font-medium mb-10">
         ОТПРАВИТЬ РЕЗЮМЕ
       </h2>

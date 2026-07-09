@@ -17,7 +17,7 @@ const galleryImages: BentoImage[] = [
 
 export default function BuildingGallery() {
   return (
-    <div className="max-w-330 mx-auto" id="gallery">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="gallery">
       <div className="flex justify-center mt-[150px] mb-8">
         <h2 className="text-(--color-red) text-[32px] font-medium">ГАЛЕРЕЯ</h2>
       </div>

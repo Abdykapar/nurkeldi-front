@@ -21,12 +21,12 @@ function ContactCard({
 
 export default function Contact() {
   return (
-    <div className="max-w-[1320px] mx-auto mt-[172px]" id="contact">
+    <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0" id="contact">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
         КОНТАКТЫ
       </h2>
 
-      <div className="grid grid-cols-2 gap-8 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
         <div className="flex flex-col gap-8">
           <ContactCard
             title="Ош адрес:"

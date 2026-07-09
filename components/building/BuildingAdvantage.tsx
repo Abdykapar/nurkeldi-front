@@ -28,7 +28,7 @@ const blockItems = [
 
 export default function BuildingAdvantage() {
   return (
-    <div className="max-w-330 mx-auto " id="about-us">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="about-us">
       <div className="flex justify-center gap-4 mt-[150px]">
         <h2 className="text-(--color-red) text-[32px] font-medium">
           ПРЕИМУЩЕСТВO
@@ -39,7 +39,7 @@ export default function BuildingAdvantage() {
         {blockItems.map((item, index) => (
           <div
             key={index}
-            className="flex flex-col items-center gap-4  p-4 w-[219px]"
+            className="flex flex-col items-center gap-4 p-4 w-[45%] sm:w-[200px] md:w-[219px]"
           >
             {item.icon}
             <span className="text-(--color-black) text-center text-[24px]">

@@ -7,7 +7,7 @@ type Payment = {
   paid: boolean;
 };
 
-const payments: Payment[] = Array.from({ length: 24 }, (_, i) => ({
+const payments: Payment[] = Array.from({ length: 44 }, (_, i) => ({
   id: i,
   date: "Пер. Взн",
   amount: 45000,
@@ -16,31 +16,30 @@ const payments: Payment[] = Array.from({ length: 24 }, (_, i) => ({
 
 export default function ProfilePayments() {
   return (
-    <div className="border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-      <div className="overflow-y-auto max-h-[640px]">
-        <table className="w-full text-sm border-collapse">
-          <thead className="sticky top-0 bg-white z-10">
-            <tr className="border-b border-gray-200">
-              <th className="text-left px-4 py-3 font-semibold text-gray-700">#</th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700">Дата</th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700">Сумма</th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700">Статус</th>
-            </tr>
-          </thead>
-          <tbody>
-            {payments.map((p) => (
-              <tr
-                key={p.id}
-                className={p.paid ? "bg-[#4CAF50] text-white" : "bg-white text-gray-700 border-b border-gray-100"}
-              >
-                <td className="px-4 py-2.5">{p.id}</td>
-                <td className="px-4 py-2.5">{p.date}</td>
-                <td className="px-4 py-2.5">{p.amount.toLocaleString()}</td>
-                <td className="px-4 py-2.5">{p.paid ? "Оплачен" : "Не опл"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="rounded-xl shadow-sm overflow-hidden">
+      {/* Header */}
+      <div className="bg-[#2c2c2c] text-white grid grid-cols-4 px-4 py-3 text-sm font-medium">
+        <span>#</span>
+        <span>Дата</span>
+        <span>Сумма</span>
+        <span>Статус</span>
+      </div>
+
+      {/* Rows */}
+      <div className="flex flex-col gap-1 bg-[#EEEFF2] px-2 py-2 max-h-[900px] overflow-y-auto">
+        {payments.map((p) => (
+          <div
+            key={p.id}
+            className={`grid grid-cols-4 px-4 py-2.5 rounded-lg text-sm ${
+              p.paid ? "bg-[#4CAF50] text-white" : "bg-white text-gray-700"
+            }`}
+          >
+            <span>{p.id}</span>
+            <span>{p.date}</span>
+            <span>{p.amount.toLocaleString()}</span>
+            <span>{p.paid ? "Оплачен" : "Не опл"}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -16,12 +16,12 @@ const MANAGEMENT = [
 export default function AboutManagement() {
   return (
     <section className="mt-[80px] py-[80px] relative">
-      <div className="max-w-[1320px] mx-auto">
+      <div className="max-w-[1320px] mx-auto px-4 md:px-0">
         <h2 className="text-center text-[var(--color-red)] text-[28px] font-medium mb-12">
           УПРАВЛЕНИЕ
         </h2>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MANAGEMENT.map((person, index) => (
             <div
               key={person.name}

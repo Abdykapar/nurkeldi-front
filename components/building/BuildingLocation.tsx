@@ -7,7 +7,7 @@ const mapUrl = `https://2gis.kg/bishkek/search/${encodeURIComponent(
 
 export default function BuildingLocation() {
   return (
-    <div className="max-w-330 mx-auto" id="location">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="location">
       <div className="flex justify-center gap-4 mt-[150px]">
         <h2 className="text-(--color-red) text-[32px] font-medium">ЛОКАЦИЯ</h2>
       </div>

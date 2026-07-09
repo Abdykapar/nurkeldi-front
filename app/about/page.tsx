@@ -28,7 +28,7 @@ export default function AboutPage() {
   return (
     <>
       <div className="header-component">
-        <div className="max-w-330 mx-auto">
+        <div className="max-w-330 mx-auto px-4 md:px-0">
           <div className="pb-26">
             <Header menus={menus} />
           </div>
@@ -37,14 +37,14 @@ export default function AboutPage() {
 
       <AboutUs back={true} />
 
-      <div className="bg-[var(--color-black)] mt-[80px] py-[56px]">
-        <div className="max-w-[1320px] mx-auto flex items-center justify-around">
+      <div className="bg-[var(--color-black)] mt-[80px] py-[56px] px-4 md:px-0">
+        <div className="max-w-[1320px] mx-auto grid grid-cols-2 md:flex md:items-center md:justify-around gap-6 md:gap-0">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col items-center gap-2">
-              <span className="text-white text-[40px] font-medium">
+              <span className="text-white text-[28px] md:text-[40px] font-medium">
                 {s.value}
               </span>
-              <span className="text-gray-400 text-[16px]">{s.label}</span>
+              <span className="text-gray-400 text-sm md:text-[16px] text-center">{s.label}</span>
             </div>
           ))}
         </div>

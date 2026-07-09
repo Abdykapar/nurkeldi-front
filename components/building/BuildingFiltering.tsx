@@ -158,7 +158,7 @@ export default function BuildingFiltering() {
   const handleFilter = () => setPage(1);
 
   return (
-    <div className="max-w-330 mx-auto" id="gallery">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="gallery">
       {/* Title */}
       <div className="flex justify-center mt-[150px] mb-8">
         <h2 className="text-(--color-red) text-[32px] font-medium">
@@ -172,7 +172,7 @@ export default function BuildingFiltering() {
           ФИЛЬТР
         </h3>
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-x-10 gap-y-4 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-x-10 gap-y-4 items-start">
           {/* Rooms */}
           <div>
             <p className="text-sm text-gray-500 mb-2">Комната</p>
@@ -309,7 +309,7 @@ export default function BuildingFiltering() {
           <p className="text-center text-gray-400 py-20">Квартиры не найдены</p>
         ) : (
           <>
-            <div className="grid grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
               {visible.map((apt) => (
                 <ApartmentCard key={apt.id} apt={apt} currency={currency} />
               ))}

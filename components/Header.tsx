@@ -1,15 +1,15 @@
 import Image from "next/image";
-import ProfileIcon from "./icons/ProfileIcon";
-import IconButton from "./buttons/IconButton";
 import SearchButton from "./SearchButton";
 import LoginIn from "./LoginIn";
+import ProfileDropdown from "./ProfileDropdown";
+import MobileNav from "./MobileNav";
 
 export default function Header({ menus }: { menus: { name: string; link: string }[] }) {
   return (
-    <div className="flex items-center justify-between h-24">
-      <Image src="/logo.png" alt="Logo" width={160} height={48} />
+    <div className="flex items-center justify-between h-16 md:h-24 px-4 md:px-0">
+      <Image src="/logo.png" alt="Logo" width={120} height={36} className="md:w-[160px] md:h-[48px]" />
 
-      <ul className="flex text-white items-center justify-center gap-8">
+      <ul className="hidden md:flex text-white items-center justify-center gap-8">
         {menus.map((i) => (
           <li key={i.link}>
             <a href={i.link}>{i.name}</a>
@@ -17,14 +17,14 @@ export default function Header({ menus }: { menus: { name: string; link: string 
         ))}
       </ul>
 
-      <div className="flex items-center justify-center gap-8">
+      <div className="hidden md:flex items-center justify-center gap-8">
         <div className="text-white">Рус</div>
         <SearchButton />
-        <IconButton>
-          <ProfileIcon />
-        </IconButton>
+        <ProfileDropdown />
         <LoginIn />
       </div>
+
+      <MobileNav menus={menus} />
     </div>
   );
 }

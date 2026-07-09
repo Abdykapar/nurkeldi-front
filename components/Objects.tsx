@@ -33,7 +33,7 @@ function ObjectCard({ title, imageSrc }: { title: string; imageSrc: string }) {
 
 export default function Objects() {
   return (
-    <div className="max-w-[1320px] mx-auto mt-[172px]" id="objects">
+    <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0" id="objects">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
         ОБЪЕКТЫ
       </h2>
@@ -44,7 +44,7 @@ export default function Objects() {
         scrambled it to make a type specimen book.
       </p>
 
-      <div className="grid grid-cols-3 gap-x-4 gap-y-8 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 mt-8">
         <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
         <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
         <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />

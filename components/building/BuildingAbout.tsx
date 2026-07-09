@@ -13,8 +13,8 @@ const blockItems = [
 
 export default function BuildingAbout() {
   return (
-    <div className="max-w-330 mx-auto" id="about-us">
-      <div className="grid grid-cols-2 gap-8 h-236 mt-16">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="about-us">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 md:mt-16">
         <div className="flex flex-col items-start justify-center gap-4">
           <h2 className="text-(--color-red) text-[32px] font-medium">
             О ЖИЛОМ КОМПЛЕКСЕ

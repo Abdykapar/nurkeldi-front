@@ -17,7 +17,7 @@ export default function page() {
   return (
     <>
       <div className="header-component">
-        <div className="max-w-330 mx-auto">
+        <div className="max-w-330 mx-auto px-4 md:px-0">
           <div className="pb-26">
             <Header menus={menus} />
           </div>

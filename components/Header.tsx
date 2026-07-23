@@ -3,6 +3,7 @@ import ProfileIcon from "./icons/ProfileIcon";
 import IconButton from "./buttons/IconButton";
 import SearchButton from "./SearchButton";
 import LoginIn from "./LoginIn";
+import LanguageSelector from "./LanguageSelector";
 
 export default function Header({ menus }: { menus: { name: string; link: string }[] }) {
   return (
@@ -18,7 +19,7 @@ export default function Header({ menus }: { menus: { name: string; link: string 
       </ul>
 
       <div className="flex items-center justify-center gap-8">
-        <div className="text-white">Рус</div>
+        <LanguageSelector />
         <SearchButton />
         <IconButton>
           <ProfileIcon />

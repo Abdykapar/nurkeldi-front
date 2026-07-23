@@ -1,10 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Header";
 import WhiteButton from "../buttons/WhiteButton";
 import BuildingAbout from "./BuildingAbout";
 import BuildingAdvantage from "./BuildingAdvantage";
+import { useRouter } from "next/router";
+import { getWebsiteBuildingById } from "@/services/website.service";
 
 const menus = [
   {
@@ -34,6 +36,22 @@ const menus = [
 ];
 
 export default function BuildingMain() {
+  const router = useRouter();
+  const id = router.query.id;
+
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    const fetch = async () => {
+      if (id) {
+        const building = await getWebsiteBuildingById(id as string);
+        setData(building);
+      }
+    };
+
+    fetch();
+  }, []);
+
   return (
     <>
       <div className="main-component">

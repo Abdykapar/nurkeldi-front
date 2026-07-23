@@ -26,3 +26,11 @@
   margin-top: 32px;
   gap: 1rem;
 }
+
+.main-numbers {
+  padding: 0 24px;
+
+  &:not(:last-child) {
+    border-right: 0.5px solid rgba(255, 255, 255, 1);
+  }
+}

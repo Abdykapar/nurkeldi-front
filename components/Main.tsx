@@ -1,5 +1,6 @@
+"use client";
+
 import Header from "./Header";
-import RedButton from "./buttons/RedButton";
 import GrayButton from "./buttons/GrayButton";
 import IconButton from "./buttons/IconButton";
 import Facebook from "./icons/Facebook";
@@ -15,35 +16,70 @@ import FAQ from "./FAQ";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import RequestCall from "./RequestCall";
-
-const menus = [
-  {
-    name: "О Нас",
-    link: "#about-us"
-  },
-  {
-    name: "Объекты",
-    link: "#objects"
-  },
-  {
-    name: "Новости",
-    link: "#news"
-  },
-  {
-    name: "Полезное",
-    link: "#additional-info"
-  },
-  {
-    name: "Отзывы",
-    link: "#feedback"
-  },
-  {
-    name: "Контакты",
-    link: "#contact"
-  }
-];
+import {
+  AboutResponse,
+  getWebsiteAbout,
+  getWebsiteBuildings,
+  getWebsiteHome,
+  getWebsiteNews,
+  HomeResponse
+} from "@/services/website.service";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@mui/material";
 
 export default function Main() {
+  const { t } = useTranslation();
+  const [data, setData] = useState<HomeResponse | null>(null);
+  const [aboutData, setAboutData] = useState<AboutResponse | null>(null);
+  const [buildingData, setBuildingData] = useState(null);
+  const [newsData, setNewsData] = useState(null);
+
+  const menus = [
+    {
+      name: t("header.menu.about"),
+      link: "#about-us"
+    },
+    {
+      name: t("header.menu.objects"),
+      link: "#objects"
+    },
+    {
+      name: t("header.menu.news"),
+      link: "#news"
+    },
+    {
+      name: t("header.menu.additional"),
+      link: "#additional-info"
+    },
+    {
+      name: t("header.menu.feedback"),
+      link: "#feedback"
+    },
+    {
+      name: t("header.menu.contact"),
+      link: "#contact"
+    }
+  ];
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await getWebsiteHome();
+      setData(data);
+
+      const about = await getWebsiteAbout();
+      setAboutData(about);
+
+      const building = await getWebsiteBuildings();
+      setBuildingData(building.results ?? []);
+
+      const news = await getWebsiteNews();
+      setNewsData(news.results ?? []);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <>
       <div className="main-component">
@@ -52,69 +88,58 @@ export default function Main() {
             <Header menus={menus} />
 
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
-              <h1 className="text-white text-5xl font-bold">
-                Надёжное строительство – гарантия вашего комфорта!
-              </h1>
-              <p className="text-white text-lg font-medium mb-8">
-                Опыт, профессионализм и современные технологии в каждом проекте. Мы создаём надёжные и
-                эстетичные объекты, учитывая все ваши пожелания. Гарантируем качество, соблюдение сроков и
-                индивидуальный подход!
-              </p>
+              <h1 className="text-white text-5xl font-bold">{data?.main_text}</h1>
+              <p className="text-white text-lg font-medium mb-8">{data?.main_description}</p>
               <div className="flex gap-4">
                 <RequestCall />
-                <GrayButton label="Объекты" />
+                <GrayButton label={t("hero.objects")} />
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-8">
               <div className="flex items-center gap-8">
                 <div>
-                  <div className="text-white text-lg font-medium">+996 555 555 555</div>
-                  <div className="text-white text-lg font-medium">+996 555 555 555</div>
-                  <div className="text-white text-lg font-medium">+996 555 555 555</div>
+                  {data?.phones.map((ph) => (
+                    <div key={ph} className="text-white text-lg font-medium">
+                      {ph}
+                    </div>
+                  ))}
                 </div>
-                <div className="flex items-center gap-4">
-                  <IconButton>
+                <div className="flex items-center">
+                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.facebook || "#"} target="_blank">
                     <Facebook />
-                  </IconButton>
-                  <IconButton>
+                  </Button>
+                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.instagram || "#"} target="_blank">
                     <Instagram />
-                  </IconButton>
-                  <IconButton>
+                  </Button>
+                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.whatsapp || "#"} target="_blank">
                     <Whatsapp />
-                  </IconButton>
-                  <IconButton>
+                  </Button>
+                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.telegram || "#"} target="_blank">
                     <Telegram />
-                  </IconButton>
+                  </Button>
                 </div>
               </div>
 
-              <div className="flex items-center gap-12">
-                <div className="flex flex-col items-center justify-center gap-2">
-                  <div className="text-white text-4xl font-medium">10+</div>
-                  <div className="text-white">Лет в строительстве</div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-2">
-                  <div className="text-white text-4xl font-medium">6</div>
-                  <div className="text-white">Объектов</div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-2">
-                  <div className="text-white text-4xl font-medium">451+</div>
-                  <div className="text-white">Счастилвый клиентов</div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-2">
-                  <div className="text-white text-4xl font-medium">2</div>
-                  <div className="text-white">Строящийся объекты</div>
-                </div>
+              <div className="flex items-center">
+                {data?.statistics?.map((st) => (
+                  <div
+                    key={st.label}
+                    className="flex flex-col items-center justify-center gap-2 main-numbers"
+                  >
+                    <div className="text-white text-4xl font-medium">{st.number}</div>
+                    <div className="text-white">{st.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <AboutUs />
-      <Objects />
-      <News />
+      <AboutUs data={aboutData} />
+      <Objects data={buildingData} />
+      <News data={newsData ?? []} />
       <AdditionalInfo />
       <Feedback />
       <FAQ />

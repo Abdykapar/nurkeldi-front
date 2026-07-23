@@ -1,0 +1,38 @@
+{
+  "header": {
+    "login": "Log in",
+    "menu": {
+      "about": "About Us",
+      "objects": "Objects",
+      "news": "News",
+      "additional": "Useful",
+      "feedback": "Reviews",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "title": "Reliable construction – the guarantee of your comfort!",
+    "description": "Experience, professionalism and modern technology in every project. We create reliable and aesthetic properties, taking all your wishes into account. We guarantee quality, deadlines and an individual approach!",
+    "objects": "Objects",
+    "orderCall": "Request a call",
+    "stats": {
+      "years": "Years in construction",
+      "objects": "Objects",
+      "happyClients": "Happy clients",
+      "objectsInProgress": "Objects under construction"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  },
+  "login": {
+    "title": "Log in to your account",
+    "email": "E-mail",
+    "emailPlaceholder": "anadearmas@gmail.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Log in",
+    "forgotPassword": "Did you forget your password?",
+    "resetPassword": "Reset your password"
+  }
+}

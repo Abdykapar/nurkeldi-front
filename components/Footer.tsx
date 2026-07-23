@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import IconButton from "./buttons/IconButton";
 import Facebook from "./icons/Facebook";
 import Instagram from "./icons/Instagram";
@@ -7,6 +10,7 @@ import Whatsapp from "./icons/Whatsapp";
 import Telegram from "./icons/Telegram";
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-[var(--color-black)] mt-10 pt-[56px] pb-[23px]">
       <div className="max-w-[1320px] mx-auto text-center text-white">
@@ -15,22 +19,22 @@ export default function Footer() {
 
           <ul className="flex text-white items-center justify-center gap-8">
             <li>
-              <a href="#about-us">О Нас</a>
+              <a href="#about-us">{t("header.menu.about")}</a>
             </li>
             <li>
-              <a href="#objects">Объекты</a>
+              <a href="#objects">{t("header.menu.objects")}</a>
             </li>
             <li>
-              <a href="#news">Новости</a>
+              <a href="#news">{t("header.menu.news")}</a>
             </li>
             <li>
-              <a href="#additional-info">Полезное</a>
+              <a href="#additional-info">{t("header.menu.additional")}</a>
             </li>
             <li>
-              <a href="#feedback">Отзывы</a>
+              <a href="#feedback">{t("header.menu.feedback")}</a>
             </li>
             <li>
-              <a href="#contact">Контакты</a>
+              <a href="#contact">{t("header.menu.contact")}</a>
             </li>
           </ul>
 
@@ -50,7 +54,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center justify-center border-white pt-4 gap-4 text-xs border-t-[0.5px] w-full">
-            All right reserved
+            {t("footer.rights")}
           </div>
         </div>
       </div>

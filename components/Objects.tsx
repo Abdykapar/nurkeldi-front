@@ -1,8 +1,25 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Image from "next/image";
 import React from "react";
 import BlackButton from "./buttons/BlackButton";
 
-function ObjectCard({ title, imageSrc }: { title: string; imageSrc: string }) {
+function ObjectCard({
+  title,
+  imageSrc,
+  city,
+  status,
+  handover,
+  apartments_left,
+  id
+}: {
+  title: string;
+  imageSrc: string;
+  city: string;
+  status: string;
+  handover: string;
+  apartments_left: string;
+  id: string;
+}) {
   return (
     <div className="rounded-lg overflow-hidden flex flex-col gap-2">
       <Image
@@ -15,42 +32,45 @@ function ObjectCard({ title, imageSrc }: { title: string; imageSrc: string }) {
       <h3 className="text-[var(--color-red)] text-[24px]">{title}</h3>
       <div className="grid grid-cols-2 gap-2 text-[var(--color-black)] ">
         {/* <div className="flex justify-between items-center"> */}
-        <p>Город: г. Ош</p>
-        <p>Статус: Завершен</p>
+        <p>Город: {city}</p>
+        <p>Статус: {status}</p>
         {/* </div>
         <div> */}
-        <p>Здача: 2027 первый квартал</p>
-        <p>Квартир осталось: 214</p>
+        <p>Здача: {handover}</p>
+        <p>Квартир осталось: {apartments_left}</p>
         {/* </div> */}
       </div>
 
       <div className="flex justify-start mt-4">
-        <BlackButton label="Подробнее" />
+        <BlackButton href={`/building/${id}`} label="Подробнее" />
       </div>
     </div>
   );
 }
 
-export default function Objects() {
+export default function Objects({ data }: any) {
   return (
     <div className="max-w-[1320px] mx-auto mt-[172px]" id="objects">
-      <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
-        ОБЪЕКТЫ
-      </h2>
-      <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
-        Lorem Ipsum is simply dummy text of the printing and typesetting
-        industry. Lorem Ipsum has been the industry's standard dummy text ever
-        since the 1500s, when an unknown printer took a galley of type and
+      <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">ОБЪЕКТЫ</h2>
+      {/* <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+        industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
         scrambled it to make a type specimen book.
-      </p>
+      </p> */}
 
       <div className="grid grid-cols-3 gap-x-4 gap-y-8 mt-8">
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
-        <ObjectCard title="ЖК «Город Солнца»" imageSrc="/about-us.png" />
+        {data?.map((b: any) => (
+          <ObjectCard
+            id={b.id}
+            key={b.id}
+            title={b.name}
+            imageSrc={b.cover}
+            city={b.city}
+            status={b.status}
+            handover={b.handover}
+            apartments_left={b.apartments_left}
+          />
+        ))}
       </div>
     </div>
   );

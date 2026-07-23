@@ -2,14 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   sassOptions: {},
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "static-maps.yandex.ru",
-      },
-    ],
+  env: {
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL
   },
+  images: {
+    domains: ["nurkeldi-public-asset-bucket.s3.us-west-2.amazonaws.com"]
+  }
 };
 
 export default nextConfig;

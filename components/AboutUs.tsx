@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Image from "next/image";
 import React from "react";
+import BackButton from "./buttons/BackButton";
 
 export default function AboutUs({ data }: any) {
   const firstTwoImages = data?.intro_photos?.slice(0, 2) ?? [];

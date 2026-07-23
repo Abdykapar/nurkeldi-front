@@ -83,8 +83,8 @@ export default function Main() {
   return (
     <>
       <div className="main-component">
-        <div className="max-w-330 mx-auto">
-          <div className="flex justify-between flex-col h-screen pb-26">
+        <div className="max-w-330 mx-auto px-4 md:px-0">
+          <div className="flex justify-between flex-col min-h-screen md:h-screen pb-10 md:pb-26">
             <Header menus={menus} />
 
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
@@ -96,8 +96,8 @@ export default function Main() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-8">
-              <div className="flex items-center gap-8">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mt-8 md:mt-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div>
                   {data?.phones.map((ph) => (
                     <div key={ph} className="text-white text-lg font-medium">

@@ -9,7 +9,7 @@ export default function SimpleSlider({
   NextPrevButtons,
   Content,
   slidesPerView = 3,
-  autoplayDelay
+  autoplayDelay,
 }: {
   slides: any[];
   NextPrevButtons?: React.ComponentType;
@@ -22,7 +22,11 @@ export default function SimpleSlider({
       className="w-full"
       modules={autoplayDelay ? [Autoplay] : []}
       spaceBetween={16}
-      slidesPerView={slidesPerView}
+      slidesPerView={1}
+      breakpoints={{
+        640: { slidesPerView: Math.min(2, slidesPerView) },
+        1024: { slidesPerView },
+      }}
       loop={slides.length > slidesPerView}
       watchOverflow
       autoplay={autoplayDelay ? { delay: autoplayDelay, disableOnInteraction: false } : false}

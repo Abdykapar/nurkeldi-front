@@ -1,0 +1,77 @@
+"use client";
+
+import React from "react";
+
+type ProfileData = {
+  fullName: string;
+  apartment: string;
+  complex: string;
+  address: string;
+  monthlyPayment: number;
+  totalCost: number;
+  monthlyDebt: number;
+  completionDate: string;
+  deliveryDate: string;
+  paymentCode: string;
+  paid: number;
+};
+
+export default function ProfileInfo({ data }: { data: ProfileData }) {
+  const progress = Math.round((data.paid / data.totalCost) * 100);
+
+  const fields = [
+    { label: "ФИО:", value: data.fullName },
+    { label: "кв2:", value: data.apartment },
+    { label: "ЖК:", value: data.complex },
+    { label: "Адрес:", value: data.address },
+    { label: "мес. оплата:", value: data.monthlyPayment.toLocaleString() },
+    { label: "Стоимость:", value: data.totalCost.toLocaleString() },
+    { label: "Долг за месяц:", value: data.monthlyDebt.toLocaleString() },
+    { label: "Завершение:", value: data.completionDate },
+    { label: "Сдача объекта:", value: data.deliveryDate },
+  ];
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Progress bar */}
+      <div className="flex items-center gap-3 text-sm text-gray-600 mb-1">
+        <span>{data.paid.toLocaleString()} {progress}%</span>
+        <div className="flex-1 relative h-2 bg-gray-200 rounded-full">
+          <div
+            className="absolute top-0 left-0 h-2 rounded-full bg-[#4CAF50]"
+            style={{ width: `${progress}%` }}
+          />
+          <div
+            className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#4CAF50] border-2 border-white shadow"
+            style={{ left: `calc(${progress}% - 8px)` }}
+          />
+        </div>
+        <span>{data.totalCost.toLocaleString()} 100%</span>
+      </div>
+
+      {/* Info card */}
+      <div className="border border-gray-200 rounded-xl p-5 shadow-sm">
+        <h3 className="text-[#E8383E] font-semibold text-base mb-4">Информация</h3>
+
+        <div className="grid grid-cols-2 gap-y-3 text-sm">
+          {fields.map((f) => (
+            <React.Fragment key={f.label}>
+              <span className="text-gray-500">{f.label}</span>
+              <span className="font-medium text-gray-900">{f.value}</span>
+            </React.Fragment>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between mt-5">
+          <div className="text-sm text-gray-600">
+            Код оплаты: <span className="font-semibold text-gray-900">{data.paymentCode}</span>
+          </div>
+          <button className="flex items-center gap-2 bg-[#4CAF50] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#43a047] transition-colors">
+            Оплатите через
+            <span className="bg-white text-[#E8383E] font-bold text-xs px-1.5 py-0.5 rounded">К!</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

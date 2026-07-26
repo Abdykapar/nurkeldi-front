@@ -33,6 +33,9 @@
     "passwordPlaceholder": "Сырсөздү киргизиңиз",
     "submit": "Кирүү",
     "forgotPassword": "Сырсөздү унутуп калдыңызбы?",
-    "resetPassword": "Сырсөздү калыбына келтирүү"
-  }
+    "resetPassword": "Сырсөздү калыбына келтирүү",
+    "error": "E-mail же сырсөз туура эмес"
+  },
+  "room": "Кабинет",
+  "logout": "Чыгуу"
 }

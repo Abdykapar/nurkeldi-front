@@ -2,10 +2,31 @@
 
 import { useState, useRef, useEffect } from "react";
 import ProfileIcon from "./icons/ProfileIcon";
+import { useTranslation } from "react-i18next";
+import { logout, LoginUser } from "@/services/auth.service";
 
-export default function ProfileDropdown() {
+export default function ProfileDropdown({
+  user,
+  onLogout
+}: {
+  user: LoginUser;
+  onLogout: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
+
+  const handleLogout = async () => {
+    setOpen(false);
+    try {
+      await logout();
+    } catch {
+      /* ignore - clear local session regardless */
+    }
+    localStorage.removeItem("auth");
+    localStorage.removeItem("user");
+    onLogout();
+  };
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -19,11 +40,9 @@ export default function ProfileDropdown() {
 
   return (
     <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 cursor-pointer"
-      >
+      <button onClick={() => setOpen((v) => !v)} className="flex items-center gap-2 cursor-pointer">
         <ProfileIcon />
+        <span className="hidden md:inline text-white text-sm">{user.first_name}</span>
         <svg
           width={16}
           height={16}
@@ -48,13 +67,13 @@ export default function ProfileDropdown() {
             className="block px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 rounded-xl"
             onClick={() => setOpen(false)}
           >
-            Кабинет
+            {t("room")}
           </a>
           <button
             className="w-full text-left px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 rounded-xl"
-            onClick={() => setOpen(false)}
+            onClick={handleLogout}
           >
-            Выйти
+            {t("logout")}
           </button>
         </div>
       )}

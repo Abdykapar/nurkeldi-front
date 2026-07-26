@@ -33,6 +33,9 @@
     "passwordPlaceholder": "Введите пароль",
     "submit": "Войти",
     "forgotPassword": "Забыли пароль?",
-    "resetPassword": "Восстановить пароль"
-  }
+    "resetPassword": "Восстановить пароль",
+    "error": "Неверный e-mail или пароль"
+  },
+  "room": "Кабинет",
+  "logout": "Выйти"
 }

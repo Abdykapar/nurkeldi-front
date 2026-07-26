@@ -33,6 +33,9 @@
     "passwordPlaceholder": "Enter your password",
     "submit": "Log in",
     "forgotPassword": "Did you forget your password?",
-    "resetPassword": "Reset your password"
-  }
+    "resetPassword": "Reset your password",
+    "error": "Invalid e-mail or password"
+  },
+  "room": "Room",
+  "logout": "Logout"
 }

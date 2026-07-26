@@ -1,8 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Header from "./Header";
 import GrayButton from "./buttons/GrayButton";
-import IconButton from "./buttons/IconButton";
 import Facebook from "./icons/Facebook";
 import Instagram from "./icons/Instagram";
 import Whatsapp from "./icons/Whatsapp";
@@ -12,28 +12,26 @@ import Objects from "./Objects";
 import News from "./News";
 import AdditionalInfo from "./AdditionalInfo";
 import Feedback from "./Feedback";
-import FAQ from "./FAQ";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import RequestCall from "./RequestCall";
-import {
-  AboutResponse,
-  getWebsiteAbout,
-  getWebsiteBuildings,
-  getWebsiteHome,
-  getWebsiteNews,
-  HomeResponse
-} from "@/services/website.service";
-import { useEffect, useState } from "react";
+import { getWebsiteHome, HomeResponse } from "@/services/website.service";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@mui/material";
 
 export default function Main() {
   const { t } = useTranslation();
   const [data, setData] = useState<HomeResponse | null>(null);
-  const [aboutData, setAboutData] = useState<AboutResponse | null>(null);
-  const [buildingData, setBuildingData] = useState(null);
-  const [newsData, setNewsData] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await getWebsiteHome();
+      setData(data);
+    };
+
+    fetchData();
+  }, []);
 
   const menus = [
     {
@@ -62,23 +60,8 @@ export default function Main() {
     }
   ];
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const data = await getWebsiteHome();
-      setData(data);
-
-      const about = await getWebsiteAbout();
-      setAboutData(about);
-
-      const building = await getWebsiteBuildings();
-      setBuildingData(building.results ?? []);
-
-      const news = await getWebsiteNews();
-      setNewsData(news.results ?? []);
-    };
-
-    fetchData();
-  }, []);
+  const newsOnly = useMemo(() => data?.news?.filter((i: any) => !i.source), [data]);
+  const additionalInfo = useMemo(() => data?.news?.filter((i: any) => i.source === "useful"), [data]);
 
   return (
     <>
@@ -137,12 +120,12 @@ export default function Main() {
         </div>
       </div>
 
-      <AboutUs data={aboutData} />
-      <Objects data={buildingData} />
-      <News data={newsData ?? []} />
-      <AdditionalInfo />
-      <Feedback />
-      <FAQ />
+      <AboutUs data={data?.about} />
+      <Objects data={data?.buildings ?? []} />
+      <News data={newsOnly ?? []} />
+      <AdditionalInfo data={additionalInfo ?? []} />
+      <Feedback data={data?.reviews ?? []} />
+      {/* <FAQ /> */}
       <Contact />
       <Footer />
     </>

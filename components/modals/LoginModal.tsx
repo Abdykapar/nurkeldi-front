@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import GreenButton from "../buttons/GreenButton";
 import Input from "../elements/Input";
@@ -7,41 +7,73 @@ import EyeSlash from "../icons/EyeSlash";
 import Sms from "../icons/Sms";
 import TransitionModal from "./TransitionalModal";
 import IconButton from "../buttons/IconButton";
+import { login } from "@/services/auth.service";
+import { AUTH_CHANGED_EVENT } from "../AuthArea";
 
 export default function LoginModal({ open, close }: { open: boolean; close: () => void }) {
   const { t } = useTranslation();
   const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get("email") ?? "");
+    const password = String(formData.get("password") ?? "");
+
+    setLoading(true);
+    setError("");
+    try {
+      const { token, refresh } = await login(email, password);
+      localStorage.setItem("auth", JSON.stringify({ token, refresh }));
+      window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
+      close();
+    } catch {
+      setError(t("login.error"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <TransitionModal open={open} onClose={close}>
-      <div className="rounded min-w-88 flex flex-col px-4 py-6 gap-6 items-center text-[#303651]">
-        <h3 className="text-[24px]">{t("login.title")}</h3>
-        <LabelWrapper label={t("login.email")}>
-          <Input name="email" placeholder={t("login.emailPlaceholder")} Suffix={Sms} />
-        </LabelWrapper>
-        <LabelWrapper label={t("login.password")}>
-          <Input
-            name="password"
-            inputProps={{ type: show ? "text" : "password" }}
-            placeholder={t("login.passwordPlaceholder")}
-            Suffix={() => (
-              <IconButton onClick={() => setShow(!show)}>
-                <EyeSlash />
-              </IconButton>
-            )}
-          />
-        </LabelWrapper>
-        <div className="flex flex-col gap-4 w-full mt-4">
-          <GreenButton
-            label={t("login.submit")}
-            styles="rounded-[8px]! h-[48px] items-center justify-center"
-          />
+      <form onSubmit={handleSubmit}>
+        <div className="rounded min-w-88 flex flex-col px-4 py-6 gap-6 items-center text-[#303651]">
+          <h3 className="text-[24px]">{t("login.title")}</h3>
+          <LabelWrapper label={t("login.email")}>
+            <Input name="email" placeholder={t("login.emailPlaceholder")} Suffix={Sms} />
+          </LabelWrapper>
+          <LabelWrapper label={t("login.password")}>
+            <Input
+              name="password"
+              inputProps={{ type: show ? "text" : "password" }}
+              placeholder={t("login.passwordPlaceholder")}
+              Suffix={() => (
+                <IconButton onClick={() => setShow(!show)}>
+                  <EyeSlash />
+                </IconButton>
+              )}
+            />
+          </LabelWrapper>
 
-          <div className="text-[12px] flex gap-1">
-            {t("login.forgotPassword")}
-            <span className="text-(--color-red)">{t("login.resetPassword")}</span>
+          {error && <p className="text-(--color-red) text-[12px] w-full">{error}</p>}
+
+          <div className="flex flex-col gap-4 w-full mt-4">
+            <GreenButton
+              label={loading ? t("login.submit") + "..." : t("login.submit")}
+              disabled={loading}
+              styles="rounded-[8px]! h-[48px] items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+            />
+
+            <div className="text-[12px] flex gap-1">
+              {t("login.forgotPassword")}
+              <span className="text-(--color-red)">{t("login.resetPassword")}</span>
+            </div>
           </div>
         </div>
-      </div>
+      </form>
     </TransitionModal>
   );
 }

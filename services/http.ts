@@ -60,16 +60,18 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
     } catch {
       /* ignore */
     }
-    if (res.status === 401) {
+
+    if (res.status === 401 && typeof window !== "undefined") {
       console.log("Unauthorized access detected in apiFetch", res, detail);
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("auth");
-        localStorage.removeItem("user");
-        window.location.replace("/login");
-      } else {
-        throw new ApiError(res.status, res.statusText, detail);
-      }
-    } else throw new ApiError(res.status, res.statusText, detail);
+      localStorage.removeItem("auth");
+      localStorage.removeItem("user");
+      window.location.replace("/");
+      // Navigation is async - stop here instead of falling through to res.json() below,
+      // which would throw on the already-consumed body.
+      return new Promise<T>(() => {});
+    }
+
+    throw new ApiError(res.status, res.statusText, detail);
   }
 
   // empty body?

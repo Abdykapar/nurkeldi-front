@@ -7,11 +7,13 @@ import EyeSlash from "../icons/EyeSlash";
 import Sms from "../icons/Sms";
 import TransitionModal from "./TransitionalModal";
 import IconButton from "../buttons/IconButton";
-import { login } from "@/services/auth.service";
-import { AUTH_CHANGED_EVENT } from "../AuthArea";
+import { getCurrentUser, login } from "@/services/auth.service";
+import { useAppDispatch } from "@/store/hooks";
+import { setCredentials, setUser } from "@/store/authSlice";
 
 export default function LoginModal({ open, close }: { open: boolean; close: () => void }) {
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -28,9 +30,11 @@ export default function LoginModal({ open, close }: { open: boolean; close: () =
     try {
       const { token, refresh } = await login(email, password);
       localStorage.setItem("auth", JSON.stringify({ token, refresh }));
-      window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
+      dispatch(setCredentials({ token, refresh }));
+      dispatch(setUser(await getCurrentUser()));
       close();
-    } catch {
+    } catch (err) {
+      console.error("Login failed", err);
       setError(t("login.error"));
     } finally {
       setLoading(false);

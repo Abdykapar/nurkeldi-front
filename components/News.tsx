@@ -8,6 +8,7 @@ import LeftCircleArrow from "./icons/LeftCircleArrow";
 import RightCircleArrow from "./icons/RightCircleArrow";
 import SimpleSlider from "./elements/SimpleSlider";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 function NewsCard({ data }: { data: any }) {
   return (
@@ -41,9 +42,10 @@ function NextPrevButtons() {
 }
 
 export default function News({ data }: any) {
+  const { t } = useTranslation();
   return (
-    <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0" id="news">
-      <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">НОВОСТИ</h2>
+    <div className="max-w-330 mx-auto mt-20 md:mt-43 px-4 md:px-0" id="news">
+      <h2 className="text-(--color-red) text-[32px] font-medium text-center uppercase">{t("news")}</h2>
       {/* <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
         industry&apos;s standard dummy text ever since the 1500s, when an unknown printer took a galley of

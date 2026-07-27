@@ -36,6 +36,16 @@
     "resetPassword": "Восстановить пароль",
     "error": "Неверный e-mail или пароль"
   },
+  "requestCall": {
+    "fullName": "Ваше ФИО",
+    "phone": "Номер телефона",
+    "submit": "Заказать звонок"
+  },
   "room": "Кабинет",
-  "logout": "Выйти"
+  "logout": "Выйти",
+  "objects": "Объекты",
+  "news": "Новости",
+  "additional": "Полезное",
+  "feedback": "Отзывы",
+  "contact": "Контакты"
 }

@@ -8,6 +8,7 @@ import LeftCircleArrow from "./icons/LeftCircleArrow";
 import RightCircleArrow from "./icons/RightCircleArrow";
 import SimpleSlider from "./elements/SimpleSlider";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 function InfoCard({
   title,
@@ -45,9 +46,10 @@ function NextPrevButtons() {
 
 export default function AdditionalInfo({ data: infos }: any) {
   const router = useRouter();
+  const { t } = useTranslation();
   return (
-    <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0" id="additional-info">
-      <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">ПОЛЕЗНОЕ</h2>
+    <div className="max-w-330 mx-auto mt-20 md:mt-43 px-4 md:px-0" id="additional-info">
+      <h2 className="text-(--color-red) text-[32px] font-medium text-center uppercase">{t("additional")}</h2>
 
       <div className="mt-8">
         <SimpleSlider

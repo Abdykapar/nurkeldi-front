@@ -4,17 +4,14 @@ import { useState, useRef, useEffect } from "react";
 import ProfileIcon from "./icons/ProfileIcon";
 import { useTranslation } from "react-i18next";
 import { logout, LoginUser } from "@/services/auth.service";
+import { useAppDispatch } from "@/store/hooks";
+import { clearAuth } from "@/store/authSlice";
 
-export default function ProfileDropdown({
-  user,
-  onLogout
-}: {
-  user: LoginUser;
-  onLogout: () => void;
-}) {
+export default function ProfileDropdown({ user }: { user: LoginUser }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
   const handleLogout = async () => {
     setOpen(false);
@@ -25,7 +22,7 @@ export default function ProfileDropdown({
     }
     localStorage.removeItem("auth");
     localStorage.removeItem("user");
-    onLogout();
+    dispatch(clearAuth());
   };
 
   useEffect(() => {

@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Comment from "./icons/Comment";
 import SimpleSlider from "./elements/SimpleSlider";
+import { useTranslation } from "react-i18next";
 
 function FeedbackCard({ data }: { data: { name: string; avatar: { file: string }; text: string } }) {
   return (
@@ -27,9 +28,10 @@ function FeedbackCard({ data }: { data: { name: string; avatar: { file: string }
 }
 
 export default function Feedback({ data }: any) {
+  const { t } = useTranslation();
   return (
     <div className="max-w-330 mx-auto mt-20 md:mt-43 px-4 md:px-0" id="feedback">
-      <h2 className="text-(--color-red) text-[32px] font-medium text-center">ОТЗЫВЫ</h2>
+      <h2 className="text-(--color-red) text-[32px] font-medium text-center uppercase">{t("feedback")}</h2>
       {/* <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
         industry&apos;s standard dummy text ever since the 1500s, when an unknown printer took a galley of

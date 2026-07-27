@@ -216,7 +216,9 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
               {row.items.map(({ img, flatIdx }, imgIdx) => (
                 <button
                   key={flatIdx}
-                  ref={(el) => { cellRefs.current[flatIdx] = el; }}
+                  ref={(el) => {
+                    cellRefs.current[flatIdx] = el;
+                  }}
                   onClick={() => openLightbox(flatIdx)}
                   className="relative overflow-hidden rounded-2xl group cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white"
                   style={{ flex: row.fractions[imgIdx] }}
@@ -228,7 +230,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
                     fill
                     className={[
                       "object-cover",
-                      reduced ? "" : "transition-transform duration-[400ms] ease-out group-hover:scale-105",
+                      reduced ? "" : "transition-transform duration-400 ease-out group-hover:scale-105"
                     ].join(" ")}
                     priority={flatIdx === 0}
                   />

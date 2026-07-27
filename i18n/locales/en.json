@@ -36,6 +36,16 @@
     "resetPassword": "Reset your password",
     "error": "Invalid e-mail or password"
   },
+  "requestCall": {
+    "fullName": "Your full name",
+    "phone": "Phone number",
+    "submit": "Request a call"
+  },
   "room": "Room",
-  "logout": "Logout"
+  "logout": "Logout",
+  "objects": "Objects",
+  "news": "News",
+  "additional": "Useful",
+  "feedback": "Reviews",
+  "contact": "Contact"
 }

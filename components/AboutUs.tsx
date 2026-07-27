@@ -7,12 +7,12 @@ export default function AboutUs({ data }: any) {
   const firstTwoImages = data?.intro_photos?.slice(0, 2) ?? [];
   const otherImages = data?.intro_photos?.slice(2, 5) ?? [];
   return (
-    <div className="max-w-[1320px] mx-auto mt-[56px]" id="about-us">
+    <div className="max-w-330 mx-auto mt-14" id="about-us">
       <div className="grid grid-cols-2 gap-8">
         <div className="flex flex-col items-start justify-center gap-4">
-          <h2 className="text-[var(--color-red)] text-[32px] font-medium">{data?.main_text}</h2>
+          <h2 className="text-(--color-red) text-[32px] font-medium">{data?.main_text}</h2>
           <Image src="/logo-2.png" alt="About Us" width={240} height={96} />
-          <p className="text-[var(--color-black)]">{data?.description}</p>
+          <p className="text-(--color-black)">{data?.description}</p>
         </div>
 
         <div className="flex gap-4">

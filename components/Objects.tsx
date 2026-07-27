@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React from "react";
 import BlackButton from "./buttons/BlackButton";
+import { useTranslation } from "react-i18next";
 
 function ObjectCard({
   title,
@@ -49,9 +50,10 @@ function ObjectCard({
 }
 
 export default function Objects({ data }: any) {
+  const { t } = useTranslation();
   return (
-    <div className="max-w-[1320px] mx-auto mt-[172px]" id="objects">
-      <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">ОБЪЕКТЫ</h2>
+    <div className="max-w-330 mx-auto mt-43" id="objects">
+      <h2 className="text-(--color-red) text-[32px] font-medium text-center uppercase">{t("objects")}</h2>
       {/* <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
         industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and

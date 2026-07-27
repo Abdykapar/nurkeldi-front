@@ -3,11 +3,14 @@ import SearchButton from "./SearchButton";
 import LanguageSelector from "./LanguageSelector";
 import AuthArea from "./AuthArea";
 import MobileNav from "./MobileNav";
+import Link from "next/link";
 
 export default function Header({ menus }: { menus: { name: string; link: string }[] }) {
   return (
     <div className="flex items-center justify-between h-16 md:h-24 px-4 md:px-0 gap-2">
-      <Image src="/logo.png" alt="Logo" width={120} height={36} className="md:w-[160px] md:h-[48px]" />
+      <Link href="/">
+        <Image src="/logo.png" alt="Logo" width={120} height={36} className="md:w-[160px] md:h-[48px]" />
+      </Link>
 
       <ul className="hidden md:flex text-white items-center justify-center gap-8">
         {menus.map((i) => (

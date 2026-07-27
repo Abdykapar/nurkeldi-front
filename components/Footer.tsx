@@ -1,19 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Image from "next/image";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import IconButton from "./buttons/IconButton";
 import Facebook from "./icons/Facebook";
 import Instagram from "./icons/Instagram";
 import Whatsapp from "./icons/Whatsapp";
 import Telegram from "./icons/Telegram";
+import { Button } from "@mui/material";
 
-export default function Footer() {
+export default function Footer({ data }: any) {
   const { t } = useTranslation();
   return (
-    <footer className="bg-[var(--color-black)] mt-10 pt-[56px] pb-[23px]">
-      <div className="max-w-[1320px] mx-auto text-center text-white">
+    <footer className="bg-(--color-black) mt-10 pt-[56px] pb-[23px]">
+      <div className="max-w-330 mx-auto text-center text-white">
         <div className="flex flex-col gap-[40px] items-center justify-center max-w-[554px] mx-auto">
           <Image src="/logo.png" alt="Nurkeldi Logo" width={160} height={48} />
 
@@ -38,19 +39,19 @@ export default function Footer() {
             </li>
           </ul>
 
-          <div className="flex items-center gap-4">
-            <IconButton>
+          <div className="flex items-center gap-1">
+            <Button sx={{ minWidth: "auto" }} href={data?.socials?.facebook || "#"} target="_blank">
               <Facebook />
-            </IconButton>
-            <IconButton>
+            </Button>
+            <Button sx={{ minWidth: "auto" }} href={data?.socials?.instagram || "#"} target="_blank">
               <Instagram />
-            </IconButton>
-            <IconButton>
+            </Button>
+            <Button sx={{ minWidth: "auto" }} href={data?.socials?.whatsapp || "#"} target="_blank">
               <Whatsapp />
-            </IconButton>
-            <IconButton>
+            </Button>
+            <Button sx={{ minWidth: "auto" }} href={data?.socials?.telegram || "#"} target="_blank">
               <Telegram />
-            </IconButton>
+            </Button>
           </div>
 
           <div className="flex items-center justify-center border-white pt-4 gap-4 text-xs border-t-[0.5px] w-full">

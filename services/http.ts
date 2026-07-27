@@ -1,6 +1,8 @@
 // app/services/http.ts
 import { NOT_NEEDED_TOKEN_LINKS } from "@/utils/constants";
 import { ApiError } from "./errors";
+import { store } from "@/store";
+import { clearAuth } from "@/store/authSlice";
 
 export const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/`;
 
@@ -25,13 +27,8 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
           token = "";
         }
       } else {
-        // Client side - use localStorage
-        try {
-          const auth = localStorage?.getItem("auth");
-          token = auth ? JSON.parse(auth).token : "";
-        } catch {
-          token = "";
-        }
+        // Client side - read from the redux auth store
+        token = store.getState().auth.token ?? "";
       }
     }
   }
@@ -42,8 +39,7 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
   if (!headers.has("Content-Type") && !isFormData) headers.set("Content-Type", "application/json");
 
   const pathname = typeof window !== "undefined" ? window.location.pathname : "";
-  const shouldAttachAuth =
-    token && (pathname ? !NOT_NEEDED_TOKEN_LINKS.some((l) => pathname.startsWith(l)) : true);
+  const shouldAttachAuth = token && !NOT_NEEDED_TOKEN_LINKS.includes(pathname);
 
   if (shouldAttachAuth) headers.set("Authorization", `Bearer ${token}`);
 
@@ -63,9 +59,10 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
 
     if (res.status === 401 && typeof window !== "undefined") {
       console.log("Unauthorized access detected in apiFetch", res, detail);
-      localStorage.removeItem("auth");
-      localStorage.removeItem("user");
-      window.location.replace("/");
+      // localStorage.removeItem("auth");
+      // localStorage.removeItem("user");
+      // store.dispatch(clearAuth());
+      // window.location.replace("/");
       // Navigation is async - stop here instead of falling through to res.json() below,
       // which would throw on the already-consumed body.
       return new Promise<T>(() => {});
@@ -77,5 +74,8 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
   // empty body?
   if (res.status === 204) return undefined as unknown as T;
 
-  return (await res.json()) as T;
+  const text = await res.text();
+  if (!text) return undefined as unknown as T;
+
+  return JSON.parse(text) as T;
 }

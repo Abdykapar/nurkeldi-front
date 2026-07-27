@@ -19,6 +19,15 @@ import { getWebsiteHome, HomeResponse } from "@/services/website.service";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@mui/material";
+import RedButton from "./buttons/RedButton";
+import LoginIn from "./LoginIn";
+import { useAppSelector } from "@/store/hooks";
+
+function LoginButton() {
+  const user = useAppSelector((state) => state.auth.user);
+
+  return user ? null : <LoginIn />;
+}
 
 export default function Main() {
   const { t } = useTranslation();
@@ -74,8 +83,9 @@ export default function Main() {
               <h1 className="text-white text-5xl font-bold">{data?.main_text}</h1>
               <p className="text-white text-lg font-medium mb-8">{data?.main_description}</p>
               <div className="flex gap-4">
-                <RequestCall />
-                <GrayButton label={t("hero.objects")} />
+                {/* <RequestCall /> */}
+                {/* <RedButton label={t("header.login")} /> */}
+                <LoginButton />
               </div>
             </div>
 
@@ -127,7 +137,7 @@ export default function Main() {
       <Feedback data={data?.reviews ?? []} />
       {/* <FAQ /> */}
       <Contact />
-      <Footer />
+      <Footer data={data} />
     </>
   );
 }

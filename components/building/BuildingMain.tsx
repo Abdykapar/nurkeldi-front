@@ -5,7 +5,7 @@ import Header from "../Header";
 import WhiteButton from "../buttons/WhiteButton";
 import BuildingAbout from "./BuildingAbout";
 import BuildingAdvantage from "./BuildingAdvantage";
-import { useRouter } from "next/router";
+import { useParams } from "next/navigation";
 import { getWebsiteBuildingById } from "@/services/website.service";
 import BuildingLocation from "./BuildingLocation";
 import BuildingGallery from "./BuildingGallery";
@@ -45,21 +45,20 @@ const menus = [
 ];
 
 export default function BuildingMain() {
-  const router = useRouter();
-  const id = router.query.id;
+  const { id } = useParams<{ id: string }>();
 
   const [data, setData] = useState(null);
 
   useEffect(() => {
     const fetch = async () => {
       if (id) {
-        const building = await getWebsiteBuildingById(id as string);
+        const building = await getWebsiteBuildingById(id);
         setData(building);
       }
     };
 
     fetch();
-  }, []);
+  }, [id]);
 
   return (
     <>

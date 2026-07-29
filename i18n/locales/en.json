@@ -41,6 +41,104 @@
     "phone": "Phone number",
     "submit": "Request a call"
   },
+  "building": {
+    "menu": {
+      "about": "About the complex",
+      "advantage": "Advantages",
+      "location": "Location",
+      "plans": "Floor plans",
+      "report": "Report",
+      "contact": "Contact"
+    },
+    "chooseApartment": "Choose an apartment",
+    "tour3d": "3D TOUR",
+    "documents": "Documents",
+    "about": {
+      "title": "ABOUT THE COMPLEX",
+      "imageAlt": "About the complex",
+      "masterPlanTitle": "MASTER PLAN (BLOCKS)",
+      "masterPlanAlt": "Master plan"
+    },
+    "advantage": {
+      "title": "ADVANTAGES",
+      "items": {
+        "closed_yard": "Closed yard",
+        "playground": "Playground",
+        "sports_ground": "Sports ground",
+        "soundproofing": "Soundproofing",
+        "access_control_security_system": "Access control and security system",
+        "underground_parking": "Underground parking",
+        "high_speed_elevator": "High-speed elevator",
+        "gasification": "Gasification"
+      }
+    },
+    "location": {
+      "title": "LOCATION",
+      "mapTitle": "2GIS map {{title}}"
+    },
+    "gallery": {
+      "title": "GALLERY"
+    },
+    "filtering": {
+      "title": "CHOOSE AN APARTMENT",
+      "filterLabel": "FILTER",
+      "room": "Room",
+      "all": "All",
+      "block": "Block",
+      "price": "Price",
+      "upTo": "Up to {{price}}",
+      "som": "Som",
+      "dollar": "Dollar",
+      "totalApartments": "{{count}} apartments total",
+      "clear": "Clear",
+      "search": "Search",
+      "apartmentsCount": "{{count}} apartments",
+      "notFound": "No apartments found",
+      "planAlt": "apartment plan {{index}}",
+      "details": "Details",
+      "view360": "360 view",
+      "rooms": {
+        "1": "1-room",
+        "2": "2-room",
+        "3": "3-room",
+        "4": "4-room"
+      },
+      "blocks": {
+        "a": "Block A",
+        "b": "Block B",
+        "v": "Block V"
+      },
+      "blockShort": {
+        "a": "A",
+        "b": "B",
+        "v": "V"
+      },
+      "card": {
+        "room": "Room:",
+        "area": "Area, m²:",
+        "floor": "Floor:",
+        "floorSuffix": "floor",
+        "entrance": "Entrance:",
+        "block": "Block:",
+        "price": "Price:"
+      }
+    },
+    "nearby": {
+      "title": "WHAT'S NEARBY?"
+    },
+    "report": {
+      "title": "CONSTRUCTION REPORT",
+      "alt": "Report {{date}}"
+    },
+    "docs": {
+      "title": "DOCUMENTS"
+    },
+    "media": {
+      "title": "MEDIA",
+      "itemTitle": "Media {{index}}",
+      "watchVideo": "Watch video {{index}}"
+    }
+  },
   "room": "Room",
   "logout": "Logout",
   "objects": "Objects",

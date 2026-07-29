@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Button from "@mui/material/Button";
 import Slider from "@mui/material/Slider";
@@ -8,29 +9,13 @@ import Pagination from "@mui/material/Pagination";
 import { styled } from "@mui/material/styles";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination as SwiperPagination } from "swiper/modules";
+import { useTranslation } from "react-i18next";
+import { apartmentsList, ApartmentInterface, apartmentsFilterOptions } from "@/services/apartment.service";
 
 /* ─── Styled buttons ─────────────────────────────────────────────────────── */
 
 const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
-  minWidth: 0,
-  width: 40,
-  height: 40,
-  borderRadius: "50%",
-  padding: 0,
-  border: `1.5px solid ${active ? "#E31E24" : "#ccc"}`,
-  color: active ? "#E31E24" : "#333",
-  backgroundColor: "transparent",
-  fontWeight: 500,
-  fontSize: 14,
-  "&:hover": {
-    borderColor: "#E31E24",
-    color: "#E31E24",
-    backgroundColor: "transparent",
-  },
-}));
-
-const StudioBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
-  minWidth: 0,
+  minWidth: 56,
   height: 40,
   borderRadius: 20,
   padding: "0 16px",
@@ -39,12 +24,11 @@ const StudioBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
   backgroundColor: "transparent",
   fontWeight: 500,
   fontSize: 14,
-  textTransform: "none",
   "&:hover": {
     borderColor: "#E31E24",
     color: "#E31E24",
-    backgroundColor: "transparent",
-  },
+    backgroundColor: "transparent"
+  }
 }));
 
 const CurrencyBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
@@ -59,93 +43,72 @@ const CurrencyBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
   textTransform: "none",
   "&:hover": {
     backgroundColor: active ? "#c9191f" : "#f5f5f5",
-    border: active ? "none" : "1.5px solid #E31E24",
-  },
+    border: active ? "none" : "1.5px solid #E31E24"
+  }
 }));
 
-/* ─── Mock data ──────────────────────────────────────────────────────────── */
+/* ─── Constants ──────────────────────────────────────────────────────────── */
 
-type Apartment = {
-  id: number;
-  rooms: string;
-  area: number;
-  floor: number;
-  entrance: number;
-  block: string;
-  priceSom: number;
-  priceDollar: number;
-  images: string[];
-};
-
-const ALL_APARTMENTS: Apartment[] = Array.from({ length: 46 }, (_, i) => ({
-  id: i + 1,
-  rooms: i % 4 === 3 ? "studio" : String((i % 4) + 1),
-  area: [42, 56, 68, 85][i % 4],
-  floor: (i % 16) + 1,
-  entrance: (i % 3) + 1,
-  block: ["a", "b", "v"][i % 3],
-  priceSom: [1_200_000, 1_500_000, 1_800_000, 2_100_000][i % 4],
-  priceDollar: [14_000, 17_600, 21_200, 24_700][i % 4],
-  images: Array(5).fill("/general-block.png"),
-}));
-
-const BLOCK_LABEL: Record<string, string> = {
-  a: "А блок",
-  b: "Б блок",
-  v: "В блок",
-};
-const ROOM_LABEL: Record<string, string> = {
-  "1": "1 комнатная",
-  "2": "2 комнатная",
-  "3": "3 комнатная",
-  "4": "4 комнатная",
-  studio: "Студия",
-};
+// Backend only stores price in сом — dollar amounts are a display-only
+// conversion using this fixed approximate rate (no live exchange data).
+const SOM_TO_USD_RATE = 85;
 
 const PER_PAGE = 8;
 const MAX_PRICE = 5_000_000;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
-export default function BuildingFiltering() {
+export default function BuildingFiltering({ buildingId }: { buildingId?: string }) {
+  const { t } = useTranslation();
   const [rooms, setRooms] = useState<string>("all");
   const [block, setBlock] = useState<string>("all");
   const [price, setPrice] = useState<number>(2_000_000);
   const [currency, setCurrency] = useState<"som" | "dollar">("som");
   const [page, setPage] = useState(1);
+  const [filterOptions, setFilterOptions] = useState<any>(null);
+  const [apartments, setApartments] = useState<ApartmentInterface[]>([]);
 
   const roomOptions = [
-    { label: "Все", value: "all" },
+    { label: t("building.filtering.all"), value: "all" },
     { label: "1", value: "1" },
     { label: "2", value: "2" },
     { label: "3", value: "3" },
-    { label: "4", value: "4" },
+    { label: "4", value: "4" }
   ];
 
   const blockOptions = [
-    { label: "Все", value: "all" },
-    { label: "А", value: "a" },
-    { label: "Б", value: "b" },
-    { label: "В", value: "v" },
+    { label: t("building.filtering.all"), value: "all" },
+    { label: t("building.filtering.blockShort.a"), value: "a" },
+    { label: t("building.filtering.blockShort.b"), value: "b" },
+    { label: t("building.filtering.blockShort.v"), value: "v" }
   ];
 
   const formatPrice = (val: number) => val.toLocaleString("ru-RU");
 
-  const filtered = useMemo(() => {
-    return ALL_APARTMENTS.filter((apt) => {
-      if (rooms !== "all" && apt.rooms !== rooms) return false;
-      if (block !== "all" && apt.block !== block) return false;
-      if (apt.priceSom > price) return false;
-      return true;
+  useEffect(() => {
+    if (!buildingId) return;
+    apartmentsList({
+      building: buildingId,
+      room: rooms !== "all" ? Number(rooms) : undefined,
+      block: block !== "all" ? block : undefined,
+      limit: 200,
+      offset: 0
+    }).then((res) => {
+      setApartments(res.results);
+      setPage(1);
     });
-  }, [rooms, block, price]);
+    apartmentsFilterOptions({ data_source: buildingId }).then((res) => {
+      setFilterOptions(res);
+    });
+  }, [buildingId, rooms, block]);
+
+  const filtered = useMemo(() => {
+    return apartments.filter((apt) => apt.price <= price);
+  }, [apartments, price]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice(
-    (currentPage - 1) * PER_PAGE,
-    currentPage * PER_PAGE,
-  );
+  const visible = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   const handleClear = () => {
     setRooms("all");
@@ -158,24 +121,22 @@ export default function BuildingFiltering() {
   const handleFilter = () => setPage(1);
 
   return (
-    <div className="max-w-330 mx-auto px-4 md:px-0" id="gallery">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="rooms">
       {/* Title */}
-      <div className="flex justify-center mt-[150px] mb-8">
-        <h2 className="text-(--color-red) text-[32px] font-medium">
-          ВЫБОР КВАРТИРЫ
-        </h2>
+      <div className="flex justify-center mt-37.5 mb-8">
+        <h2 className="text-(--color-red) text-[32px] font-medium">{t("building.filtering.title")}</h2>
       </div>
 
       {/* Filter box */}
       <div className="border border-gray-200 rounded-2xl px-8 py-6 bg-[#EEEFF2]">
         <h3 className="text-center text-[18px] font-medium mb-5 tracking-widest">
-          ФИЛЬТР
+          {t("building.filtering.filterLabel")}
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-x-10 gap-y-4 items-start">
           {/* Rooms */}
           <div>
-            <p className="text-sm text-gray-500 mb-2">Комната</p>
+            <p className="text-sm text-gray-500 mb-2">{t("building.filtering.room")}</p>
             <div className="flex gap-2 items-center flex-wrap">
               {roomOptions.map((opt) => (
                 <FilterBtn
@@ -187,19 +148,12 @@ export default function BuildingFiltering() {
                   {opt.label}
                 </FilterBtn>
               ))}
-              <StudioBtn
-                active={rooms === "studio"}
-                onClick={() => setRooms("studio")}
-                disableRipple
-              >
-                Студия
-              </StudioBtn>
             </div>
           </div>
 
           {/* Block */}
           <div>
-            <p className="text-sm text-gray-500 mb-2">Блок</p>
+            <p className="text-sm text-gray-500 mb-2">{t("building.filtering.block")}</p>
             <div className="flex gap-2 items-center">
               {blockOptions.map((opt) => (
                 <FilterBtn
@@ -217,8 +171,10 @@ export default function BuildingFiltering() {
           {/* Price */}
           <div>
             <div className="flex justify-between items-center mb-1">
-              <p className="text-sm text-gray-500">Цена</p>
-              <p className="text-sm font-medium">До {formatPrice(price)}</p>
+              <p className="text-sm text-gray-500">{t("building.filtering.price")}</p>
+              <p className="text-sm font-medium">
+                {t("building.filtering.upTo", { price: formatPrice(price) })}
+              </p>
             </div>
             <Slider
               value={price}
@@ -232,26 +188,18 @@ export default function BuildingFiltering() {
                   width: 18,
                   height: 18,
                   "&:hover, &.Mui-focusVisible": {
-                    boxShadow: "0 0 0 8px rgba(227,30,36,0.16)",
-                  },
+                    boxShadow: "0 0 0 8px rgba(227,30,36,0.16)"
+                  }
                 },
-                "& .MuiSlider-rail": { opacity: 0.3 },
+                "& .MuiSlider-rail": { opacity: 0.3 }
               }}
             />
             <div className="flex gap-2 mt-2">
-              <CurrencyBtn
-                active={currency === "som"}
-                onClick={() => setCurrency("som")}
-                disableRipple
-              >
-                Сом
+              <CurrencyBtn active={currency === "som"} onClick={() => setCurrency("som")} disableRipple>
+                {t("building.filtering.som")}
               </CurrencyBtn>
-              <CurrencyBtn
-                active={currency === "dollar"}
-                onClick={() => setCurrency("dollar")}
-                disableRipple
-              >
-                Доллар
+              <CurrencyBtn active={currency === "dollar"} onClick={() => setCurrency("dollar")} disableRipple>
+                {t("building.filtering.dollar")}
               </CurrencyBtn>
             </div>
           </div>
@@ -260,7 +208,7 @@ export default function BuildingFiltering() {
         {/* Footer */}
         <div className="flex items-center justify-between mt-6">
           <p className="text-sm text-gray-500">
-            Всего {filtered.length} квартир
+            {t("building.filtering.totalApartments", { count: filtered.length })}
           </p>
           <div className="flex gap-3">
             <Button
@@ -274,10 +222,10 @@ export default function BuildingFiltering() {
                 paddingX: 4,
                 textTransform: "none",
                 fontWeight: 500,
-                "&:hover": { backgroundColor: "#333" },
+                "&:hover": { backgroundColor: "#333" }
               }}
             >
-              Очистить
+              {t("building.filtering.clear")}
             </Button>
             <Button
               variant="contained"
@@ -290,10 +238,10 @@ export default function BuildingFiltering() {
                 paddingX: 4,
                 textTransform: "none",
                 fontWeight: 500,
-                "&:hover": { backgroundColor: "#c9191f" },
+                "&:hover": { backgroundColor: "#c9191f" }
               }}
             >
-              Искать
+              {t("building.filtering.search")}
             </Button>
           </div>
         </div>
@@ -302,11 +250,11 @@ export default function BuildingFiltering() {
       {/* Listing */}
       <div className="mt-10">
         <p className="text-center text-sm text-gray-500 mb-6">
-          {filtered.length} квартир
+          {t("building.filtering.apartmentsCount", { count: filtered.length })}
         </p>
 
         {filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-20">Квартиры не найдены</p>
+          <p className="text-center text-gray-400 py-20">{t("building.filtering.notFound")}</p>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
@@ -324,17 +272,17 @@ export default function BuildingFiltering() {
                   sx={{
                     "& .MuiPaginationItem-root": {
                       color: "#333",
-                      fontSize: 15,
+                      fontSize: 15
                     },
                     "& .MuiPaginationItem-root.Mui-selected": {
                       backgroundColor: "transparent",
                       color: "#E31E24",
-                      fontWeight: 700,
+                      fontWeight: 700
                     },
                     "& .MuiPaginationItem-root:hover": {
                       backgroundColor: "transparent",
-                      color: "#E31E24",
-                    },
+                      color: "#E31E24"
+                    }
                   }}
                   hidePrevButton
                   hideNextButton
@@ -351,14 +299,14 @@ export default function BuildingFiltering() {
 
 /* ─── Apartment card ─────────────────────────────────────────────────────── */
 
-function ApartmentCard({
-  apt,
-  currency,
-}: {
-  apt: Apartment;
-  currency: "som" | "dollar";
-}) {
+function ApartmentCard({ apt, currency }: { apt: ApartmentInterface; currency: "som" | "dollar" }) {
+  const { t } = useTranslation();
   const formatNum = (n: number) => n.toLocaleString("ru-RU");
+  const images = apt.photo?.file ? [apt.photo.file] : ["/general-block.png"];
+  const priceSom = apt.price;
+  const priceDollar = Math.round(apt.price / SOM_TO_USD_RATE);
+  const roomLabel = t(`building.filtering.rooms.${apt.room}`, { defaultValue: String(apt.room) });
+  const blockLabel = t(`building.filtering.blocks.${apt.block}`, { defaultValue: apt.block });
 
   return (
     <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col bg-[#EEEFF2]">
@@ -367,15 +315,15 @@ function ApartmentCard({
         <Swiper
           modules={[SwiperPagination]}
           pagination={{ clickable: true }}
-          loop={apt.images.length > 1}
+          loop={images.length > 1}
           className="h-full"
         >
-          {apt.images.map((src, i) => (
+          {images.map((src, i) => (
             <SwiperSlide key={i}>
               <div className="relative w-full h-full">
                 <Image
                   src={src}
-                  alt={`план квартиры ${i + 1}`}
+                  alt={t("building.filtering.planAlt", { index: i + 1 })}
                   fill
                   className="object-contain p-2"
                 />
@@ -387,17 +335,20 @@ function ApartmentCard({
 
       {/* Details */}
       <div className="px-4 pt-3 pb-2 space-y-1 text-sm flex-1 bg-[#EEEFF2]">
-        <Row label="Комната:" value={ROOM_LABEL[apt.rooms] ?? apt.rooms} />
-        <Row label="кв2м:" value={String(apt.area)} />
-        <Row label="Этаж:" value={`${apt.floor} этаж`} />
-        <Row label="Подъезд:" value={String(apt.entrance)} />
-        <Row label="Блок:" value={BLOCK_LABEL[apt.block]} />
+        <Row label={t("building.filtering.card.room")} value={roomLabel} />
+        <Row label={t("building.filtering.card.area")} value={String(apt.area)} />
+        <Row
+          label={t("building.filtering.card.floor")}
+          value={`${apt.floor} ${t("building.filtering.card.floorSuffix")}`}
+        />
+        <Row label={t("building.filtering.card.entrance")} value={String(apt.entrance)} />
+        <Row label={t("building.filtering.card.block")} value={blockLabel} />
         <div className="flex gap-1 pt-1">
-          <span className="text-gray-500">Цена:</span>
+          <span className="text-gray-500">{t("building.filtering.card.price")}</span>
           <span className="text-[#E31E24] font-medium">
             {currency === "som"
-              ? `${formatNum(apt.priceSom)} (${formatNum(apt.priceDollar)}$)`
-              : `$${formatNum(apt.priceDollar)} (${formatNum(apt.priceSom)})`}
+              ? `${formatNum(priceSom)} (${formatNum(priceDollar)}$)`
+              : `$${formatNum(priceDollar)} (${formatNum(priceSom)})`}
           </span>
         </div>
       </div>
@@ -417,23 +368,16 @@ function ApartmentCard({
             textTransform: "none",
             fontWeight: 500,
             boxShadow: "none",
-            "&:hover": { backgroundColor: "#333", boxShadow: "none" },
+            "&:hover": { backgroundColor: "#333", boxShadow: "none" }
           }}
         >
-          Подробнее
+          {t("building.filtering.details")}
         </Button>
         <button
           className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:border-[#E31E24] hover:text-[#E31E24] transition-colors"
-          aria-label="360 view"
+          aria-label={t("building.filtering.view360")}
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
             <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>

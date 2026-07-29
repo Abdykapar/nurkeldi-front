@@ -1,27 +1,24 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
+import { useTranslation } from "react-i18next";
 
-const REPORTS = [
-  { date: "12.05.2025", image: "/general-block.png" },
-  { date: "12.05.2025", image: "/general-block.png" },
-  { date: "12.05.2025", image: "/general-block.png" },
-  { date: "12.05.2025", image: "/general-block.png" },
-  { date: "28.04.2025", image: "/general-block.png" },
-  { date: "28.04.2025", image: "/general-block.png" },
-];
-
-export default function BuildingReport() {
+export default function BuildingReport({ data }: any) {
+  const { t } = useTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
 
+  const items = useMemo(
+    () => data?.construction_reports?.map((n: any) => ({ date: n.title, image: n.photo?.file })) ?? [],
+    [data]
+  );
+
   return (
-    <section className="max-w-330 mx-auto mt-[80px] mb-[100px]" id="report">
-      <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">
-        ОТЧЕТ СТРОИТЕЛЬСТВО
-      </h2>
+    <section className="max-w-330 mx-auto mt-20 mb-25" id="report">
+      <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">{t("building.report.title")}</h2>
 
       <Swiper
         onSwiper={(s) => (swiperRef.current = s)}
@@ -30,16 +27,16 @@ export default function BuildingReport() {
         breakpoints={{
           0: { slidesPerView: 1 },
           640: { slidesPerView: 2 },
-          1024: { slidesPerView: 4 },
+          1024: { slidesPerView: 4 }
         }}
       >
-        {REPORTS.map((item, i) => (
+        {items.map((item: any, i: number) => (
           <SwiperSlide key={i}>
             <div>
-              <div className="relative w-full h-[160px] rounded-xl overflow-hidden">
+              <div className="relative w-full h-40 rounded-xl overflow-hidden">
                 <Image
                   src={item.image}
-                  alt={`Отчет ${item.date}`}
+                  alt={t("building.report.alt", { date: item.date })}
                   fill
                   className="object-cover"
                 />

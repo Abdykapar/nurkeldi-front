@@ -1,27 +1,24 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
+import { useTranslation } from "react-i18next";
 
-const ITEMS = [
-  { label: "Школа им Куренкеева 100 м", image: "/about-us.png" },
-  { label: "Азия маркет 50 м", image: "/about-us.png" },
-  { label: "ЦОН 300 м", image: "/about-us.png" },
-  { label: "Супермаркет Ала Арча 500 м", image: "/about-us.png" },
-  { label: "Парк Ататюрк 200 м", image: "/about-us.png" },
-  { label: "Больница 400 м", image: "/about-us.png" },
-];
-
-export default function BuildingNearby() {
+export default function BuildingNearby({ data }: any) {
+  const { t } = useTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
 
+  const items = useMemo(
+    () => data?.nearby?.map((n: any) => ({ label: n.title, image: n.photo?.file })) ?? [],
+    [data]
+  );
+
   return (
-    <section className="max-w-330 mx-auto mt-[100px] mb-[60px]">
-      <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">
-        ЧТО РЯДОМ?
-      </h2>
+    <section className="max-w-330 mx-auto mt-25 mb-15">
+      <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">{t("building.nearby.title")}</h2>
 
       <Swiper
         onSwiper={(s) => (swiperRef.current = s)}
@@ -30,19 +27,14 @@ export default function BuildingNearby() {
         breakpoints={{
           0: { slidesPerView: 1 },
           640: { slidesPerView: 2 },
-          1024: { slidesPerView: 4 },
+          1024: { slidesPerView: 4 }
         }}
       >
-        {ITEMS.map((item, i) => (
+        {items.map((item: any, i: number) => (
           <SwiperSlide key={i}>
             <div>
-              <div className="relative w-full h-[160px] rounded-xl overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.label}
-                  fill
-                  className="object-cover"
-                />
+              <div className="relative w-full h-40 rounded-xl overflow-hidden">
+                <Image src={item.image} alt={item.label} fill className="object-cover" />
               </div>
               <p className="mt-2 text-sm text-gray-700">{item.label}</p>
             </div>

@@ -9,33 +9,34 @@ import Instagram from "./icons/Instagram";
 import Whatsapp from "./icons/Whatsapp";
 import Telegram from "./icons/Telegram";
 import { Button } from "@mui/material";
+import Link from "next/link";
 
 export default function Footer({ data }: any) {
   const { t } = useTranslation();
   return (
-    <footer className="bg-(--color-black) mt-10 pt-[56px] pb-[23px]">
+    <footer className="bg-(--color-black) mt-10 pt-14 pb-5.75">
       <div className="max-w-330 mx-auto text-center text-white">
-        <div className="flex flex-col gap-[40px] items-center justify-center max-w-[554px] mx-auto">
+        <div className="flex flex-col gap-10 items-center justify-center max-w-[554px] mx-auto">
           <Image src="/logo.png" alt="Nurkeldi Logo" width={160} height={48} />
 
           <ul className="flex text-white items-center justify-center gap-8">
             <li>
-              <a href="#about-us">{t("header.menu.about")}</a>
+              <Link href="/#about-us">{t("header.menu.about")}</Link>
             </li>
             <li>
-              <a href="#objects">{t("header.menu.objects")}</a>
+              <Link href="/#objects">{t("header.menu.objects")}</Link>
             </li>
             <li>
-              <a href="#news">{t("header.menu.news")}</a>
+              <Link href="/#news">{t("header.menu.news")}</Link>
             </li>
             <li>
-              <a href="#additional-info">{t("header.menu.additional")}</a>
+              <Link href="/#additional-info">{t("header.menu.additional")}</Link>
             </li>
             <li>
-              <a href="#feedback">{t("header.menu.feedback")}</a>
+              <Link href="/#feedback">{t("header.menu.feedback")}</Link>
             </li>
             <li>
-              <a href="#contact">{t("header.menu.contact")}</a>
+              <Link href="#contact">{t("header.menu.contact")}</Link>
             </li>
           </ul>
 

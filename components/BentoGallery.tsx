@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import Image from "next/image";
@@ -21,19 +22,19 @@ const DESKTOP_PATTERNS: number[][] = [
   [1, 1, 2],
   [2, 2],
   [1, 2, 1],
-  [1, 1, 1, 1],
+  [1, 1, 1, 1]
 ];
 
 const MOBILE_PATTERNS: number[][] = [
   [2, 1],
   [1, 1],
   [1, 2],
-  [1, 1],
+  [1, 1]
 ];
 
 // Alternating heights create visual rhythm
 const DESKTOP_HEIGHTS = [300, 240, 310, 240, 280, 240];
-const MOBILE_HEIGHTS  = [200, 160, 210, 160];
+const MOBILE_HEIGHTS = [200, 160, 210, 160];
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -52,7 +53,7 @@ function buildRows(images: BentoImage[], patterns: number[][]): Row[] {
     const slice = images.slice(flatIdx, flatIdx + pattern.length);
     rows.push({
       items: slice.map((img) => ({ img, flatIdx: flatIdx++ })),
-      fractions: pattern.slice(0, slice.length),
+      fractions: pattern.slice(0, slice.length)
     });
     patternIdx++;
   }
@@ -103,15 +104,17 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
+    return () => {
+      document.body.style.overflow = prev;
+    };
   }, []);
 
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape")     onClose();
+      if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onNavigate((index + 1) % total);
-      if (e.key === "ArrowLeft")  onNavigate((index - 1 + total) % total);
+      if (e.key === "ArrowLeft") onNavigate((index - 1 + total) % total);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -121,7 +124,7 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
     <div
       className={[
         "fixed inset-0 z-50 flex items-center justify-center bg-black/90",
-        reduced ? "" : "transition-opacity duration-300",
+        reduced ? "" : "transition-opacity duration-300"
       ].join(" ")}
       onClick={onClose}
       role="dialog"
@@ -131,7 +134,7 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
       <button
         ref={closeRef}
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 text-white text-4xl leading-none p-2 rounded hover:opacity-70 focus:outline-none focus:ring-2 focus:ring-white"
+        className="absolute outline-none top-4 right-4 z-10 text-white text-4xl leading-none p-2 rounded hover:opacity-70"
         aria-label="Close lightbox"
       >
         ×
@@ -140,14 +143,20 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
       {total > 1 && (
         <>
           <button
-            onClick={(e) => { e.stopPropagation(); onNavigate((index - 1 + total) % total); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNavigate((index - 1 + total) % total);
+            }}
             className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white text-5xl leading-none p-2 rounded hover:opacity-70 focus:outline-none focus:ring-2 focus:ring-white"
             aria-label="Previous image"
           >
             ‹
           </button>
           <button
-            onClick={(e) => { e.stopPropagation(); onNavigate((index + 1) % total); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNavigate((index + 1) % total);
+            }}
             className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white text-5xl leading-none p-2 rounded hover:opacity-70 focus:outline-none focus:ring-2 focus:ring-white"
             aria-label="Next image"
           >
@@ -156,16 +165,11 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
         </>
       )}
 
-      <div
-        className="relative mx-16 w-full max-w-5xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative mx-16 w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative aspect-video">
           <Image src={current.src} alt={current.alt} fill className="object-contain" priority />
         </div>
-        {current.caption && (
-          <p className="mt-3 text-center text-white/70 text-sm">{current.caption}</p>
-        )}
+        {current.caption && <p className="mt-3 text-center text-white/70 text-sm">{current.caption}</p>}
       </div>
 
       <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 text-sm select-none">
@@ -193,7 +197,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
   );
 
   const patterns = isMobile ? MOBILE_PATTERNS : DESKTOP_PATTERNS;
-  const heights  = isMobile ? MOBILE_HEIGHTS  : DESKTOP_HEIGHTS;
+  const heights = isMobile ? MOBILE_HEIGHTS : DESKTOP_HEIGHTS;
   const rows = useMemo(() => buildRows(sorted, patterns), [sorted, patterns]);
 
   const openLightbox = useCallback((i: number) => setLightboxIndex(i), []);

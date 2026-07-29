@@ -41,6 +41,104 @@
     "phone": "Номер телефона",
     "submit": "Заказать звонок"
   },
+  "building": {
+    "menu": {
+      "about": "О жилом комплексе",
+      "advantage": "Преимущество",
+      "location": "Локация",
+      "plans": "Планировки",
+      "report": "Отчет",
+      "contact": "Контакт"
+    },
+    "chooseApartment": "Выбрать квартиру",
+    "tour3d": "3D TOUR",
+    "documents": "Документации",
+    "about": {
+      "title": "О ЖИЛОМ КОМПЛЕКСЕ",
+      "imageAlt": "О жилом комплексе",
+      "masterPlanTitle": "ГЕНЕРАЛЬНЫЙ ПЛАН (БЛОКИ)",
+      "masterPlanAlt": "Генеральный план"
+    },
+    "advantage": {
+      "title": "ПРЕИМУЩЕСТВО",
+      "items": {
+        "closed_yard": "Закрытый Двор",
+        "playground": "Детская площадка",
+        "sports_ground": "Спортивная площадка",
+        "soundproofing": "Шумоизоляция",
+        "access_control_security_system": "Система контроля доступа и безопасности",
+        "underground_parking": "Подземный паркинг",
+        "high_speed_elevator": "Скоростной лифт",
+        "gasification": "Газификация"
+      }
+    },
+    "location": {
+      "title": "ЛОКАЦИЯ",
+      "mapTitle": "2GIS карта {{title}}"
+    },
+    "gallery": {
+      "title": "ГАЛЕРЕЯ"
+    },
+    "filtering": {
+      "title": "ВЫБОР КВАРТИРЫ",
+      "filterLabel": "ФИЛЬТР",
+      "room": "Комната",
+      "all": "Все",
+      "block": "Блок",
+      "price": "Цена",
+      "upTo": "До {{price}}",
+      "som": "Сом",
+      "dollar": "Доллар",
+      "totalApartments": "Всего {{count}} квартир",
+      "clear": "Очистить",
+      "search": "Искать",
+      "apartmentsCount": "{{count}} квартир",
+      "notFound": "Квартиры не найдены",
+      "planAlt": "план квартиры {{index}}",
+      "details": "Подробнее",
+      "view360": "360 обзор",
+      "rooms": {
+        "1": "1 комнатная",
+        "2": "2 комнатная",
+        "3": "3 комнатная",
+        "4": "4 комнатная"
+      },
+      "blocks": {
+        "a": "А блок",
+        "b": "Б блок",
+        "v": "В блок"
+      },
+      "blockShort": {
+        "a": "А",
+        "b": "Б",
+        "v": "В"
+      },
+      "card": {
+        "room": "Комната:",
+        "area": "кв2м:",
+        "floor": "Этаж:",
+        "floorSuffix": "этаж",
+        "entrance": "Подъезд:",
+        "block": "Блок:",
+        "price": "Цена:"
+      }
+    },
+    "nearby": {
+      "title": "ЧТО РЯДОМ?"
+    },
+    "report": {
+      "title": "ОТЧЕТ СТРОИТЕЛЬСТВО",
+      "alt": "Отчет {{date}}"
+    },
+    "docs": {
+      "title": "ДОКУМЕНТАЦИИ"
+    },
+    "media": {
+      "title": "МЕДИЯ",
+      "itemTitle": "Медия {{index}}",
+      "watchVideo": "Смотреть видео {{index}}"
+    }
+  },
   "room": "Кабинет",
   "logout": "Выйти",
   "objects": "Объекты",

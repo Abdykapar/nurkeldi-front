@@ -1,113 +1,85 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 const blockItems = [
   { value: "2", label: "Малоэтажных блока" },
   { value: "2", label: "Малоэтажных блока" },
   { value: "2", label: "Малоэтажных блока" },
-  { value: "2", label: "Малоэтажных блока" },
+  { value: "2", label: "Малоэтажных блока" }
 ];
 
-export default function BuildingAbout() {
+export default function BuildingAbout({ data }: any) {
+  const { t } = useTranslation();
+  const firstTwo = useMemo(() => data?.description?.photos?.slice(0, 2), [data]);
+  const lastThree = useMemo(() => data?.description?.photos?.slice(2, 5), [data]);
   return (
-    <div className="max-w-330 mx-auto px-4 md:px-0" id="about-us">
+    <div className="max-w-330 mx-auto px-4 md:px-0" id="about-it">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 md:mt-16">
         <div className="flex flex-col items-start justify-center gap-4">
-          <h2 className="text-(--color-red) text-[32px] font-medium">
-            О ЖИЛОМ КОМПЛЕКСЕ
-          </h2>
-          <p className="text-(--color-black)">
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industrys standard dummy text
-            ever since the 1500s, when an unknown printer took a galley of type
-            and scrambled it to make a type specimen book. It has survived not
-            only five centuries, but also the leap into electronic typesetting,
-            remaining essentially unchanged. It was popularised in the 1960s
-            with the release of Letraset sheets containing Lorem Ipsum passages,
-            and more recently with desktop publishing software like Aldus
-            PageMaker including versions of Lorem Ipsum.
-          </p>
+          <h2 className="text-(--color-red) text-[32px] font-medium">{t("building.about.title")}</h2>
+          <p className="text-(--color-black)">{data?.description?.text}</p>
           <div className="flex flex-wrap gap-6">
-            <div className="inline-flex rounded-[30px] bg-(--color-black) text-white py-2 px-4">
-              1 ком от 32кв2 - 65кв2м
-            </div>
-            <div className="inline-flex rounded-[30px] bg-(--color-black) text-white py-2 px-4">
-              1 ком от 32кв2 - 65кв2м
-            </div>
-            <div className="inline-flex rounded-[30px] bg-(--color-black) text-white py-2 px-4">
-              1 ком от 32кв2 - 65кв2м
-            </div>
-            <div className="inline-flex rounded-[30px] bg-(--color-black) text-white py-2 px-4">
-              1 ком от 32кв2 - 65кв2м
-            </div>
+            {data?.description?.info?.map((d: any) => (
+              <div key={d} className="inline-flex rounded-[30px] bg-(--color-black) text-white py-2 px-4">
+                {d}
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="flex gap-4">
           <div className="flex items-center justify-center flex-col gap-4">
-            <Image
-              src="/about-us.png"
-              alt="About Us"
-              width={318}
-              height={304}
-              style={{ objectFit: "cover", borderRadius: "8px" }}
-            />
-            <Image
-              src="/about-us.png"
-              alt="About Us"
-              width={318}
-              height={304}
-              style={{ objectFit: "cover", borderRadius: "8px" }}
-            />
+            {firstTwo?.map((i: any) => (
+              <Image
+                key={i.file_name}
+                src={i.file}
+                alt={t("building.about.imageAlt")}
+                width={318}
+                height={304}
+                style={{ objectFit: "cover", borderRadius: "8px" }}
+              />
+            ))}
           </div>
           <div className="flex items-center justify-center flex-col gap-4">
-            <Image
-              src="/about-us.png"
-              alt="About Us"
-              width={318}
-              height={304}
-              style={{ objectFit: "cover", borderRadius: "8px" }}
-            />
-            <Image
-              src="/about-us.png"
-              alt="About Us"
-              width={318}
-              height={304}
-              style={{ objectFit: "cover", borderRadius: "8px" }}
-            />
-            <Image
-              src="/about-us.png"
-              alt="About Us"
-              width={318}
-              height={304}
-              style={{ objectFit: "cover", borderRadius: "8px" }}
-            />
+            {lastThree?.map((i: any) => (
+              <Image
+                key={i.file_name}
+                src={i.file}
+                alt={t("building.about.imageAlt")}
+                width={318}
+                height={304}
+                style={{ objectFit: "cover", borderRadius: "8px" }}
+              />
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-8 mt-16">
-        <h2 className="text-(--color-red) text-[32px] text-center font-medium">
-          ГЕНЕРАЛЬНЫЙ ПЛАН (БЛОКИ)
-        </h2>
+      {data?.master_plan?.file && (
+        <div className="flex flex-col gap-8 mt-16" id="plans">
+          <h2 className="text-(--color-red) text-[32px] text-center font-medium">
+            {t("building.about.masterPlanTitle")}
+          </h2>
 
-        <Image
-          src="/general-block.png"
-          alt="General block"
-          width={1320}
-          height={656}
-          style={{ objectFit: "cover", borderRadius: "8px" }}
-          className="!h-[656px]"
-        />
-      </div>
+          <Image
+            src={data?.master_plan?.file}
+            alt={t("building.about.masterPlanAlt")}
+            width={1320}
+            height={656}
+            style={{ objectFit: "cover", borderRadius: "8px" }}
+            className="h-164!"
+          />
+        </div>
+      )}
 
-      <div className="flex flex-col gap-8 mt-[150px]">
-        <h2 className="text-(--color-red) text-[32px] text-center font-medium">
-          АЛИНУР 3 В ЦИФРАХ
-        </h2>
+      {/* <div className="flex flex-col gap-8 mt-37.5">
+        <h2 className="text-(--color-red) text-[32px] text-center font-medium">АЛИНУР 3 В ЦИФРАХ</h2>
 
         <Swiper
           modules={[Autoplay]}
@@ -136,7 +108,7 @@ export default function BuildingAbout() {
             </SwiperSlide>
           ))}
         </Swiper>
-      </div>
+      </div> */}
     </div>
   );
 }

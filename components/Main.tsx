@@ -14,12 +14,10 @@ import AdditionalInfo from "./AdditionalInfo";
 import Feedback from "./Feedback";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import RequestCall from "./RequestCall";
 import { getWebsiteHome, HomeResponse } from "@/services/website.service";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@mui/material";
-import RedButton from "./buttons/RedButton";
 import LoginIn from "./LoginIn";
 import { useAppSelector } from "@/store/hooks";
 
@@ -45,27 +43,27 @@ export default function Main() {
   const menus = [
     {
       name: t("header.menu.about"),
-      link: "#about-us"
+      link: "/#about-us"
     },
     {
       name: t("header.menu.objects"),
-      link: "#objects"
+      link: "/#objects"
     },
     {
       name: t("header.menu.news"),
-      link: "#news"
+      link: "/#news"
     },
     {
       name: t("header.menu.additional"),
-      link: "#additional-info"
+      link: "/#additional-info"
     },
     {
       name: t("header.menu.feedback"),
-      link: "#feedback"
+      link: "/#feedback"
     },
     {
       name: t("header.menu.contact"),
-      link: "#contact"
+      link: "/#contact"
     }
   ];
 
@@ -136,7 +134,7 @@ export default function Main() {
       <AdditionalInfo data={additionalInfo ?? []} />
       <Feedback data={data?.reviews ?? []} />
       {/* <FAQ /> */}
-      <Contact />
+      <Contact data={data} />
       <Footer data={data} />
     </>
   );

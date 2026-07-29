@@ -1,27 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
+import { useTranslation } from "react-i18next";
+import FileIcon from "../icons/FileIcon";
 
-const DOCS = [
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-  { label: "Красная книга" },
-];
-
-export default function BuildingDocs({ title = "ДОКУМЕНТАЦИИ" }: { title?: string }) {
+export default function BuildingDocs({ title, data }: { title?: string; data: any }) {
+  const { t } = useTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
-    <section className="max-w-330 mx-auto mt-[80px] mb-[60px]">
+    <section className="max-w-330 mx-auto mt-20 mb-15" id="documents">
       <h2 className="text-center text-[#E31E24] text-[28px] font-medium mb-8">
-        {title}
+        {title ?? t("building.docs.title")}
       </h2>
 
       <Swiper
@@ -31,15 +24,23 @@ export default function BuildingDocs({ title = "ДОКУМЕНТАЦИИ" }: { t
         breakpoints={{
           0: { slidesPerView: 2 },
           640: { slidesPerView: 3 },
-          1024: { slidesPerView: 6 },
+          1024: { slidesPerView: 6 }
         }}
       >
-        {DOCS.map((doc, i) => (
+        {data?.documents?.map((doc: any, i: number) => (
           <SwiperSlide key={i}>
-            <div className="cursor-pointer group">
-              <div className="w-full aspect-[3/4] rounded-xl bg-gray-200 group-hover:bg-gray-300 transition-colors" />
-              <p className="mt-2 text-sm text-gray-700">{doc.label}</p>
-            </div>
+            <a
+              href={doc?.photo?.file}
+              download={doc?.title || true}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cursor-pointer group block"
+            >
+              <div className="w-full aspect-3/4 rounded-xl border border-gray-200 group-hover:border-gray-300 transition-colors flex items-center justify-center">
+                <FileIcon />
+              </div>
+              <p className="mt-2 text-sm text-gray-700">{doc.title}</p>
+            </a>
           </SwiperSlide>
         ))}
       </Swiper>

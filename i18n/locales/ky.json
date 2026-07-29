@@ -41,6 +41,104 @@
     "phone": "Телефон номери",
     "submit": "Чалуу тапшыруу"
   },
+  "building": {
+    "menu": {
+      "about": "ЖК жөнүндө",
+      "advantage": "Артыкчылык",
+      "location": "Жайгашкан жери",
+      "plans": "Пландар",
+      "report": "Отчет",
+      "contact": "Байланыш"
+    },
+    "chooseApartment": "Батирди тандоо",
+    "tour3d": "3D TOUR",
+    "documents": "Документтер",
+    "about": {
+      "title": "ЖК ЖӨНҮНДӨ",
+      "imageAlt": "ЖК жөнүндө",
+      "masterPlanTitle": "БАШ ПЛАН (БЛОКТОР)",
+      "masterPlanAlt": "Баш план"
+    },
+    "advantage": {
+      "title": "АРТЫКЧЫЛЫКТАР",
+      "items": {
+        "closed_yard": "Жабык короо",
+        "playground": "Балдар аянтчасы",
+        "sports_ground": "Спорт аянтчасы",
+        "soundproofing": "Үн изоляциясы",
+        "access_control_security_system": "Кирүүнү контролдоо жана коопсуздук системасы",
+        "underground_parking": "Жер асты унаа токтотуучу жайы",
+        "high_speed_elevator": "Ылдам лифт",
+        "gasification": "Газдаштыруу"
+      }
+    },
+    "location": {
+      "title": "ЖАЙГАШКАН ЖЕРИ",
+      "mapTitle": "2GIS картасы {{title}}"
+    },
+    "gallery": {
+      "title": "ГАЛЕРЕЯ"
+    },
+    "filtering": {
+      "title": "БАТИРДИ ТАНДОО",
+      "filterLabel": "ФИЛЬТР",
+      "room": "Бөлмө",
+      "all": "Баары",
+      "block": "Блок",
+      "price": "Баасы",
+      "upTo": "{{price}} чейин",
+      "som": "Сом",
+      "dollar": "Доллар",
+      "totalApartments": "Баары болуп {{count}} батир",
+      "clear": "Тазалоо",
+      "search": "Издөө",
+      "apartmentsCount": "{{count}} батир",
+      "notFound": "Батирлер табылган жок",
+      "planAlt": "{{index}}-батирдин планы",
+      "details": "Толугураак",
+      "view360": "360 көрүнүш",
+      "rooms": {
+        "1": "1 бөлмөлүү",
+        "2": "2 бөлмөлүү",
+        "3": "3 бөлмөлүү",
+        "4": "4 бөлмөлүү"
+      },
+      "blocks": {
+        "a": "А блок",
+        "b": "Б блок",
+        "v": "В блок"
+      },
+      "blockShort": {
+        "a": "А",
+        "b": "Б",
+        "v": "В"
+      },
+      "card": {
+        "room": "Бөлмө:",
+        "area": "кв2м:",
+        "floor": "Кабат:",
+        "floorSuffix": "кабат",
+        "entrance": "Подъезд:",
+        "block": "Блок:",
+        "price": "Баасы:"
+      }
+    },
+    "nearby": {
+      "title": "ЖАКЫН ЖЕРДЕ ЭМНЕ БАР?"
+    },
+    "report": {
+      "title": "КУРУЛУШ ОТЧЕТУ",
+      "alt": "Отчет {{date}}"
+    },
+    "docs": {
+      "title": "ДОКУМЕНТТЕР"
+    },
+    "media": {
+      "title": "МЕДИА",
+      "itemTitle": "Медиа {{index}}",
+      "watchVideo": "{{index}}-видеону көрүү"
+    }
+  },
   "room": "Кабинет",
   "logout": "Чыгуу",
   "objects": "Объекттер",

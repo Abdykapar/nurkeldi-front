@@ -12,7 +12,10 @@ function AuthInitializer() {
 
   useEffect(() => {
     const raw = localStorage.getItem("auth");
-    if (!raw) return;
+    if (!raw) {
+      dispatch(clearAuth());
+      return;
+    }
 
     let token: string | undefined;
     let refresh: string | undefined;
@@ -20,9 +23,13 @@ function AuthInitializer() {
       ({ token, refresh } = JSON.parse(raw));
     } catch {
       localStorage.removeItem("auth");
+      dispatch(clearAuth());
       return;
     }
-    if (!token || !refresh) return;
+    if (!token || !refresh) {
+      dispatch(clearAuth());
+      return;
+    }
 
     dispatch(setCredentials({ token, refresh }));
 

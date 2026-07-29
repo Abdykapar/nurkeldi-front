@@ -16,3 +16,25 @@ export function ObjectToQueryString(obj: Record<string, any>): string {
     .join("&");
   return str ? `?${str}` : "";
 }
+
+export const formatDate = (date: string): string => {
+  const dateObj = new Date(date);
+  return dateObj.toLocaleDateString("ru-RU", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+};
+
+export function FormatNumberWithSpaces(amount?: number | string): string {
+  if (amount === null || amount === undefined) return "";
+
+  const [integerPart, decimalPart] = String(amount).replace(/\s+/g, "").split(".");
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+  return decimalPart ? `${formattedInteger}.${decimalPart}` : formattedInteger;
+}
+
+export function paymentAmount(amount?: number) {
+  return amount ? `${FormatNumberWithSpaces(amount)} сом` : "0 сом";
+}

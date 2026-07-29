@@ -1,5 +1,5 @@
 // app/services/http.ts
-import { NOT_NEEDED_TOKEN_LINKS } from "@/utils/constants";
+import { NEEDED_TOKEN_LINKS } from "@/utils/constants";
 import { ApiError } from "./errors";
 import { store } from "@/store";
 import { clearAuth } from "@/store/authSlice";
@@ -39,9 +39,8 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
   if (!headers.has("Content-Type") && !isFormData) headers.set("Content-Type", "application/json");
 
   const pathname = typeof window !== "undefined" ? window.location.pathname : "";
-  const shouldAttachAuth = token && !NOT_NEEDED_TOKEN_LINKS.includes(pathname);
 
-  if (shouldAttachAuth) headers.set("Authorization", `Bearer ${token}`);
+  if (token) headers.set("Authorization", `Bearer ${token}`);
 
   const res = await fetch(url, {
     ...init,
@@ -59,13 +58,16 @@ export async function apiFetch<T>(path: string, init: Init = {}): Promise<T> {
 
     if (res.status === 401 && typeof window !== "undefined") {
       console.log("Unauthorized access detected in apiFetch", res, detail);
-      // localStorage.removeItem("auth");
-      // localStorage.removeItem("user");
-      // store.dispatch(clearAuth());
-      // window.location.replace("/");
-      // Navigation is async - stop here instead of falling through to res.json() below,
-      // which would throw on the already-consumed body.
-      return new Promise<T>(() => {});
+      localStorage.removeItem("auth");
+      localStorage.removeItem("user");
+      store.dispatch(clearAuth());
+
+      if (NEEDED_TOKEN_LINKS.includes(pathname)) {
+        window.location.replace("/");
+        // Navigation is async - stop here instead of falling through to res.json() below,
+        // which would throw on the already-consumed body.
+        return new Promise<T>(() => {});
+      }
     }
 
     throw new ApiError(res.status, res.statusText, detail);

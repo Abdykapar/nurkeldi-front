@@ -1,41 +1,35 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React from "react";
 
-type ProfileData = {
-  fullName: string;
-  apartment: string;
-  complex: string;
-  address: string;
-  monthlyPayment: number;
-  totalCost: number;
-  monthlyDebt: number;
-  completionDate: string;
-  deliveryDate: string;
-  paymentCode: string;
-  paid: number;
-};
-
-export default function ProfileInfo({ data }: { data: ProfileData }) {
-  const progress = Math.round((data.paid / data.totalCost) * 100);
+export default function ProfileInfo({ data = {} }: { data: any }) {
+  const totalPaid =
+    data?.payment_schedules?.reduce(
+      (acc: number, schedule: any) => acc + Number(schedule.amount_expense ?? 0),
+      0
+    ) ?? 0;
+  const progress = Number(Math.min((totalPaid / data.total_amount) * 100, 100).toFixed(2));
 
   const fields = [
-    { label: "ФИО:", value: data.fullName },
-    { label: "кв2:", value: data.apartment },
-    { label: "ЖК:", value: data.complex },
-    { label: "Адрес:", value: data.address },
-    { label: "мес. оплата:", value: data.monthlyPayment.toLocaleString() },
-    { label: "Стоимость:", value: data.totalCost.toLocaleString() },
-    { label: "Долг за месяц:", value: data.monthlyDebt.toLocaleString() },
-    { label: "Завершение:", value: data.completionDate },
-    { label: "Сдача объекта:", value: data.deliveryDate },
+    { label: "ФИО:", value: data?.full_name },
+    { label: "кв2:", value: data?.square_meters },
+    { label: "ЖК:", value: data?.data_source?.name },
+    // { label: "Адрес:", value: data.address },
+    { label: "мес. оплата:", value: data?.monthly_payment?.toLocaleString() },
+    { label: "Стоимость:", value: data?.total_amount?.toLocaleString() },
+    // { label: "Долг за месяц:", value: data.monthlyDebt.toLocaleString() },
+    { label: "Завершение:", value: data?.completion_date }
+    // { label: "Сдача объекта:", value: data.deliveryDate }
   ];
 
   return (
     <div className="flex flex-col gap-4">
       {/* Progress bar */}
       <div className="flex items-center gap-3 text-sm text-gray-600 mb-1">
-        <span>{data.paid.toLocaleString()} {progress}%</span>
+        <span>
+          {data.paid?.toLocaleString()} {progress}%
+        </span>
         <div className="flex-1 relative h-2 bg-gray-200 rounded-full">
           <div
             className="absolute top-0 left-0 h-2 rounded-full bg-[#4CAF50]"
@@ -46,7 +40,7 @@ export default function ProfileInfo({ data }: { data: ProfileData }) {
             style={{ left: `calc(${progress}% - 8px)` }}
           />
         </div>
-        <span>{data.totalCost.toLocaleString()} 100%</span>
+        <span>{data.totalCost?.toLocaleString()} 100%</span>
       </div>
 
       {/* Info card */}

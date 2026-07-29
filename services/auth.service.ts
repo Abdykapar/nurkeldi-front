@@ -20,6 +20,7 @@ export interface LoginResponse {
   refresh: string;
 }
 export interface LoginUser {
+  client: any;
   email: string;
   first_name: string;
   last_name: string;

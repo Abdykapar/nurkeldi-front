@@ -1,4 +1,4 @@
-export const NOT_NEEDED_TOKEN_LINKS = ["/reset-password"];
+export const NEEDED_TOKEN_LINKS = ["/profile"];
 
 export type SiteLanguageOption = {
   value: string;

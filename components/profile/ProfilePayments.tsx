@@ -1,45 +1,51 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { formatDate, paymentAmount } from "@/utils/helpers";
 
-type Payment = {
-  id: number;
-  date: string;
-  amount: number;
-  paid: boolean;
-};
-
-const payments: Payment[] = Array.from({ length: 44 }, (_, i) => ({
-  id: i,
-  date: "Пер. Взн",
-  amount: 45000,
-  paid: i <= 8,
-}));
-
-export default function ProfilePayments() {
+export default function ProfilePayments({ paymentSchedule }: any) {
+  const checkPaymentStatus = (data: any) => {
+    const { status, payment_date } = data;
+    const currentDate = new Date();
+    const paymentDate = new Date(payment_date);
+    if (status === "paid") return "green";
+    if (status === "overpay") return "blue";
+    if (currentDate > paymentDate) return "red";
+    return "";
+  };
   return (
-    <div className="rounded-xl shadow-sm overflow-hidden">
-      {/* Header */}
-      <div className="bg-[#2c2c2c] text-white grid grid-cols-4 px-4 py-3 text-sm font-medium">
-        <span>#</span>
-        <span>Дата</span>
-        <span>Сумма</span>
-        <span>Статус</span>
-      </div>
-
-      {/* Rows */}
-      <div className="flex flex-col gap-1 bg-[#EEEFF2] px-2 py-2 max-h-[900px] overflow-y-auto">
-        {payments.map((p) => (
-          <div
-            key={p.id}
-            className={`grid grid-cols-4 px-4 py-2.5 rounded-lg text-sm ${
-              p.paid ? "bg-[#4CAF50] text-white" : "bg-white text-gray-700"
-            }`}
-          >
-            <span>{p.id}</span>
-            <span>{p.date}</span>
-            <span>{p.amount.toLocaleString()}</span>
-            <span>{p.paid ? "Оплачен" : "Не опл"}</span>
-          </div>
-        ))}
+    <div className="rounded-xl shadow-sm overflow-hidden payment-schedule-table">
+      <div className="bg-[#EEEFF2] px-2 py-2 max-h-225 overflow-y-auto">
+        <table className="w-full border-separate border-spacing-y-1">
+          <thead className="sticky top-0">
+            <tr className="bg-black text-white text-sm font-medium">
+              <th className="px-4 py-3 text-left font-medium rounded-l-lg">#</th>
+              <th className="px-4 py-3 text-left font-medium">Дата</th>
+              <th className="px-4 py-3 text-left font-medium">Сумма</th>
+              <th className="px-4 py-3 text-left font-medium">Оплачено</th>
+              <th className="px-4 py-3 text-left font-medium rounded-r-lg">Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paymentSchedule && paymentSchedule.length > 0 ? (
+              paymentSchedule.map((item: any, index: number) => (
+                <tr key={index} className={checkPaymentStatus(item)}>
+                  <td className="px-4 py-2.5 rounded-l-lg">{index + 1}</td>
+                  <td className="px-4 py-2.5">{formatDate(item.payment_date)}</td>
+                  <td className="px-4 py-2.5">{paymentAmount(item.amount_income)}</td>
+                  <td className="px-4 py-2.5">{paymentAmount(item.amount_expense)}</td>
+                  <td className="px-4 py-2.5 rounded-r-lg">
+                    {["overpay", "paid"].includes(item.status) ? "Оплачен" : "Не оплачен"}
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={4} style={{ textAlign: "center" }}>
+                  Нет данных
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       </div>
     </div>
   );

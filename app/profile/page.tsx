@@ -21,20 +21,6 @@ const menus = [
   { name: "Контакты", link: "/#contact" }
 ];
 
-const profileData = {
-  fullName: "Иманалиева А",
-  apartment: "47кв2м",
-  complex: "Алинур 3",
-  address: "Малашев 34 А",
-  monthlyPayment: 68000,
-  totalCost: 1500000,
-  monthlyDebt: 68000,
-  completionDate: "02.08.2025",
-  deliveryDate: "02.08.2027",
-  paymentCode: "222222",
-  paid: 600000
-};
-
 export default function ProfilePage() {
   const router = useRouter();
   const user = useAppSelector((state) => state.auth.user);

@@ -55,6 +55,7 @@ interface ApartmentFilters {
   data_source?: string;
   floor?: number;
   limit?: number;
+  max_price?: number;
   offset?: number;
   property_type?: string;
   room?: number;

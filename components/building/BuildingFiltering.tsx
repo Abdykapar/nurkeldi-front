@@ -31,27 +31,7 @@ const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
   }
 }));
 
-const CurrencyBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
-  minWidth: 72,
-  height: 36,
-  borderRadius: 20,
-  border: active ? "none" : "1.5px solid #ccc",
-  backgroundColor: active ? "#E31E24" : "transparent",
-  color: active ? "#fff" : "#333",
-  fontSize: 14,
-  fontWeight: 500,
-  textTransform: "none",
-  "&:hover": {
-    backgroundColor: active ? "#c9191f" : "#f5f5f5",
-    border: active ? "none" : "1.5px solid #E31E24"
-  }
-}));
-
 /* ─── Constants ──────────────────────────────────────────────────────────── */
-
-// Backend only stores price in сом — dollar amounts are a display-only
-// conversion using this fixed approximate rate (no live exchange data).
-const SOM_TO_USD_RATE = 85;
 
 const PER_PAGE = 8;
 const MAX_PRICE = 5_000_000;
@@ -63,62 +43,91 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
   const [rooms, setRooms] = useState<string>("all");
   const [block, setBlock] = useState<string>("all");
   const [price, setPrice] = useState<number>(2_000_000);
-  const [currency, setCurrency] = useState<"som" | "dollar">("som");
+  const [appliedPrice, setAppliedPrice] = useState<number>(2_000_000);
   const [page, setPage] = useState(1);
   const [filterOptions, setFilterOptions] = useState<any>(null);
   const [apartments, setApartments] = useState<ApartmentInterface[]>([]);
+  const [count, setCount] = useState(0);
 
-  const roomOptions = [
-    { label: t("building.filtering.all"), value: "all" },
-    { label: "1", value: "1" },
-    { label: "2", value: "2" },
-    { label: "3", value: "3" },
-    { label: "4", value: "4" }
-  ];
+  // const roomOptions = [
+  //   { label: t("building.filtering.all"), value: "all" },
+  //   { label: "1", value: "1" },
+  //   { label: "2", value: "2" },
+  //   { label: "3", value: "3" },
+  //   { label: "4", value: "4" }
+  // ];
 
-  const blockOptions = [
-    { label: t("building.filtering.all"), value: "all" },
-    { label: t("building.filtering.blockShort.a"), value: "a" },
-    { label: t("building.filtering.blockShort.b"), value: "b" },
-    { label: t("building.filtering.blockShort.v"), value: "v" }
-  ];
+  // const blockOptions = [
+  //   { label: t("building.filtering.all"), value: "all" },
+  //   { label: t("building.filtering.blockShort.a"), value: "a" },
+  //   { label: t("building.filtering.blockShort.b"), value: "b" },
+  //   { label: t("building.filtering.blockShort.v"), value: "v" }
+  // ];
 
   const formatPrice = (val: number) => val.toLocaleString("ru-RU");
 
   useEffect(() => {
     if (!buildingId) return;
     apartmentsList({
-      building: buildingId,
+      data_source: buildingId,
       room: rooms !== "all" ? Number(rooms) : undefined,
       block: block !== "all" ? block : undefined,
-      limit: 200,
-      offset: 0
+      max_price: appliedPrice,
+      limit: PER_PAGE,
+      offset: (page - 1) * PER_PAGE
     }).then((res) => {
       setApartments(res.results);
-      setPage(1);
+      setCount(res.count);
     });
+  }, [buildingId, rooms, block, appliedPrice, page]);
+
+  useEffect(() => {
+    if (!buildingId) return;
     apartmentsFilterOptions({ data_source: buildingId }).then((res) => {
       setFilterOptions(res);
     });
-  }, [buildingId, rooms, block]);
+  }, [buildingId]);
 
-  const filtered = useMemo(() => {
-    return apartments.filter((apt) => apt.price <= price);
-  }, [apartments, price]);
+  const blockOptions = useMemo(
+    () => [
+      { label: t("building.filtering.all"), value: "all" },
+      ...(filterOptions?.blocks?.map((b: string) => ({ label: b, value: b })) ?? [])
+    ],
+    [t, filterOptions]
+  );
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+const roomOptions = useMemo(
+  () => [
+    { label: t("building.filtering.all"), value: "all" },
+    ...(filterOptions?.rooms?.map((b: string) => ({ label: b, value: b })) ?? [])
+  ],
+  [t, filterOptions]
+);
+
+  const totalPages = Math.max(1, Math.ceil(count / PER_PAGE));
+
+  const handleRooms = (value: string) => {
+    setRooms(value);
+    setPage(1);
+  };
+
+  const handleBlock = (value: string) => {
+    setBlock(value);
+    setPage(1);
+  };
 
   const handleClear = () => {
     setRooms("all");
     setBlock("all");
     setPrice(2_000_000);
-    setCurrency("som");
+    setAppliedPrice(2_000_000);
     setPage(1);
   };
 
-  const handleFilter = () => setPage(1);
+  const handleFilter = () => {
+    setAppliedPrice(price);
+    setPage(1);
+  };
 
   return (
     <div className="max-w-330 mx-auto px-4 md:px-0" id="rooms">
@@ -142,7 +151,7 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
                 <FilterBtn
                   key={opt.value}
                   active={rooms === opt.value}
-                  onClick={() => setRooms(opt.value)}
+                  onClick={() => handleRooms(opt.value)}
                   disableRipple
                 >
                   {opt.label}
@@ -159,7 +168,7 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
                 <FilterBtn
                   key={opt.value}
                   active={block === opt.value}
-                  onClick={() => setBlock(opt.value)}
+                  onClick={() => handleBlock(opt.value)}
                   disableRipple
                 >
                   {opt.label}
@@ -194,22 +203,12 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
                 "& .MuiSlider-rail": { opacity: 0.3 }
               }}
             />
-            <div className="flex gap-2 mt-2">
-              <CurrencyBtn active={currency === "som"} onClick={() => setCurrency("som")} disableRipple>
-                {t("building.filtering.som")}
-              </CurrencyBtn>
-              <CurrencyBtn active={currency === "dollar"} onClick={() => setCurrency("dollar")} disableRipple>
-                {t("building.filtering.dollar")}
-              </CurrencyBtn>
-            </div>
           </div>
         </div>
 
         {/* Footer */}
         <div className="flex items-center justify-between mt-6">
-          <p className="text-sm text-gray-500">
-            {t("building.filtering.totalApartments", { count: filtered.length })}
-          </p>
+          <p className="text-sm text-gray-500">{t("building.filtering.totalApartments", { count })}</p>
           <div className="flex gap-3">
             <Button
               variant="contained"
@@ -250,16 +249,16 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
       {/* Listing */}
       <div className="mt-10">
         <p className="text-center text-sm text-gray-500 mb-6">
-          {t("building.filtering.apartmentsCount", { count: filtered.length })}
+          {t("building.filtering.apartmentsCount", { count })}
         </p>
 
-        {filtered.length === 0 ? (
+        {count === 0 ? (
           <p className="text-center text-gray-400 py-20">{t("building.filtering.notFound")}</p>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-              {visible.map((apt) => (
-                <ApartmentCard key={apt.id} apt={apt} currency={currency} />
+              {apartments.map((apt) => (
+                <ApartmentCard key={apt.id} apt={apt} />
               ))}
             </div>
 
@@ -267,7 +266,7 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
               <div className="flex justify-center mt-10">
                 <Pagination
                   count={totalPages}
-                  page={currentPage}
+                  page={page}
                   onChange={(_, p) => setPage(p)}
                   sx={{
                     "& .MuiPaginationItem-root": {
@@ -299,19 +298,17 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
 
 /* ─── Apartment card ─────────────────────────────────────────────────────── */
 
-function ApartmentCard({ apt, currency }: { apt: ApartmentInterface; currency: "som" | "dollar" }) {
+function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
   const { t } = useTranslation();
   const formatNum = (n: number) => n.toLocaleString("ru-RU");
   const images = apt.photo?.file ? [apt.photo.file] : ["/general-block.png"];
-  const priceSom = apt.price;
-  const priceDollar = Math.round(apt.price / SOM_TO_USD_RATE);
   const roomLabel = t(`building.filtering.rooms.${apt.room}`, { defaultValue: String(apt.room) });
   const blockLabel = t(`building.filtering.blocks.${apt.block}`, { defaultValue: apt.block });
 
   return (
     <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col bg-[#EEEFF2]">
       {/* Image slider */}
-      <div className="w-full h-[200px]  [&_.swiper]:h-full [&_.swiper-pagination-bullet]:bg-white [&_.swiper-pagination-bullet-active]:opacity-100 [&_.swiper-pagination-bullet]:opacity-40 [&_.swiper-pagination]:bottom-2">
+      <div className="w-full h-50  [&_.swiper]:h-full [&_.swiper-pagination-bullet]:bg-white [&_.swiper-pagination-bullet-active]:opacity-100 [&_.swiper-pagination-bullet]:opacity-40 [&_.swiper-pagination]:bottom-2">
         <Swiper
           modules={[SwiperPagination]}
           pagination={{ clickable: true }}
@@ -345,11 +342,7 @@ function ApartmentCard({ apt, currency }: { apt: ApartmentInterface; currency: "
         <Row label={t("building.filtering.card.block")} value={blockLabel} />
         <div className="flex gap-1 pt-1">
           <span className="text-gray-500">{t("building.filtering.card.price")}</span>
-          <span className="text-[#E31E24] font-medium">
-            {currency === "som"
-              ? `${formatNum(priceSom)} (${formatNum(priceDollar)}$)`
-              : `$${formatNum(priceDollar)} (${formatNum(priceSom)})`}
-          </span>
+          <span className="text-[#E31E24] font-medium">{formatNum(apt.price)}</span>
         </div>
       </div>
 

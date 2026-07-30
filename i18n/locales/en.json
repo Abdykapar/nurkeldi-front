@@ -87,8 +87,6 @@
       "block": "Block",
       "price": "Price",
       "upTo": "Up to {{price}}",
-      "som": "Som",
-      "dollar": "Dollar",
       "totalApartments": "{{count}} apartments total",
       "clear": "Clear",
       "search": "Search",

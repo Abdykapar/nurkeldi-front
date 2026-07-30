@@ -87,8 +87,6 @@
       "block": "Блок",
       "price": "Цена",
       "upTo": "До {{price}}",
-      "som": "Сом",
-      "dollar": "Доллар",
       "totalApartments": "Всего {{count}} квартир",
       "clear": "Очистить",
       "search": "Искать",

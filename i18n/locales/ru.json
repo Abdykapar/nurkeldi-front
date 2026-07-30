@@ -79,6 +79,22 @@
     "gallery": {
       "title": "ГАЛЕРЕЯ"
     },
+    "management": {
+      "title": "УПРАВЛЕНИЕ"
+    },
+    "team": {
+      "title": "КОМАНДА",
+      "photoAlt": "Команда"
+    },
+    "awards": {
+      "title": "НАГРАДЫ"
+    },
+    "licenses": {
+      "title": "ЛИЦЕНЗИИ"
+    },
+    "certificates": {
+      "title": "СЕРТИФИКАТЫ"
+    },
     "filtering": {
       "title": "ВЫБОР КВАРТИРЫ",
       "filterLabel": "ФИЛЬТР",
@@ -135,6 +151,37 @@
       "title": "МЕДИЯ",
       "itemTitle": "Медия {{index}}",
       "watchVideo": "Смотреть видео {{index}}"
+    },
+    "readMore": "Подробнее"
+  },
+  "profile": {
+    "title": "ЛИЧНЫЙ КАБИНЕТ",
+    "loading": "Загрузка...",
+    "loadError": "Не удалось загрузить данные. Попробуйте позже.",
+    "info": {
+      "heading": "Информация",
+      "fullName": "ФИО:",
+      "area": "кв2:",
+      "complex": "ЖК:",
+      "monthlyPayment": "мес. оплата:",
+      "cost": "Стоимость:",
+      "completion": "Завершение:",
+      "paymentCode": "Код оплаты:",
+      "payButton": "Оплатите через"
+    },
+    "chat": {
+      "headerName": "Анна де Армас",
+      "placeholder": "Напишите что нибудь...",
+      "send": "Отправить"
+    },
+    "payments": {
+      "date": "Дата",
+      "amount": "Сумма",
+      "paidAmount": "Оплачено",
+      "status": "Статус",
+      "paid": "Оплачен",
+      "unpaid": "Не оплачен",
+      "noData": "Нет данных"
     }
   },
   "room": "Кабинет",

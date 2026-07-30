@@ -79,6 +79,22 @@
     "gallery": {
       "title": "GALLERY"
     },
+    "management": {
+      "title": "MANAGEMENT"
+    },
+    "team": {
+      "title": "TEAM",
+      "photoAlt": "Team"
+    },
+    "awards": {
+      "title": "AWARDS"
+    },
+    "licenses": {
+      "title": "LICENSES"
+    },
+    "certificates": {
+      "title": "CERTIFICATES"
+    },
     "filtering": {
       "title": "CHOOSE AN APARTMENT",
       "filterLabel": "FILTER",
@@ -135,6 +151,37 @@
       "title": "MEDIA",
       "itemTitle": "Media {{index}}",
       "watchVideo": "Watch video {{index}}"
+    },
+    "readMore": "Details"
+  },
+  "profile": {
+    "title": "PERSONAL ACCOUNT",
+    "loading": "Loading...",
+    "loadError": "Failed to load data. Please try again later.",
+    "info": {
+      "heading": "Information",
+      "fullName": "Full name:",
+      "area": "Area, m2:",
+      "complex": "Complex:",
+      "monthlyPayment": "Monthly payment:",
+      "cost": "Cost:",
+      "completion": "Completion:",
+      "paymentCode": "Payment code:",
+      "payButton": "Pay via"
+    },
+    "chat": {
+      "headerName": "Anna de Armas",
+      "placeholder": "Write something...",
+      "send": "Send"
+    },
+    "payments": {
+      "date": "Date",
+      "amount": "Amount",
+      "paidAmount": "Paid",
+      "status": "Status",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "noData": "No data"
     }
   },
   "room": "Room",

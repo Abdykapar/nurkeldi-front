@@ -1,26 +1,22 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React from "react";
+import { useTranslation } from "react-i18next";
+import type { ClientWithUser } from "@/services/user.service";
 
-export default function ProfileInfo({ data = {} }: { data: any }) {
+export default function ProfileInfo({ data }: { data: ClientWithUser | null }) {
+  const { t } = useTranslation();
   const totalPaid =
-    data?.payment_schedules?.reduce(
-      (acc: number, schedule: any) => acc + Number(schedule.amount_expense ?? 0),
-      0
-    ) ?? 0;
-  const progress = Number(Math.min((totalPaid / data.total_amount) * 100, 100).toFixed(2));
+    data?.payment_schedules?.reduce((acc, schedule) => acc + Number(schedule.amount_expense ?? 0), 0) ?? 0;
+  const progress = Number(Math.min((totalPaid / (data?.total_amount ?? 1)) * 100, 100).toFixed(2));
 
   const fields = [
-    { label: "ФИО:", value: data?.full_name },
-    { label: "кв2:", value: data?.square_meters },
-    { label: "ЖК:", value: data?.data_source?.name },
-    // { label: "Адрес:", value: data.address },
-    { label: "мес. оплата:", value: data?.monthly_payment?.toLocaleString() },
-    { label: "Стоимость:", value: data?.total_amount?.toLocaleString() },
-    // { label: "Долг за месяц:", value: data.monthlyDebt.toLocaleString() },
-    { label: "Завершение:", value: data?.completion_date }
-    // { label: "Сдача объекта:", value: data.deliveryDate }
+    { label: t("profile.info.fullName"), value: data?.full_name },
+    { label: t("profile.info.area"), value: data?.square_meters },
+    { label: t("profile.info.complex"), value: data?.data_source?.name },
+    { label: t("profile.info.monthlyPayment"), value: data?.monthly_payment?.toLocaleString() },
+    { label: t("profile.info.cost"), value: data?.total_amount?.toLocaleString() },
+    { label: t("profile.info.completion"), value: data?.completion_date }
   ];
 
   return (
@@ -28,7 +24,7 @@ export default function ProfileInfo({ data = {} }: { data: any }) {
       {/* Progress bar */}
       <div className="flex items-center gap-3 text-sm text-gray-600 mb-1">
         <span>
-          {data.paid?.toLocaleString()} {progress}%
+          {data?.paid?.toLocaleString()} {progress}%
         </span>
         <div className="flex-1 relative h-2 bg-gray-200 rounded-full">
           <div
@@ -40,12 +36,12 @@ export default function ProfileInfo({ data = {} }: { data: any }) {
             style={{ left: `calc(${progress}% - 8px)` }}
           />
         </div>
-        <span>{data.totalCost?.toLocaleString()} 100%</span>
+        <span>{data?.totalCost?.toLocaleString()} 100%</span>
       </div>
 
       {/* Info card */}
       <div className="border border-gray-200 rounded-xl p-5 shadow-sm">
-        <h3 className="text-[#E8383E] font-semibold text-base mb-4">Информация</h3>
+        <h3 className="text-[#E8383E] font-semibold text-base mb-4">{t("profile.info.heading")}</h3>
 
         <div className="grid grid-cols-2 gap-y-3 text-sm">
           {fields.map((f) => (
@@ -58,10 +54,10 @@ export default function ProfileInfo({ data = {} }: { data: any }) {
 
         <div className="flex items-center justify-between mt-5">
           <div className="text-sm text-gray-600">
-            Код оплаты: <span className="font-semibold text-gray-900">{data.paymentCode}</span>
+            {t("profile.info.paymentCode")} <span className="font-semibold text-gray-900">{data?.paymentCode}</span>
           </div>
           <button className="flex items-center gap-2 bg-[#4CAF50] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#43a047] transition-colors">
-            Оплатите через
+            {t("profile.info.payButton")}
             <span className="bg-white text-[#E8383E] font-bold text-xs px-1.5 py-0.5 rounded">К!</span>
           </button>
         </div>

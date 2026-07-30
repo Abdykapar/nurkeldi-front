@@ -1,43 +1,24 @@
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
+import type { AboutResponse } from "@/services/website.service";
 
-const MANAGEMENT = [
-  {
-    name: "Мамашарип Ысманов",
-    role: "Основатель компании Нуркелди Курулуш",
-    image: "/customer.png",
-  },
-  {
-    name: "Манасбек Мамашарипов",
-    role: "Генеральный директор Нуркелди Курулуш",
-    image: "/about-us.png",
-  },
-];
-
-export default function AboutManagement() {
+export default function AboutManagement({ data }: { data: AboutResponse | null }) {
+  const { t } = useTranslation();
   return (
-    <section className="mt-[80px] py-[80px] relative">
-      <div className="max-w-[1320px] mx-auto px-4 md:px-0">
-        <h2 className="text-center text-[var(--color-red)] text-[28px] font-medium mb-12">
-          УПРАВЛЕНИЕ
-        </h2>
+    <section className="mt-20 py-20 relative">
+      <div className="max-w-330 mx-auto px-4 md:px-0">
+        <h2 className="text-center text-(--color-red) text-[28px] font-medium mb-12">{t("building.management.title")}</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MANAGEMENT.map((person, index) => (
+          {data?.management?.members?.map((person, index) => (
             <div
-              key={person.name}
+              key={person.title}
               className={`flex gap-4 ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}
             >
-              {/* <div className="relative w-full h-[448px]"> */}
-              <Image
-                src={person.image}
-                alt={person.name}
-                width={318}
-                height={448}
-              />
-              {/* </div> */}
+              <Image src={person.photo?.file} alt={person.title} width={318} height={448} />
               <div className="px-6 flex flex-col justify-center">
-                <p className="text-white text-[24px]">{person.name}</p>
-                <p className="text-gray-400 text-[16px] mt-2">{person.role}</p>
+                <p className="text-white text-[24px]">{person.title}</p>
+                <p className="text-gray-400 text-[16px] mt-2">{person.description}</p>
               </div>
             </div>
           ))}

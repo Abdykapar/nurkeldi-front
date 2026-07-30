@@ -1,87 +1,14 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import BackButton from "@/components/buttons/BackButton";
-import ProfileInfo from "@/components/profile/ProfileInfo";
-import ProfileChat from "@/components/profile/ProfileChat";
-import ProfilePayments from "@/components/profile/ProfilePayments";
-import { getClient } from "@/services/user.service";
-import { useAppSelector } from "@/store/hooks";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import ProfileGate from "@/components/profile/ProfileGate";
+import { getWebsiteHome } from "@/services/website.service";
 
-const menus = [
-  { name: "О Нас", link: "/about" },
-  { name: "Объекты", link: "/#objects" },
-  { name: "Новости", link: "/#news" },
-  { name: "Услуги", link: "/#additional-info" },
-  { name: "Отзывы", link: "/#feedback" },
-  { name: "Контакты", link: "/#contact" }
-];
-
-export default function ProfilePage() {
-  const router = useRouter();
-  const user = useAppSelector((state) => state.auth.user);
-  const status = useAppSelector((state) => state.auth.status);
-  const [clientInfo, setClientInfo] = useState<any>({});
-
-  const getUser = () => {
-    if (user?.client)
-      getClient(user.client?.id).then((res) => {
-        setClientInfo(res);
-      });
-  };
-
-  useEffect(() => {
-    getUser();
-  }, [user]);
-
-  useEffect(() => {
-    if (status === "unauthenticated") router.replace("/");
-  }, [status, router]);
-
-  if (status !== "authenticated") return null;
+export default async function ProfilePage() {
+  const contact = await getWebsiteHome();
 
   return (
     <>
-      <div className="header-component">
-        <div className="max-w-330 mx-auto px-4 md:px-0">
-          <Header menus={menus} />
-        </div>
-      </div>
-
-      <div className="max-w-330 mx-auto px-4 md:px-6 py-10">
-        {/* Page title */}
-        <div className="flex items-center gap-4 mb-8">
-          <BackButton />
-          <h1 className="flex-1 text-center text-(--color-red) text-2xl tracking-widest">ЛИЧНЫЙ КАБИНЕТ</h1>
-        </div>
-
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Left column */}
-          <div className="flex flex-col gap-6">
-            <ProfileInfo data={clientInfo} />
-            <ProfileChat />
-            {/* <div className="rounded-xl overflow-hidden">
-              <Image
-                src="/general-block.png"
-                alt="Стройка"
-                width={860}
-                height={220}
-                className="w-full object-cover rounded-xl"
-              />
-            </div> */}
-          </div>
-
-          {/* Right column */}
-          <ProfilePayments paymentSchedule={clientInfo?.payment_schedules} />
-        </div>
-      </div>
-
-      <Footer />
+      <ProfileGate />
+      <Footer data={contact} />
     </>
   );
 }

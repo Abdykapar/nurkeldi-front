@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState, useRef } from "react";
@@ -14,10 +13,15 @@ function getYoutubeId(url: string): string | null {
   return match ? match[1] : null;
 }
 
-export default function BuildingMedia({ data }: any) {
+// `data` is typed loosely (`unknown`) because callers pass genuinely different
+// shapes here: AboutResponse (no `media_links` field) from app/about/page.tsx,
+// and an untyped building-detail response (which does have `media_links`)
+// from BuildingMain.tsx. Narrowed below to what this component actually reads.
+export default function BuildingMedia({ data }: { data?: unknown }) {
   const { t } = useTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const mediaLinks = (data as { media_links?: string[] } | null | undefined)?.media_links;
 
   return (
     <section className="max-w-330 mx-auto mt-20 mb-25">
@@ -33,7 +37,7 @@ export default function BuildingMedia({ data }: any) {
           1024: { slidesPerView: 4 }
         }}
       >
-        {data?.media_links?.map((link: string, i: number) => {
+        {mediaLinks?.map((link: string, i: number) => {
           const videoId = getYoutubeId(link);
 
           return (

@@ -79,6 +79,22 @@
     "gallery": {
       "title": "ГАЛЕРЕЯ"
     },
+    "management": {
+      "title": "БАШКАРУУ"
+    },
+    "team": {
+      "title": "КОМАНДА",
+      "photoAlt": "Команда"
+    },
+    "awards": {
+      "title": "НАГРАДАЛАР"
+    },
+    "licenses": {
+      "title": "ЛИЦЕНЗИЯЛАР"
+    },
+    "certificates": {
+      "title": "СЕРТИФИКАТТАР"
+    },
     "filtering": {
       "title": "БАТИРДИ ТАНДОО",
       "filterLabel": "ФИЛЬТР",
@@ -135,6 +151,37 @@
       "title": "МЕДИА",
       "itemTitle": "Медиа {{index}}",
       "watchVideo": "{{index}}-видеону көрүү"
+    },
+    "readMore": "Толугураак"
+  },
+  "profile": {
+    "title": "ЖЕКЕ КАБИНЕТ",
+    "loading": "Жүктөлүүдө...",
+    "loadError": "Маалыматтарды жүктөө мүмкүн болбоду. Кийинчерээк аракет кылыңыз.",
+    "info": {
+      "heading": "Маалымат",
+      "fullName": "Аты-жөнү:",
+      "area": "кв2:",
+      "complex": "ТК:",
+      "monthlyPayment": "айлык төлөм:",
+      "cost": "Наркы:",
+      "completion": "Аяктоо:",
+      "paymentCode": "Төлөм коду:",
+      "payButton": "Төлөө"
+    },
+    "chat": {
+      "headerName": "Анна де Армас",
+      "placeholder": "Бир нерсе жазыңыз...",
+      "send": "Жиберүү"
+    },
+    "payments": {
+      "date": "Дата",
+      "amount": "Сумма",
+      "paidAmount": "Төлөндү",
+      "status": "Абалы",
+      "paid": "Төлөндү",
+      "unpaid": "Төлөнгөн жок",
+      "noData": "Маалымат жок"
     }
   },
   "room": "Кабинет",

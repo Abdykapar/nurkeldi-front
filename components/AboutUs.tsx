@@ -1,9 +1,21 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import Image from "next/image";
-import React from "react";
-import BackButton from "./buttons/BackButton";
+"use client";
 
-export default function AboutUs({ data }: any) {
+import Image from "next/image";
+import { useTranslation } from "react-i18next";
+import BlackButton from "./buttons/BlackButton";
+
+// Deliberately minimal - matches only the fields this component reads, since
+// callers pass three different shapes (AboutResponse, HomeResponse["about"],
+// or nothing at all). `back`/`title` are accepted (existing callers already
+// pass them) but unused - the component ignores them today, same as before.
+type AboutUsData = {
+  main_text?: string;
+  description?: string;
+  intro_photos?: { id: string; file: string }[];
+};
+
+export default function AboutUs({ data }: { data?: AboutUsData | null; back?: boolean; title?: string }) {
+  const { t } = useTranslation();
   const firstTwoImages = data?.intro_photos?.slice(0, 2) ?? [];
   const otherImages = data?.intro_photos?.slice(2, 5) ?? [];
   return (
@@ -13,11 +25,14 @@ export default function AboutUs({ data }: any) {
           <h2 className="text-(--color-red) text-[32px] font-medium">{data?.main_text}</h2>
           <Image src="/logo-2.png" alt="About Us" width={240} height={96} />
           <p className="text-(--color-black)">{data?.description}</p>
+          <div className="flex justify-start mt-4">
+            <BlackButton href={`/about`} label={t("building.readMore")} />
+          </div>
         </div>
 
         <div className="flex gap-4">
           <div className="flex items-center justify-center flex-col gap-4">
-            {firstTwoImages.map((i: any) => (
+            {firstTwoImages.map((i) => (
               <Image
                 key={i.id}
                 src={i.file}
@@ -29,7 +44,7 @@ export default function AboutUs({ data }: any) {
             ))}
           </div>
           <div className="flex items-center justify-center flex-col gap-4">
-            {otherImages?.map((i: any) => (
+            {otherImages?.map((i) => (
               <Image
                 key={i.id}
                 src={i.file}

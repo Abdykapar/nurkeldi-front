@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // write here auth services like login, logout, register, etc.
 import { RequestResponse } from "./apartment.service";
 import { apiFetch } from "./http";
@@ -32,21 +31,34 @@ export interface UserInterface {
   } | null;
 }
 
+export interface PaymentSchedule {
+  status: string;
+  payment_date: string;
+  amount_income: number;
+  amount_expense: number;
+}
+
 interface CInterface {
   full_name: string;
-  phone_numbers: [string];
+  phone_numbers: string[];
   manager: string;
   square_meters: number;
   monthly_payment: number;
   total_amount: number;
   paid_amount: number;
   completion_date: string;
-  payment_schedules: any[];
+  payment_schedules: PaymentSchedule[];
   payment_status: string;
   overdue_status_count: number;
   payment_frequency: string;
   email: string;
   id: string;
+  // Referenced by ProfileInfo.tsx but not confirmed on the real API response -
+  // kept optional pending verification (see review notes).
+  paid?: number;
+  totalCost?: number;
+  paymentCode?: string;
+  data_source?: { name?: string };
 }
 
 export interface ClientWithUser extends CInterface {
@@ -69,7 +81,7 @@ export async function getClient(id: string): Promise<ClientWithUser> {
   return apiFetch(`accounts/clients/${id}/`);
 }
 
-export async function accountStatus(): Promise<any> {
+export async function accountStatus(): Promise<unknown> {
   return apiFetch(`accounts/status-counts/`);
 }
 

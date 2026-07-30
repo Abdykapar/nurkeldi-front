@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ObjectToQueryString } from "@/utils/helpers";
 import { apiFetch } from "./http";
 
@@ -20,7 +19,7 @@ export interface ApartmentInterface {
   area: number;
   building: string;
   status: string;
-  apartment_layout: any;
+  apartment_layout: ApartmentLayout | null;
   reserved_by: {
     first_name: string;
     last_name: string;
@@ -32,7 +31,7 @@ export interface ApartmentInterface {
 }
 
 export interface ApartmentOption {
-  apartment_layout: any;
+  apartment_layout: ApartmentLayout | null;
   block: string;
   floor: number;
   id: string;
@@ -127,7 +126,7 @@ export async function apartmentOptionsList(params?: object): Promise<RequestResp
   return apiFetch(`buildings/apartment-layouts/${params ? ObjectToQueryString(params) : ""}`);
 }
 
-export async function apartmentSalesStats(params?: object): Promise<any> {
+export async function apartmentSalesStats(params?: object): Promise<unknown> {
   return apiFetch(`buildings/apartments/sales-stats/${params ? ObjectToQueryString(params) : ""}`);
 }
 
@@ -157,7 +156,7 @@ export async function deleteApartment(id: string): Promise<RequestResponse<Apart
   });
 }
 
-export async function deleteApartmentLayout(id: string) {
+export async function deleteApartmentLayout(id: string): Promise<RequestResponse<ApartmentLayout>> {
   return apiFetch(`buildings/apartment-layouts/${id}/delete/`, {
     method: "delete",
     auth: { token: undefined }

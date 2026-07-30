@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
 type Message = {
   id: number;
@@ -80,6 +81,7 @@ const initialMessages: Message[] = [
 ];
 
 export default function ProfileChat() {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState("");
 
@@ -107,7 +109,7 @@ export default function ProfileChat() {
     <div className="border border-gray-200 rounded-xl shadow-sm overflow-hidden">
       {/* Chat header */}
       <div className="bg-[#2c2c2c] text-white px-4 py-3 font-medium text-sm">
-        Анна де Армас
+        {t("profile.chat.headerName")}
       </div>
 
       {/* Messages */}
@@ -163,13 +165,13 @@ export default function ProfileChat() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-          placeholder="Напишите что нибудь..."
+          placeholder={t("profile.chat.placeholder")}
           className="flex-1 text-sm text-gray-700 outline-none placeholder:text-gray-400"
         />
         <button
           onClick={sendMessage}
           className="text-blue-500 hover:text-blue-600 transition-colors"
-          aria-label="Отправить"
+          aria-label={t("profile.chat.send")}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

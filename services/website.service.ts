@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { apiFetch } from "./http";
 
 type DocumentType = {
@@ -12,46 +11,72 @@ type DocumentType = {
   original_file_size: number;
 };
 
+export interface NewsItem {
+  cover: DocumentType;
+  description: string;
+  id: string;
+  link: string;
+  order: number;
+  published_at: string;
+  source: string;
+  title: string;
+}
+
+export interface BuildingListItem {
+  id: string;
+  order: number;
+  apartments_left: number;
+  discount_percent: number;
+  name: string;
+  city: string;
+  status: string;
+  handover: string;
+  cover: string;
+}
+
+// Only the fields verified in use by BuildingMain.tsx/BuildingMedia.tsx are
+// enumerated - the endpoint feeds several other, not-yet-typed components.
+export interface BuildingDetail {
+  hero: { description: string };
+  data_source: string;
+  media_links?: string[];
+  [key: string]: unknown;
+}
+
 export interface AboutResponse {
   main_text: string;
   description: string;
-  intro_photos: [DocumentType];
-  gallery: [DocumentType];
-  statistics: [
-    {
-      number: string;
-      label: string;
-    }
-  ];
+  intro_photos: DocumentType[];
+  gallery: DocumentType[];
+  statistics: {
+    number: string;
+    label: string;
+  }[];
   management: {
-    members: [
-      {
-        photo: DocumentType;
-        title: string;
-        description: string;
-      }
-    ];
+    members: {
+      photo: DocumentType;
+      title: string;
+      description: string;
+    }[];
   };
   team: {
     text: string;
-    photos: [DocumentType];
+    photos: DocumentType[];
   };
-  media: [
-    {
-      title: string;
-      link: string;
-    }
-  ];
-  documents: [DocumentType];
-  awards: [DocumentType];
-  licenses: [DocumentType];
-  certificates: [DocumentType];
+  media: {
+    title: string;
+    link: string;
+  }[];
+  documents: DocumentType[];
+  awards: DocumentType[];
+  licenses: DocumentType[];
+  certificates: DocumentType[];
 }
 
 export interface HomeResponse {
   main_text: string;
   main_description: string;
-  phones: [string];
+  phones: string[];
   socials: {
     whatsapp: string;
     facebook: string;
@@ -59,83 +84,54 @@ export interface HomeResponse {
     telegram: string;
   };
   main_image: DocumentType;
-  statistics: [
-    {
-      number: string;
-      label: string;
-    }
-  ];
+  statistics: {
+    number: string;
+    label: string;
+  }[];
   news_title: string;
   news_description: string;
   contacts_text_1: string;
   contacts_text_2: string;
-  map_points: [
-    {
-      lat: number;
-      lng: number;
-    }
-  ];
-  photos: [DocumentType];
-  news: [
-    {
-      cover: DocumentType;
-      description: string;
-      id: string;
-      link: string;
-      order: number;
-      published_at: string;
-      source: string;
-      title: string;
-    }
-  ];
-  reviews: [
-    {
-      avatar: DocumentType;
-      id: string;
-      name: string;
-      order: number;
-      text: string;
-    }
-  ];
-  buildings: [
-    {
-      id: string;
-      order: number;
-      apartments_left: number;
-      discount_percent: number;
-      name: string;
-      city: string;
-      status: string;
-      handover: string;
-      cover: string;
-    }
-  ];
+  map_points: {
+    lat: number;
+    lng: number;
+  }[];
+  photos: DocumentType[];
+  news: NewsItem[];
+  reviews: {
+    avatar: DocumentType;
+    id: string;
+    name: string;
+    order: number;
+    text: string;
+  }[];
+  buildings: BuildingListItem[];
   about: {
     main_text: string;
     description: string;
-    intro_photos: [DocumentType];
+    intro_photos: DocumentType[];
   };
 }
 
-export async function getWebsiteAbout(): Promise<AboutResponse> {
-  return apiFetch(`website/about/`);
+export async function getWebsiteAbout(lang: string): Promise<AboutResponse> {
+  return apiFetch(`website/about/${lang ? "?lang=" + lang : ""}`);
 }
 
-export async function getWebsiteBuildings(): Promise<any> {
+export async function getWebsiteBuildings(): Promise<BuildingListItem[]> {
   return apiFetch(`website/buildings/`);
 }
-export async function getWebsiteBuildingById(id: string): Promise<any> {
+export async function getWebsiteBuildingById(id: string): Promise<BuildingDetail> {
   return apiFetch(`website/buildings/${id}/`);
 }
 export async function getWebsiteHome(lang?: string): Promise<HomeResponse> {
-  return apiFetch(`website/home/${lang ? "lang=" + lang : ""}`);
+  return apiFetch(`website/home/${lang ? "?lang=" + lang : ""}`);
 }
-export async function getWebsiteNews(): Promise<any> {
+export async function getWebsiteNews(): Promise<NewsItem[]> {
   return apiFetch(`website/news/`);
 }
-export async function getWebsiteNewsById(id: string): Promise<any> {
+export async function getWebsiteNewsById(id: string): Promise<NewsItem> {
   return apiFetch(`website/news/${id}/`);
 }
-export async function getWebsiteVacancies(): Promise<any> {
+export async function getWebsiteVacancies(): Promise<unknown[]> {
   return apiFetch(`website/vacancies/`);
 }

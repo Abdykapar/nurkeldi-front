@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // write here auth services like login, logout, register, etc.
 import { apiFetch } from "./http";
+import type { ClientWithUser } from "./user.service";
 
 export interface Permission {
   id: string;
@@ -20,7 +20,7 @@ export interface LoginResponse {
   refresh: string;
 }
 export interface LoginUser {
-  client: any;
+  client: ClientWithUser | null;
   email: string;
   first_name: string;
   last_name: string;
@@ -72,7 +72,7 @@ export async function confirmPassword(data: { password: string; token: string })
 export async function getCurrentUser(): Promise<LoginUser> {
   return apiFetch<LoginUser>("accounts/me/");
 }
-export async function updateUser(data: any, id: string): Promise<LoginUser> {
+export async function updateUser(data: Partial<LoginUser>, id: string): Promise<LoginUser> {
   return apiFetch<LoginUser>(`accounts/${id}/update/`, {
     method: "PATCH",
     body: JSON.stringify(data)
@@ -107,25 +107,25 @@ export async function resendVerificationEmail(email: string): Promise<void> {
   });
 }
 
-export async function generateEmail(): Promise<any> {
+export async function generateEmail(): Promise<{ email: string }> {
   return apiFetch("accounts/generate-email/", {
     method: "POST"
   });
 }
 
-export async function generateUsername(): Promise<any> {
+export async function generateUsername(): Promise<{ username: string }> {
   return apiFetch("accounts/generate-username/", {
     method: "POST"
   });
 }
 
-export async function syncAll(body: any): Promise<any> {
+export async function syncAll(body: Record<string, unknown>): Promise<unknown> {
   return apiFetch("accounts/integrations/sync-all/", {
     method: "POST",
     body: JSON.stringify(body)
   });
 }
 
-export async function getSync(id: string): Promise<any> {
+export async function getSync(id: string): Promise<unknown> {
   return apiFetch(`accounts/integrations/sync-all/${id}/`);
 }

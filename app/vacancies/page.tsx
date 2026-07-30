@@ -1,5 +1,4 @@
 import Header from "@/components/Header";
-import VacanciesHero from "@/components/vacancies/VacanciesHero";
 import VacanciesList from "@/components/vacancies/VacanciesList";
 import VacanciesForm from "@/components/vacancies/VacanciesForm";
 import Footer from "@/components/Footer";
@@ -12,7 +11,7 @@ const menus = [
   { name: "Новости", link: "/#news" },
   { name: "Услуги", link: "/#additional-info" },
   { name: "Отзывы", link: "/#feedback" },
-  { name: "Контакты", link: "/#contact" },
+  { name: "Контакты", link: "/#contact" }
 ];
 
 export default function VacanciesPage() {

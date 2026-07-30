@@ -24,6 +24,7 @@ const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
   backgroundColor: "transparent",
   fontWeight: 500,
   fontSize: 14,
+  textTransform: "inherit",
   "&:hover": {
     borderColor: "#E31E24",
     color: "#E31E24",
@@ -34,7 +35,7 @@ const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
 /* ─── Constants ──────────────────────────────────────────────────────────── */
 
 const PER_PAGE = 8;
-const MAX_PRICE = 5_000_000;
+const MAX_PRICE = 10_000_000;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
@@ -42,8 +43,8 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
   const { t } = useTranslation();
   const [rooms, setRooms] = useState<string>("all");
   const [block, setBlock] = useState<string>("all");
-  const [price, setPrice] = useState<number>(2_000_000);
-  const [appliedPrice, setAppliedPrice] = useState<number>(2_000_000);
+  const [price, setPrice] = useState<number>(MAX_PRICE);
+  const [appliedPrice, setAppliedPrice] = useState<number>(MAX_PRICE);
   const [page, setPage] = useState(1);
   const [filterOptions, setFilterOptions] = useState<any>(null);
   const [apartments, setApartments] = useState<ApartmentInterface[]>([]);
@@ -83,8 +84,10 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
 
   useEffect(() => {
     if (!buildingId) return;
-    apartmentsFilterOptions({ data_source: buildingId }).then((res) => {
+    apartmentsFilterOptions({ data_source: buildingId }).then((res: any) => {
       setFilterOptions(res);
+      setPrice(res.max_price ?? MAX_PRICE);
+      setAppliedPrice(res.max_price ?? MAX_PRICE);
     });
   }, [buildingId]);
 
@@ -119,8 +122,8 @@ const roomOptions = useMemo(
   const handleClear = () => {
     setRooms("all");
     setBlock("all");
-    setPrice(2_000_000);
-    setAppliedPrice(2_000_000);
+    setPrice(filterOptions?.max_price ?? MAX_PRICE);
+    setAppliedPrice(filterOptions?.max_price ?? MAX_PRICE);
     setPage(1);
   };
 
@@ -188,7 +191,7 @@ const roomOptions = useMemo(
             <Slider
               value={price}
               min={0}
-              max={MAX_PRICE}
+              max={filterOptions?.max_price ?? MAX_PRICE}
               step={50_000}
               onChange={(_, val) => setPrice(val as number)}
               sx={{

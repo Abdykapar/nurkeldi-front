@@ -3,9 +3,9 @@ import { initReactI18next } from "react-i18next";
 import ky from "./locales/ky.json";
 import ru from "./locales/ru.json";
 import en from "./locales/en.json";
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY } from "./constants";
 
-export const DEFAULT_LANGUAGE = "ru";
-export const LANGUAGE_STORAGE_KEY = "nurkeldi-language";
+export { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY };
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({

@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer";
 import ProfileGate from "@/components/profile/ProfileGate";
 import { getWebsiteHome } from "@/services/website.service";
-import { DEFAULT_LANGUAGE } from "@/i18n/config";
+import { DEFAULT_LANGUAGE } from "@/i18n/constants";
 
 // User-specific, behind-auth page - never statically prerender it (the build
 // environment can't reach the backend anyway, and the content shouldn't be

@@ -20,7 +20,7 @@ import Contact from "../Contact";
 import { useTranslation } from "react-i18next";
 
 export default function BuildingMain() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams<{ id: string }>();
 
   const [data, setData] = useState<any>(null);
@@ -56,10 +56,10 @@ export default function BuildingMain() {
   useEffect(() => {
     const fetch = async () => {
       if (id) {
-        const building = await getWebsiteBuildingById(id);
+        const building = await getWebsiteBuildingById(id, i18n.language);
         setData(building);
 
-        const data = await getWebsiteHome();
+        const data = await getWebsiteHome(i18n.language);
         setContact(data);
       }
     };

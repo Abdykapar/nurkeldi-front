@@ -7,7 +7,8 @@
       "news": "News",
       "additional": "Useful",
       "feedback": "Reviews",
-      "contact": "Contact"
+      "contact": "Contact",
+      "vacancy": "Vacancies"
     }
   },
   "hero": {
@@ -190,5 +191,22 @@
   "news": "News",
   "additional": "Useful",
   "feedback": "Reviews",
-  "contact": "Contact"
+  "contact": "Contact",
+  "vacancies": {
+    "title": "VACANCIES",
+    "position": "Position",
+    "requirements": "Requirements",
+    "form": {
+      "title": "SEND RESUME",
+      "fullnamePlaceholder": "Your full name",
+      "vacancyPlaceholder": "Select a vacancy",
+      "positionPlaceholder": "Position",
+      "phonePlaceholder": "Phone number",
+      "commentsPlaceholder": "Comments",
+      "attachFile": "Attach file",
+      "submit": "Send resume",
+      "error": "Failed to send resume. Please try again later.",
+      "success": "Resume sent successfully!"
+    }
+  }
 }

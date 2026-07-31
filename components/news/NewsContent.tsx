@@ -8,6 +8,7 @@ import Header from "../Header";
 import NewsItem from "./NewsItem";
 import Contact from "../Contact";
 import Footer from "../Footer";
+import { useTranslation } from "react-i18next";
 
 const menus = [
   { name: "О Нас", link: "/about" },
@@ -28,16 +29,17 @@ type NewsData = {
 
 export default function NewsContent() {
   const { id } = useParams<{ id: string }>();
+  const { i18n } = useTranslation();
 
   const [data, setData] = useState<NewsData | null>(null);
   const [contact, setContact] = useState<any>(null);
 
   useEffect(() => {
     const fetch = async () => {
-      const _data = await getWebsiteNewsById(id);
+      const _data = await getWebsiteNewsById(id, i18n.language);
       setData(_data);
 
-      const data = await getWebsiteHome();
+      const data = await getWebsiteHome(i18n.language);
       setContact(data);
     };
 

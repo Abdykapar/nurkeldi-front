@@ -7,9 +7,7 @@ import type { Swiper as SwiperType } from "swiper";
 import { useTranslation } from "react-i18next";
 
 function getYoutubeId(url: string): string | null {
-  const match = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
-  );
+  const match = url?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
   return match ? match[1] : null;
 }
 

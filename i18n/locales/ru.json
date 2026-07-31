@@ -7,7 +7,8 @@
       "news": "Новости",
       "additional": "Полезное",
       "feedback": "Отзывы",
-      "contact": "Контакты"
+      "contact": "Контакты",
+      "vacancy": "Вакансии"
     }
   },
   "hero": {
@@ -190,5 +191,22 @@
   "news": "Новости",
   "additional": "Полезное",
   "feedback": "Отзывы",
-  "contact": "Контакты"
+  "contact": "Контакты",
+  "vacancies": {
+    "title": "ВАКАНСИИ",
+    "position": "Должность",
+    "requirements": "Условия",
+    "form": {
+      "title": "ОТПРАВИТЬ РЕЗЮМЕ",
+      "fullnamePlaceholder": "Ваше ФИО",
+      "vacancyPlaceholder": "Выберите вакансию",
+      "positionPlaceholder": "Должность",
+      "phonePlaceholder": "Номер телефона",
+      "commentsPlaceholder": "Комментарии",
+      "attachFile": "Прикрепить файл",
+      "submit": "Отправить резюме",
+      "error": "Не удалось отправить резюме. Попробуйте позже.",
+      "success": "Резюме успешно отправлено!"
+    }
+  }
 }

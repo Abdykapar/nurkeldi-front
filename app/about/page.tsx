@@ -33,7 +33,7 @@ export default function AboutPage() {
       const data = await getWebsiteAbout(i18n.language);
       setData(data);
 
-      const _data = await getWebsiteHome();
+      const _data = await getWebsiteHome(i18n.language);
       setContact(_data);
     };
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
 
       <AboutManagement data={data} />
       <AboutTeam data={data} />
-      <BuildingMedia data={data} />
+      <BuildingMedia data={{ media_links: data?.media.map((i) => i.link) ?? [] }} />
       <BuildingGallery data={data} />
       <BuildingAwards data={data?.awards ?? []} title={t("building.awards.title")} />
       <BuildingAwards data={data?.licenses ?? []} title={t("building.licenses.title")} />

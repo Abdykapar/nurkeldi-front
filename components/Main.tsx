@@ -28,12 +28,12 @@ function LoginButton() {
 }
 
 export default function Main() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [data, setData] = useState<HomeResponse | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const data = await getWebsiteHome();
+      const data = await getWebsiteHome(i18n.language);
       setData(data);
     };
 
@@ -58,8 +58,8 @@ export default function Main() {
       link: "/#additional-info"
     },
     {
-      name: t("header.menu.feedback"),
-      link: "/#feedback"
+      name: t("header.menu.vacancy"),
+      link: "/vacancies"
     },
     {
       name: t("header.menu.contact"),

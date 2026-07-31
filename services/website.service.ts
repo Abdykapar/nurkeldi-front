@@ -120,8 +120,8 @@ export async function getWebsiteAbout(lang: string): Promise<AboutResponse> {
 export async function getWebsiteBuildings(): Promise<BuildingListItem[]> {
   return apiFetch(`website/buildings/`);
 }
-export async function getWebsiteBuildingById(id: string): Promise<BuildingDetail> {
-  return apiFetch(`website/buildings/${id}/`);
+export async function getWebsiteBuildingById(id: string, lang: string): Promise<BuildingDetail> {
+  return apiFetch(`website/buildings/${id}/${lang ? "?lang=" + lang : ""}`);
 }
 export async function getWebsiteHome(lang?: string): Promise<HomeResponse> {
   return apiFetch(`website/home/${lang ? "?lang=" + lang : ""}`);
@@ -129,9 +129,22 @@ export async function getWebsiteHome(lang?: string): Promise<HomeResponse> {
 export async function getWebsiteNews(): Promise<NewsItem[]> {
   return apiFetch(`website/news/`);
 }
-export async function getWebsiteNewsById(id: string): Promise<NewsItem> {
-  return apiFetch(`website/news/${id}/`);
+export async function getWebsiteNewsById(id: string, lang?: string): Promise<NewsItem> {
+  return apiFetch(`website/news/${id}/${lang ? "?lang=" + lang : ""}`);
 }
-export async function getWebsiteVacancies(): Promise<unknown[]> {
-  return apiFetch(`website/vacancies/`);
+export interface VacancyItem {
+  id: string;
+  position: string;
+  requirements: string;
+}
+
+export async function getWebsiteVacancies(lang?: string): Promise<{ vacancies: VacancyItem[] }> {
+  return apiFetch(`website/vacancies/${lang ? "?lang=" + lang : ""}`);
+}
+
+export async function sendWebsiteResumes(formData: FormData): Promise<unknown[]> {
+  return apiFetch(`website/resumes/`, {
+    method: "POST",
+    body: formData
+  });
 }

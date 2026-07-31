@@ -7,7 +7,8 @@
       "news": "Жаңылыктар",
       "additional": "Пайдалуу",
       "feedback": "Пикирлер",
-      "contact": "Байланыш"
+      "contact": "Байланыш",
+      "vacancy": "Вакансиялар"
     }
   },
   "hero": {
@@ -190,5 +191,22 @@
   "news": "Жаңылыктар",
   "additional": "Пайдалуу",
   "feedback": "Пикирлер",
-  "contact": "Байланыш"
+  "contact": "Байланыш",
+  "vacancies": {
+    "title": "ВАКАНСИЯЛАР",
+    "position": "Кызмат орду",
+    "requirements": "Шарттар",
+    "form": {
+      "title": "РЕЗЮМЕ ЖӨНӨТҮҮ",
+      "fullnamePlaceholder": "Аты-жөнүңүз",
+      "vacancyPlaceholder": "Бош орунду тандаңыз",
+      "positionPlaceholder": "Кызмат орду",
+      "phonePlaceholder": "Телефон номери",
+      "commentsPlaceholder": "Комментарийлер",
+      "attachFile": "Файл тиркөө",
+      "submit": "Резюме жөнөтүү",
+      "error": "Резюме жөнөтүлгөн жок. Кийинчерээк аракет кылыңыз.",
+      "success": "Резюме ийгиликтүү жөнөтүлдү!"
+    }
+  }
 }

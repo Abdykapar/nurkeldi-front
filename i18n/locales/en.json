@@ -171,9 +171,16 @@
       "payButton": "Pay via"
     },
     "chat": {
-      "headerName": "Anna de Armas",
+      "headerName": "Support",
       "placeholder": "Write something...",
-      "send": "Send"
+      "send": "Send",
+      "you": "You",
+      "loading": "Loading...",
+      "empty": "No messages yet",
+      "error": "Failed to load chat",
+      "retry": "Retry",
+      "sending": "Sending...",
+      "connectionLost": "Connection lost, reconnecting..."
     },
     "payments": {
       "date": "Date",

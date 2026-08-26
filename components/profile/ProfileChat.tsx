@@ -28,7 +28,9 @@ export default function ProfileChat() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [connectionLost, setConnectionLost] = useState(false);
+  const [socketGaveUp, setSocketGaveUp] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [socketRetryKey, setSocketRetryKey] = useState(0);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -74,6 +76,7 @@ export default function ProfileChat() {
         opened = true;
         attempts = 0;
         setConnectionLost(false);
+        setSocketGaveUp(false);
         setError(null);
         socket?.send(
           JSON.stringify({
@@ -136,6 +139,7 @@ export default function ProfileChat() {
         if (stopped || event.code === 4401 || event.code === 4403) return;
         if (attempts >= 5) {
           setConnectionLost(false);
+          setSocketGaveUp(true);
           setError((prev) => prev ?? t("profile.chat.error"));
           return;
         }
@@ -152,7 +156,13 @@ export default function ProfileChat() {
       if (reconnectTimer) clearTimeout(reconnectTimer);
       socket?.close();
     };
-  }, [conversation?.id, token, user?.id, t]);
+  }, [conversation?.id, token, user?.id, t, socketRetryKey]);
+
+  function reconnectSocket() {
+    setError(null);
+    setSocketGaveUp(false);
+    setSocketRetryKey((k) => k + 1);
+  }
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ block: "end" });
@@ -196,6 +206,14 @@ export default function ProfileChat() {
           <span className="text-xs text-amber-300">
             {t("profile.chat.connectionLost")}
           </span>
+        )}
+        {socketGaveUp && (
+          <button
+            onClick={reconnectSocket}
+            className="text-xs text-amber-300 underline hover:text-amber-200"
+          >
+            {t("profile.chat.reconnect")}
+          </button>
         )}
       </div>
 

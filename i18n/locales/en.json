@@ -180,7 +180,8 @@
       "error": "Failed to load chat",
       "retry": "Retry",
       "sending": "Sending...",
-      "connectionLost": "Connection lost, reconnecting..."
+      "connectionLost": "Connection lost, reconnecting...",
+      "reconnect": "Reconnect"
     },
     "payments": {
       "date": "Date",

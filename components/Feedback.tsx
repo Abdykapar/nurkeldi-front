@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import Image from "next/image";
 import Comment from "./icons/Comment";
 import SimpleSlider from "./elements/SimpleSlider";
 import { useTranslation } from "react-i18next";
@@ -11,7 +10,7 @@ function FeedbackCard({ data }: { data: { name: string; avatar: { file: string }
     <div className="rounded-lg overflow-hidden flex flex-col gap-4 p-4 border border-(--color-gray)">
       <div className="flex items-center justify-between">
         <div className="flex gap-4 items-start">
-          <Image
+          <img
             src={data?.avatar?.file}
             alt={data.name}
             width={32}

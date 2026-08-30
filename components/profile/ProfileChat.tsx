@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useAppSelector } from "@/store/hooks";
 import {
@@ -270,7 +269,7 @@ export default function ProfileChat() {
                     </span>
                   </div>
                 </div>
-                <Image
+                <img
                   src={user?.profile_picture?.file || "/customer.png"}
                   alt={t("profile.chat.you")}
                   width={40}
@@ -280,7 +279,7 @@ export default function ProfileChat() {
               </div>
             ) : (
               <div key={msg.id} className="flex items-end gap-2">
-                <Image
+                <img
                   src={msg.sender.profile_picture?.file || "/customer.png"}
                   alt={msg.sender.name}
                   width={40}

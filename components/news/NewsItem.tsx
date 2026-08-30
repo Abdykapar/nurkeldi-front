@@ -1,6 +1,5 @@
 import React from "react";
 import BackButton from "../buttons/BackButton";
-import Image from "next/image";
 
 export default function NewsItem({
   title,
@@ -24,7 +23,7 @@ export default function NewsItem({
             industry
           </p> */}
 
-          {cover && <Image src={cover} alt="" width={874} height={432} className="mb-6 mt-6" />}
+          {cover && <img src={cover} alt="" width={874} height={432} className="mb-6 mt-6" />}
 
           <h2 className="text-[var(--color-red)] text-[32px] font-medium">{title}</h2>
 

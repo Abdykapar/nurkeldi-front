@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -167,7 +166,7 @@ function Lightbox({ images, index, reduced, onClose, onNavigate }: LightboxProps
 
       <div className="relative mx-16 w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative aspect-video">
-          <Image src={current.src} alt={current.alt} fill className="object-contain" priority />
+          <img src={current.src} alt={current.alt} className="absolute inset-0 w-full h-full object-contain" />
         </div>
         {current.caption && <p className="mt-3 text-center text-white/70 text-sm">{current.caption}</p>}
       </div>
@@ -228,15 +227,13 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
                   style={{ flex: row.fractions[imgIdx] }}
                   aria-label={`View ${img.alt}`}
                 >
-                  <Image
+                  <img
                     src={img.src}
                     alt={img.alt}
-                    fill
                     className={[
-                      "object-cover",
+                      "absolute inset-0 w-full h-full object-cover",
                       reduced ? "" : "transition-transform duration-400 ease-out group-hover:scale-105"
                     ].join(" ")}
-                    priority={flatIdx === 0}
                   />
                   {img.caption && (
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent pt-8 p-3 pointer-events-none">

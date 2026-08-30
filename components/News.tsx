@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import Image from "next/image";
 import { useSwiper } from "swiper/react";
 import IconButton from "./buttons/IconButton";
 import LeftCircleArrow from "./icons/LeftCircleArrow";
@@ -14,7 +13,7 @@ function NewsCard({ data }: { data: any }) {
   return (
     <Link href={`/news/${data.id}`}>
       <div className="rounded-lg overflow-hidden flex flex-col gap-2">
-        <Image
+        <img
           src={data.cover?.file}
           alt={data.title}
           width={429}

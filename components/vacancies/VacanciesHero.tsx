@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import BackButton from "../buttons/BackButton";
 
@@ -13,7 +12,7 @@ export default function VacanciesHero() {
             ХОТИТЕ РАБОТАТЬ В
           </p>
 
-          <Image
+          <img
             src="/logo-2.png"
             alt="Nurkeldi Kurulush"
             width={160}
@@ -36,45 +35,40 @@ export default function VacanciesHero() {
 
         <div className="grid grid-cols-2 gap-3">
           <div className="relative w-full h-[340px]">
-            <Image
+            <img
               src="/about-us.png"
               alt="Nurkeldi building"
-              fill
-              className="object-cover rounded-xl"
+              className="absolute inset-0 w-full h-full object-cover rounded-xl"
             />
           </div>
           <div className="flex flex-col gap-3">
             <div className="relative w-full h-[160px]">
-              <Image
+              <img
                 src="/about-us.png"
                 alt="Nurkeldi building"
-                fill
-                className="object-cover rounded-xl"
+                className="absolute inset-0 w-full h-full object-cover rounded-xl"
               />
             </div>
             <div className="relative w-full h-[160px]">
-              <Image
+              <img
                 src="/about-us.png"
                 alt="Nurkeldi building"
-                fill
-                className="object-cover rounded-xl"
+                className="absolute inset-0 w-full h-full object-cover rounded-xl"
               />
             </div>
           </div>
           <div className="relative w-full h-[160px]">
-            <Image
+            <img
               src="/about-us.png"
               alt="Nurkeldi building"
-              fill
-              className="object-cover rounded-xl"
+              className="absolute inset-0 w-full h-full object-cover rounded-xl"
             />
           </div>
           <div className="relative w-full h-[160px]">
-            <Image
+            <img
               src="/about-us.png"
               alt="Nurkeldi building"
-              fill
-              className="object-cover rounded-xl"
+              className="absolute inset-0 w-full h-full object-cover rounded-xl"
             />
           </div>
         </div>

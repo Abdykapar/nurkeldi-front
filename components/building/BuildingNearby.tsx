@@ -2,7 +2,6 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { useTranslation } from "react-i18next";
@@ -34,7 +33,7 @@ export default function BuildingNearby({ data }: any) {
           <SwiperSlide key={i}>
             <div>
               <div className="relative w-full h-40 rounded-xl overflow-hidden">
-                <Image src={item.image} alt={item.label} fill className="object-cover" />
+                <img src={item.image} alt={item.label} className="absolute inset-0 w-full h-full object-cover" />
               </div>
               <p className="mt-2 text-sm text-gray-700">{item.label}</p>
             </div>

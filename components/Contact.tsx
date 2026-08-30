@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import Image from "next/image";
 import ContactMap from "./ContactMap";
 import { useTranslation } from "react-i18next";
 

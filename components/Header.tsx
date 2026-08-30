@@ -1,4 +1,3 @@
-import Image from "next/image";
 import SearchButton from "./SearchButton";
 import LanguageSelector from "./LanguageSelector";
 import AuthArea from "./AuthArea";
@@ -9,7 +8,7 @@ export default function Header({ menus }: { menus: { name: string; link: string 
   return (
     <div className="flex items-center justify-between h-16 md:h-24 px-4 md:px-0 gap-2">
       <Link href="/">
-        <Image src="/logo.png" alt="Logo" width={120} height={36} className="md:w-40 md:h-12" />
+        <img src="/logo.png" alt="Logo" width={120} height={36} className="md:w-40 md:h-12" />
       </Link>
 
       <ul className="hidden md:flex text-white items-center justify-center gap-8">

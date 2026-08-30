@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import Image from "next/image";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import Facebook from "./icons/Facebook";
@@ -17,7 +16,7 @@ export default function Footer({ data }: any) {
     <footer className="bg-(--color-black) mt-10 pt-14 pb-5.75">
       <div className="max-w-330 mx-auto text-center text-white">
         <div className="flex flex-col gap-10 items-center justify-center max-w-[554px] mx-auto">
-          <Image src="/logo.png" alt="Nurkeldi Logo" width={160} height={48} />
+          <img src="/logo.png" alt="Nurkeldi Logo" width={160} height={48} />
 
           <ul className="flex text-white items-center justify-center gap-8">
             <li>

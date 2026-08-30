@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 
 export default function MobileNav({ menus }: { menus: { name: string; link: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -31,7 +30,7 @@ export default function MobileNav({ menus }: { menus: { name: string; link: stri
         }`}
       >
         <div className="flex items-center justify-between px-6 h-20 border-b border-white/10">
-          <Image src="/logo.png" alt="Logo" width={120} height={36} />
+          <img src="/logo.png" alt="Logo" width={120} height={36} />
           <button
             onClick={() => setOpen(false)}
             className="text-white text-3xl leading-none cursor-pointer"

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import BlackButton from "./buttons/BlackButton";
 
@@ -23,7 +22,7 @@ export default function AboutUs({ data }: { data?: AboutUsData | null; back?: bo
       <div className="grid grid-cols-2 gap-8">
         <div className="flex flex-col items-start justify-center gap-4">
           <h2 className="text-(--color-red) text-[32px] font-medium">{data?.main_text}</h2>
-          <Image src="/logo-2.png" alt="About Us" width={240} height={96} />
+          <img src="/logo-2.png" alt="About Us" width={240} height={96} />
           <p className="text-(--color-black)">{data?.description}</p>
           <div className="flex justify-start mt-4">
             <BlackButton href={`/about`} label={t("building.readMore")} />
@@ -33,7 +32,7 @@ export default function AboutUs({ data }: { data?: AboutUsData | null; back?: bo
         <div className="flex gap-4">
           <div className="flex items-center justify-center flex-col gap-4">
             {firstTwoImages.map((i) => (
-              <Image
+              <img
                 key={i.id}
                 src={i.file}
                 alt="About us"
@@ -45,7 +44,7 @@ export default function AboutUs({ data }: { data?: AboutUsData | null; back?: bo
           </div>
           <div className="flex items-center justify-center flex-col gap-4">
             {otherImages?.map((i) => (
-              <Image
+              <img
                 key={i.id}
                 src={i.file}
                 alt="About Us"

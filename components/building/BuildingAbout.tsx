@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { useMemo } from "react";
@@ -36,7 +35,7 @@ export default function BuildingAbout({ data }: any) {
         <div className="flex gap-4">
           <div className="flex items-center justify-center flex-col gap-4">
             {firstTwo?.map((i: any) => (
-              <Image
+              <img
                 key={i.file_name}
                 src={i.file}
                 alt={t("building.about.imageAlt")}
@@ -48,7 +47,7 @@ export default function BuildingAbout({ data }: any) {
           </div>
           <div className="flex items-center justify-center flex-col gap-4">
             {lastThree?.map((i: any) => (
-              <Image
+              <img
                 key={i.file_name}
                 src={i.file}
                 alt={t("building.about.imageAlt")}
@@ -67,7 +66,7 @@ export default function BuildingAbout({ data }: any) {
             {t("building.about.masterPlanTitle")}
           </h2>
 
-          <Image
+          <img
             src={data?.master_plan?.file}
             alt={t("building.about.masterPlanAlt")}
             width={1320}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { useTranslation } from "react-i18next";
@@ -57,11 +56,10 @@ export default function BuildingMedia({ data }: { data?: unknown }) {
                     aria-label={t("building.media.watchVideo", { index: i + 1 })}
                   >
                     {videoId && (
-                      <Image
+                      <img
                         src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
                         alt={t("building.media.itemTitle", { index: i + 1 })}
-                        fill
-                        className="object-cover"
+                        className="absolute inset-0 w-full h-full object-cover"
                       />
                     )}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">

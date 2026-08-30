@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { AboutResponse } from "@/services/website.service";
@@ -17,7 +16,7 @@ export default function AboutTeam({ data }: { data: AboutResponse | null }) {
         <div className="flex gap-4">
           <div className="flex flex-col gap-4">
             {firstTwoImage.map((i) => (
-              <Image
+              <img
                 key={i.file}
                 src={i.file}
                 alt={t("building.team.photoAlt")}
@@ -29,7 +28,7 @@ export default function AboutTeam({ data }: { data: AboutResponse | null }) {
           </div>
           <div className="flex flex-col gap-4 mt-8">
             {lastTwoImage.map((i) => (
-              <Image
+              <img
                 key={i.file}
                 src={i.file}
                 alt={t("building.team.photoAlt")}

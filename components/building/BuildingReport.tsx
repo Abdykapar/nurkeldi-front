@@ -2,7 +2,6 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { useTranslation } from "react-i18next";
@@ -34,11 +33,10 @@ export default function BuildingReport({ data }: any) {
           <SwiperSlide key={i}>
             <div>
               <div className="relative w-full h-40 rounded-xl overflow-hidden">
-                <Image
+                <img
                   src={item.image}
                   alt={t("building.report.alt", { date: item.date })}
-                  fill
-                  className="object-cover"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
               <p className="mt-2 text-sm text-gray-500">{item.date}</p>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import type { AboutResponse } from "@/services/website.service";
 
@@ -15,7 +14,7 @@ export default function AboutManagement({ data }: { data: AboutResponse | null }
               key={person.title}
               className={`flex gap-4 ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}
             >
-              <Image src={person.photo?.file} alt={person.title} width={318} height={448} />
+              <img src={person.photo?.file} alt={person.title} width={318} height={448} />
               <div className="px-6 flex flex-col justify-center">
                 <p className="text-white text-[24px]">{person.title}</p>
                 <p className="text-gray-400 text-[16px] mt-2">{person.description}</p>

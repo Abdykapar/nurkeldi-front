@@ -2,7 +2,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 
@@ -27,7 +26,7 @@ export default function BuildingAwards({ data, title }: any) {
           <SwiperSlide key={i}>
             <div>
               <div className="relative w-full h-40 rounded-xl overflow-hidden">
-                <Image src={item.file} alt="" fill className="object-cover" />
+                <img src={item.file} alt="" className="absolute inset-0 w-full h-full object-cover" />
               </div>
               {/* <p className="mt-2 text-sm text-gray-700">{item.label}</p> */}
             </div>

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import Image from "next/image";
 import React from "react";
 import BlackButton from "./buttons/BlackButton";
 import { useTranslation } from "react-i18next";
@@ -23,7 +22,7 @@ function ObjectCard({
 }) {
   return (
     <div className="rounded-lg overflow-hidden flex flex-col gap-2">
-      <Image
+      <img
         src={imageSrc}
         alt={title}
         width={429}

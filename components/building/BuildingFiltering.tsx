@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import Button from "@mui/material/Button";
 import Slider from "@mui/material/Slider";
 import Pagination from "@mui/material/Pagination";
@@ -321,11 +320,10 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
           {images.map((src, i) => (
             <SwiperSlide key={i}>
               <div className="relative w-full h-full">
-                <Image
+                <img
                   src={src}
                   alt={t("building.filtering.planAlt", { index: i + 1 })}
-                  fill
-                  className="object-contain p-2"
+                  className="absolute inset-0 w-full h-full object-contain p-2"
                 />
               </div>
             </SwiperSlide>

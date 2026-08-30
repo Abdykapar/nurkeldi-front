@@ -10,15 +10,6 @@ import Contact from "../Contact";
 import Footer from "../Footer";
 import { useTranslation } from "react-i18next";
 
-const menus = [
-  { name: "О Нас", link: "/about" },
-  { name: "Объекты", link: "/#objects" },
-  { name: "Новости", link: "/#news" },
-  { name: "Услуги", link: "/#additional-info" },
-  { name: "Отзывы", link: "/#feedback" },
-  { name: "Контакты", link: "/#contact" }
-];
-
 type NewsData = {
   title: string;
   description: string;
@@ -29,7 +20,16 @@ type NewsData = {
 
 export default function NewsContent() {
   const { id } = useParams<{ id: string }>();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const menus = [
+    { name: t("header.menu.about"), link: "/about" },
+    { name: t("header.menu.objects"), link: "/#objects" },
+    { name: t("header.menu.news"), link: "/#news" },
+    { name: t("header.menu.additional"), link: "/#additional-info" },
+    { name: t("header.menu.feedback"), link: "/#feedback" },
+    { name: t("header.menu.contact"), link: "/#contact" }
+  ];
 
   const [data, setData] = useState<NewsData | null>(null);
   const [contact, setContact] = useState<any>(null);

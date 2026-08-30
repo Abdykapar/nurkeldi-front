@@ -21,7 +21,7 @@ export default function Header({ menus }: { menus: { name: string; link: string 
 
       <div className="flex items-center justify-center gap-8">
         <LanguageSelector />
-        <SearchButton />
+        {/* <SearchButton /> */}
         <AuthArea />
       </div>
 

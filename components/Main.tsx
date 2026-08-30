@@ -72,7 +72,10 @@ export default function Main() {
 
   return (
     <>
-      <div className="main-component">
+      <div
+        className="main-component"
+        style={{ backgroundImage: `url(${data?.main_image?.file ?? "/main-background.png"})` }}
+      >
         <div className="max-w-330 mx-auto px-4 md:px-0">
           <div className="flex justify-between flex-col min-h-screen md:h-screen pb-10 md:pb-26">
             <Header menus={menus} />

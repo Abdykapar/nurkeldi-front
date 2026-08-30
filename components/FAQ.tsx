@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslation } from "react-i18next";
 import IconButton from "./buttons/IconButton";
 import Minus from "./icons/Minus";
 import Plus from "./icons/Plus";
@@ -23,24 +24,16 @@ function FAQCard({ question, answer }: { question: string; answer: string }) {
 }
 
 export default function FAQ() {
+  const { t } = useTranslation();
   return (
     <div className="max-w-[1320px] mx-auto mt-[80px] md:mt-[172px] px-4 md:px-0">
       <h2 className="text-[var(--color-red)] text-[32px] font-medium text-center">
-        FAQ
+        {t("faq.title")}
       </h2>
       <div className="flex flex-col gap-4 mt-[42px]">
-        <FAQCard
-          question="Какой срок строительства?"
-          answer="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
-        />
-        <FAQCard
-          question="Какие материалы используются?"
-          answer="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
-        />
-        <FAQCard
-          question="Какие гарантии предоставляются?"
-          answer="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to` make a type specimen book."
-        />
+        <FAQCard question={t("faq.items.1.question")} answer={t("faq.items.1.answer")} />
+        <FAQCard question={t("faq.items.2.question")} answer={t("faq.items.2.answer")} />
+        <FAQCard question={t("faq.items.3.question")} answer={t("faq.items.3.answer")} />
       </div>
     </div>
   );

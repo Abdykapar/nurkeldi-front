@@ -20,6 +20,7 @@ function ObjectCard({
   apartments_left: string;
   id: string;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="rounded-lg overflow-hidden flex flex-col gap-2">
       <img
@@ -32,17 +33,17 @@ function ObjectCard({
       <h3 className="text-[var(--color-red)] text-[24px]">{title}</h3>
       <div className="grid grid-cols-2 gap-2 text-[var(--color-black)] ">
         {/* <div className="flex justify-between items-center"> */}
-        <p>Город: {city}</p>
-        <p>Статус: {status}</p>
+        <p>{t("objectCard.city")} {city}</p>
+        <p>{t("objectCard.status")} {status}</p>
         {/* </div>
         <div> */}
-        <p>Здача: {handover}</p>
-        <p>Квартир осталось: {apartments_left}</p>
+        <p>{t("objectCard.handover")} {handover}</p>
+        <p>{t("objectCard.apartmentsLeft")} {apartments_left}</p>
         {/* </div> */}
       </div>
 
       <div className="flex justify-start mt-4">
-        <BlackButton href={`/building/${id}`} label="Подробнее" />
+        <BlackButton href={`/building/${id}`} label={t("objectCard.details")} />
       </div>
     </div>
   );

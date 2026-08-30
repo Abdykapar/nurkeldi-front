@@ -218,14 +218,46 @@
   "room": "Кабинет",
   "logout": "Чыгуу",
   "objects": "Объекттер",
+  "objectCard": {
+    "city": "Шаар:",
+    "status": "Статус:",
+    "handover": "Тапшыруу:",
+    "apartmentsLeft": "Батир калды:",
+    "details": "Толугураак"
+  },
   "news": "Жаңылыктар",
   "additional": "Пайдалуу",
   "feedback": "Пикирлер",
   "contact": "Байланыш",
+  "search": {
+    "placeholder": "Эмнени издеп жатасыз?",
+    "resultPlaceholder": "Lorem Ipsum has been the industry standard dummy text ever"
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "1": {
+        "question": "Курулуштун мөөнөтү канча?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      "2": {
+        "question": "Кандай материалдар колдонулат?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      "3": {
+        "question": "Кандай кепилдиктер берилет?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      }
+    }
+  },
   "vacancies": {
     "title": "ВАКАНСИЯЛАР",
     "position": "Кызмат орду",
     "requirements": "Шарттар",
+    "hero": {
+      "eyebrow": "ИШТЕГИҢИЗ КЕЛЕБИ",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    },
     "form": {
       "title": "РЕЗЮМЕ ЖӨНӨТҮҮ",
       "fullnamePlaceholder": "Аты-жөнүңүз",

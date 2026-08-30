@@ -218,14 +218,46 @@
   "room": "Room",
   "logout": "Logout",
   "objects": "Objects",
+  "objectCard": {
+    "city": "City:",
+    "status": "Status:",
+    "handover": "Handover:",
+    "apartmentsLeft": "Apartments left:",
+    "details": "Details"
+  },
   "news": "News",
   "additional": "Useful",
   "feedback": "Reviews",
   "contact": "Contact",
+  "search": {
+    "placeholder": "What are you looking for?",
+    "resultPlaceholder": "Lorem Ipsum has been the industry standard dummy text ever"
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "1": {
+        "question": "What is the construction timeline?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      "2": {
+        "question": "What materials are used?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      "3": {
+        "question": "What guarantees are provided?",
+        "answer": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      }
+    }
+  },
   "vacancies": {
     "title": "VACANCIES",
     "position": "Position",
     "requirements": "Requirements",
+    "hero": {
+      "eyebrow": "WANT TO WORK AT",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    },
     "form": {
       "title": "SEND RESUME",
       "fullnamePlaceholder": "Your full name",

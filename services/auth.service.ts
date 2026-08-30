@@ -65,7 +65,8 @@ export async function create(data: CreateUser): Promise<LoginUser> {
 export async function confirmPassword(data: { password: string; token: string }): Promise<void> {
   return apiFetch("accounts/password/confirm/", {
     method: "POST",
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
+    auth: false
   });
 }
 
@@ -96,7 +97,8 @@ export async function changePassword(oldPassword: string, newPassword: string): 
 export async function reset(email: string): Promise<void> {
   return apiFetch("accounts/password/reset/", {
     method: "POST",
-    body: JSON.stringify({ email })
+    body: JSON.stringify({ email }),
+    auth: false
   });
 }
 

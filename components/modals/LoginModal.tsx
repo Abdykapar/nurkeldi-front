@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Link from "next/link";
 import GreenButton from "../buttons/GreenButton";
 import Input from "../elements/Input";
 import LabelWrapper from "../elements/LabelWrapper";
@@ -68,12 +69,14 @@ export default function LoginModal({ open, close }: { open: boolean; close: () =
             <GreenButton
               label={loading ? t("login.submit") + "..." : t("login.submit")}
               disabled={loading}
-              styles="rounded-[8px]! h-[48px] items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+              styles="rounded-[8px]! h-[48px] w-full items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
             />
 
             <div className="text-[12px] flex gap-1">
               {t("login.forgotPassword")}
-              <span className="text-(--color-red)">{t("login.resetPassword")}</span>
+              <Link href="/reset-password" onClick={close} className="text-(--color-red)">
+                {t("login.resetPassword")}
+              </Link>
             </div>
           </div>
         </div>

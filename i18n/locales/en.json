@@ -37,6 +37,28 @@
     "resetPassword": "Reset your password",
     "error": "Invalid e-mail or password"
   },
+  "resetPasswordPage": {
+    "title": "Password recovery",
+    "description": "Enter the e-mail linked to your account and we will send you a link to reset your password",
+    "email": "E-mail",
+    "emailPlaceholder": "anadearmas@gmail.com",
+    "submit": "Send",
+    "success": "We've sent a password reset link to your e-mail",
+    "error": "Failed to send the e-mail. Please check the address and try again",
+    "backHome": "Back to home"
+  },
+  "setPasswordPage": {
+    "title": "New password",
+    "description": "Come up with a new password to log in to your account",
+    "password": "New password",
+    "passwordPlaceholder": "Enter a new password",
+    "repeatPassword": "Repeat password",
+    "repeatPasswordPlaceholder": "Repeat the new password",
+    "submit": "Save",
+    "success": "Password changed successfully. Redirecting you to the home page...",
+    "error": "Failed to change the password. The link may have expired",
+    "mismatch": "Passwords do not match"
+  },
   "requestCall": {
     "fullName": "Your full name",
     "phone": "Phone number",

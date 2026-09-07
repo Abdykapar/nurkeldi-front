@@ -9,7 +9,11 @@ import { styled } from "@mui/material/styles";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination as SwiperPagination } from "swiper/modules";
 import { useTranslation } from "react-i18next";
-import { apartmentsList, ApartmentInterface, apartmentsFilterOptions } from "@/services/apartment.service";
+import {
+  apartmentsList,
+  ApartmentInterface,
+  apartmentsFilterOptions,
+} from "@/services/apartment.service";
 
 /* ─── Styled buttons ─────────────────────────────────────────────────────── */
 
@@ -27,8 +31,8 @@ const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
   "&:hover": {
     borderColor: "#E31E24",
     color: "#E31E24",
-    backgroundColor: "transparent"
-  }
+    backgroundColor: "transparent",
+  },
 }));
 
 /* ─── Constants ──────────────────────────────────────────────────────────── */
@@ -38,7 +42,11 @@ const MAX_PRICE = 10_000_000;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
-export default function BuildingFiltering({ buildingId }: { buildingId?: string }) {
+export default function BuildingFiltering({
+  buildingId,
+}: {
+  buildingId?: string;
+}) {
   const { t } = useTranslation();
   const [rooms, setRooms] = useState<string>("all");
   const [block, setBlock] = useState<string>("all");
@@ -74,7 +82,7 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
       block: block !== "all" ? block : undefined,
       max_price: appliedPrice,
       limit: PER_PAGE,
-      offset: (page - 1) * PER_PAGE
+      offset: (page - 1) * PER_PAGE,
     }).then((res) => {
       setApartments(res.results);
       setCount(res.count);
@@ -93,18 +101,20 @@ export default function BuildingFiltering({ buildingId }: { buildingId?: string 
   const blockOptions = useMemo(
     () => [
       { label: t("building.filtering.all"), value: "all" },
-      ...(filterOptions?.blocks?.map((b: string) => ({ label: b, value: b })) ?? [])
+      ...(filterOptions?.blocks?.map((b: string) => ({ label: b, value: b })) ??
+        []),
     ],
-    [t, filterOptions]
+    [t, filterOptions],
   );
 
-const roomOptions = useMemo(
-  () => [
-    { label: t("building.filtering.all"), value: "all" },
-    ...(filterOptions?.rooms?.map((b: string) => ({ label: b, value: b })) ?? [])
-  ],
-  [t, filterOptions]
-);
+  const roomOptions = useMemo(
+    () => [
+      { label: t("building.filtering.all"), value: "all" },
+      ...(filterOptions?.rooms?.map((b: string) => ({ label: b, value: b })) ??
+        []),
+    ],
+    [t, filterOptions],
+  );
 
   const totalPages = Math.max(1, Math.ceil(count / PER_PAGE));
 
@@ -135,7 +145,9 @@ const roomOptions = useMemo(
     <div className="max-w-330 mx-auto px-4 md:px-0" id="rooms">
       {/* Title */}
       <div className="flex justify-center mt-37.5 mb-8">
-        <h2 className="text-(--color-red) text-[32px] font-medium">{t("building.filtering.title")}</h2>
+        <h2 className="text-(--color-red) text-[32px] font-medium">
+          {t("building.filtering.title")}
+        </h2>
       </div>
 
       {/* Filter box */}
@@ -147,7 +159,9 @@ const roomOptions = useMemo(
         <div className="grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-x-10 gap-y-4 items-start">
           {/* Rooms */}
           <div>
-            <p className="text-sm text-gray-500 mb-2">{t("building.filtering.room")}</p>
+            <p className="text-sm text-gray-500 mb-2">
+              {t("building.filtering.room")}
+            </p>
             <div className="flex gap-2 items-center flex-wrap">
               {roomOptions.map((opt) => (
                 <FilterBtn
@@ -164,7 +178,9 @@ const roomOptions = useMemo(
 
           {/* Block */}
           <div>
-            <p className="text-sm text-gray-500 mb-2">{t("building.filtering.block")}</p>
+            <p className="text-sm text-gray-500 mb-2">
+              {t("building.filtering.block")}
+            </p>
             <div className="flex gap-2 items-center">
               {blockOptions.map((opt) => (
                 <FilterBtn
@@ -182,7 +198,9 @@ const roomOptions = useMemo(
           {/* Price */}
           <div>
             <div className="flex justify-between items-center mb-1">
-              <p className="text-sm text-gray-500">{t("building.filtering.price")}</p>
+              <p className="text-sm text-gray-500">
+                {t("building.filtering.price")}
+              </p>
               <p className="text-sm font-medium">
                 {t("building.filtering.upTo", { price: formatPrice(price) })}
               </p>
@@ -199,10 +217,10 @@ const roomOptions = useMemo(
                   width: 18,
                   height: 18,
                   "&:hover, &.Mui-focusVisible": {
-                    boxShadow: "0 0 0 8px rgba(227,30,36,0.16)"
-                  }
+                    boxShadow: "0 0 0 8px rgba(227,30,36,0.16)",
+                  },
                 },
-                "& .MuiSlider-rail": { opacity: 0.3 }
+                "& .MuiSlider-rail": { opacity: 0.3 },
               }}
             />
           </div>
@@ -210,7 +228,9 @@ const roomOptions = useMemo(
 
         {/* Footer */}
         <div className="flex items-center justify-between mt-6">
-          <p className="text-sm text-gray-500">{t("building.filtering.totalApartments", { count })}</p>
+          <p className="text-sm text-gray-500">
+            {t("building.filtering.totalApartments", { count })}
+          </p>
           <div className="flex gap-3">
             <Button
               variant="contained"
@@ -223,7 +243,7 @@ const roomOptions = useMemo(
                 paddingX: 4,
                 textTransform: "none",
                 fontWeight: 500,
-                "&:hover": { backgroundColor: "#333" }
+                "&:hover": { backgroundColor: "#333" },
               }}
             >
               {t("building.filtering.clear")}
@@ -239,7 +259,7 @@ const roomOptions = useMemo(
                 paddingX: 4,
                 textTransform: "none",
                 fontWeight: 500,
-                "&:hover": { backgroundColor: "#c9191f" }
+                "&:hover": { backgroundColor: "#c9191f" },
               }}
             >
               {t("building.filtering.search")}
@@ -255,7 +275,9 @@ const roomOptions = useMemo(
         </p>
 
         {count === 0 ? (
-          <p className="text-center text-gray-400 py-20">{t("building.filtering.notFound")}</p>
+          <p className="text-center text-gray-400 py-20">
+            {t("building.filtering.notFound")}
+          </p>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
@@ -273,17 +295,17 @@ const roomOptions = useMemo(
                   sx={{
                     "& .MuiPaginationItem-root": {
                       color: "#333",
-                      fontSize: 15
+                      fontSize: 15,
                     },
                     "& .MuiPaginationItem-root.Mui-selected": {
                       backgroundColor: "transparent",
                       color: "#E31E24",
-                      fontWeight: 700
+                      fontWeight: 700,
                     },
                     "& .MuiPaginationItem-root:hover": {
                       backgroundColor: "transparent",
-                      color: "#E31E24"
-                    }
+                      color: "#E31E24",
+                    },
                   }}
                   hidePrevButton
                   hideNextButton
@@ -304,8 +326,12 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
   const { t } = useTranslation();
   const formatNum = (n: number) => n.toLocaleString("ru-RU");
   const images = apt.photo?.file ? [apt.photo.file] : ["/general-block.png"];
-  const roomLabel = t(`building.filtering.rooms.${apt.room}`, { defaultValue: String(apt.room) });
-  const blockLabel = t(`building.filtering.blocks.${apt.block}`, { defaultValue: apt.block });
+  const roomLabel = t(`building.filtering.rooms.${apt.room}`, {
+    defaultValue: String(apt.room),
+  });
+  const blockLabel = t(`building.filtering.blocks.${apt.block}`, {
+    defaultValue: apt.block,
+  });
 
   return (
     <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col bg-[#EEEFF2]">
@@ -334,17 +360,23 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
       {/* Details */}
       <div className="px-4 pt-3 pb-2 space-y-1 text-sm flex-1 bg-[#EEEFF2]">
         <Row label={t("building.filtering.card.room")} value={roomLabel} />
-        <Row label={t("building.filtering.card.area")} value={String(apt.area)} />
+        <Row
+          label={t("building.filtering.card.area")}
+          value={String(apt.area)}
+        />
         <Row
           label={t("building.filtering.card.floor")}
           value={`${apt.floor} ${t("building.filtering.card.floorSuffix")}`}
         />
-        <Row label={t("building.filtering.card.entrance")} value={String(apt.entrance)} />
+        <Row
+          label={t("building.filtering.card.entrance")}
+          value={String(apt.entrance)}
+        />
         <Row label={t("building.filtering.card.block")} value={blockLabel} />
-        <div className="flex gap-1 pt-1">
+        {/* <div className="flex gap-1 pt-1">
           <span className="text-gray-500">{t("building.filtering.card.price")}</span>
           <span className="text-[#E31E24] font-medium">{formatNum(apt.price)}</span>
-        </div>
+        </div> */}
       </div>
 
       {/* Actions */}
@@ -362,7 +394,7 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
             textTransform: "none",
             fontWeight: 500,
             boxShadow: "none",
-            "&:hover": { backgroundColor: "#333", boxShadow: "none" }
+            "&:hover": { backgroundColor: "#333", boxShadow: "none" },
           }}
         >
           {t("building.filtering.details")}
@@ -371,7 +403,14 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
           className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:border-[#E31E24] hover:text-[#E31E24] transition-colors"
           aria-label={t("building.filtering.view360")}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
             <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>

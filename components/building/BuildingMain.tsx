@@ -69,7 +69,12 @@ export default function BuildingMain() {
 
   return (
     <>
-      <div className="main-component" style={{ backgroundImage: `url(${data?.hero?.image?.file})` }}>
+      <div
+        className="main-component"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(${data?.hero?.image?.file})`
+        }}
+      >
         <div className="max-w-330 mx-auto px-4 md:px-0">
           <div className="flex justify-between flex-col min-h-screen md:h-screen pb-10 md:pb-26">
             <Header menus={menus} />

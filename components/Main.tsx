@@ -43,46 +43,60 @@ export default function Main() {
   const menus = [
     {
       name: t("header.menu.about"),
-      link: "/#about-us"
+      link: "/#about-us",
     },
     {
       name: t("header.menu.objects"),
-      link: "/#objects"
+      link: "/#objects",
     },
     {
       name: t("header.menu.news"),
-      link: "/#news"
+      link: "/#news",
     },
     {
       name: t("header.menu.additional"),
-      link: "/#additional-info"
+      link: "/#additional-info",
     },
     {
       name: t("header.menu.vacancy"),
-      link: "/vacancies"
+      link: "/vacancies",
     },
     {
       name: t("header.menu.contact"),
-      link: "/#contact"
-    }
+      link: "/#contact",
+    },
   ];
 
-  const newsOnly = useMemo(() => data?.news?.filter((i: any) => !i.source), [data]);
-  const additionalInfo = useMemo(() => data?.news?.filter((i: any) => i.source === "useful"), [data]);
+  const newsOnly = useMemo(
+    () => data?.news?.filter((i: any) => !i.source),
+    [data],
+  );
+  const additionalInfo = useMemo(
+    () => data?.news?.filter((i: any) => i.source === "useful"),
+    [data],
+  );
 
   return (
     <>
       <div
         className="main-component"
-        style={{ backgroundImage: `url(${data?.main_image?.file ?? "/main-background.png"})` }}
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${
+            data?.main_image?.file ?? "/main-background.png"
+          })`,
+        }}
       >
         <div className="max-w-330 mx-auto px-4 md:px-0">
           <div className="flex justify-between flex-col min-h-screen md:h-screen pb-10 md:pb-26">
             <Header menus={menus} />
 
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
-              <h1 className="text-white text-5xl font-bold">{data?.main_text}</h1>
-              <p className="text-white text-lg font-medium mb-8">{data?.main_description}</p>
+              <h1 className="text-white text-5xl font-bold">
+                {data?.main_text}
+              </h1>
+              <p className="text-white text-lg font-medium mb-8">
+                {data?.main_description}
+              </p>
               <div className="flex gap-4">
                 {/* <RequestCall /> */}
                 {/* <RedButton label={t("header.login")} /> */}
@@ -100,16 +114,32 @@ export default function Main() {
                   ))}
                 </div>
                 <div className="flex items-center">
-                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.facebook || "#"} target="_blank">
+                  <Button
+                    sx={{ minWidth: "auto" }}
+                    href={data?.socials?.facebook || "#"}
+                    target="_blank"
+                  >
                     <Facebook />
                   </Button>
-                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.instagram || "#"} target="_blank">
+                  <Button
+                    sx={{ minWidth: "auto" }}
+                    href={data?.socials?.instagram || "#"}
+                    target="_blank"
+                  >
                     <Instagram />
                   </Button>
-                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.whatsapp || "#"} target="_blank">
+                  <Button
+                    sx={{ minWidth: "auto" }}
+                    href={data?.socials?.whatsapp || "#"}
+                    target="_blank"
+                  >
                     <Whatsapp />
                   </Button>
-                  <Button sx={{ minWidth: "auto" }} href={data?.socials?.telegram || "#"} target="_blank">
+                  <Button
+                    sx={{ minWidth: "auto" }}
+                    href={data?.socials?.telegram || "#"}
+                    target="_blank"
+                  >
                     <Telegram />
                   </Button>
                 </div>
@@ -121,7 +151,9 @@ export default function Main() {
                     key={st.label}
                     className="flex flex-col items-center justify-center gap-2 main-numbers"
                   >
-                    <div className="text-white text-4xl font-medium">{st.number}</div>
+                    <div className="text-white text-4xl font-medium">
+                      {st.number}
+                    </div>
                     <div className="text-white">{st.label}</div>
                   </div>
                 ))}

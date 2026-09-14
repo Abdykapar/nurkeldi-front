@@ -15,10 +15,10 @@ export default function Footer({ data }: any) {
   return (
     <footer className="bg-(--color-black) mt-10 pt-14 pb-5.75">
       <div className="max-w-330 mx-auto text-center text-white">
-        <div className="flex flex-col gap-10 items-center justify-center max-w-[554px] mx-auto">
+        <div className="flex flex-col gap-10 items-center justify-center max-w-[660px] mx-auto">
           <img src="/logo.png" alt="Nurkeldi Logo" width={160} height={48} />
 
-          <ul className="flex text-white items-center justify-center gap-8">
+          <ul className="flex text-white items-center justify-center gap-8 flex-wrap">
             <li>
               <Link href="/#about-us">{t("header.menu.about")}</Link>
             </li>
@@ -29,7 +29,9 @@ export default function Footer({ data }: any) {
               <Link href="/#news">{t("header.menu.news")}</Link>
             </li>
             <li>
-              <Link href="/#additional-info">{t("header.menu.additional")}</Link>
+              <Link href="/#additional-info">
+                {t("header.menu.additional")}
+              </Link>
             </li>
             <li>
               <Link href="/#feedback">{t("header.menu.feedback")}</Link>
@@ -40,16 +42,32 @@ export default function Footer({ data }: any) {
           </ul>
 
           <div className="flex items-center gap-1">
-            <Button sx={{ minWidth: "auto" }} href={data?.socials?.facebook || "#"} target="_blank">
+            <Button
+              sx={{ minWidth: "auto" }}
+              href={data?.socials?.facebook || "#"}
+              target="_blank"
+            >
               <Facebook />
             </Button>
-            <Button sx={{ minWidth: "auto" }} href={data?.socials?.instagram || "#"} target="_blank">
+            <Button
+              sx={{ minWidth: "auto" }}
+              href={data?.socials?.instagram || "#"}
+              target="_blank"
+            >
               <Instagram />
             </Button>
-            <Button sx={{ minWidth: "auto" }} href={data?.socials?.whatsapp || "#"} target="_blank">
+            <Button
+              sx={{ minWidth: "auto" }}
+              href={data?.socials?.whatsapp || "#"}
+              target="_blank"
+            >
               <Whatsapp />
             </Button>
-            <Button sx={{ minWidth: "auto" }} href={data?.socials?.telegram || "#"} target="_blank">
+            <Button
+              sx={{ minWidth: "auto" }}
+              href={data?.socials?.telegram || "#"}
+              target="_blank"
+            >
               <Telegram />
             </Button>
           </div>

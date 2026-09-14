@@ -17,10 +17,16 @@
 }
 
 .main-numbers {
-  padding: 0 24px;
+  padding: 0 12px;
 
   &:not(:last-child) {
     border-right: 0.5px solid rgba(255, 255, 255, 1);
+  }
+}
+
+@media (min-width: 768px) {
+  .main-numbers {
+    padding: 0 24px;
   }
 }
 .header-component {

@@ -10,7 +10,7 @@ function ObjectCard({
   status,
   handover,
   apartments_left,
-  id
+  id,
 }: {
   title: string;
   imageSrc: string;
@@ -28,17 +28,30 @@ function ObjectCard({
         alt={title}
         width={429}
         height={265}
-        style={{ borderRadius: "8px", objectFit: "cover" }}
+        style={{
+          borderRadius: "8px",
+          objectFit: "cover",
+          width: "100%",
+          height: "265px",
+        }}
       />
       <h3 className="text-[var(--color-red)] text-[24px]">{title}</h3>
       <div className="grid grid-cols-2 gap-2 text-[var(--color-black)] ">
         {/* <div className="flex justify-between items-center"> */}
-        <p>{t("objectCard.city")} {city}</p>
-        <p>{t("objectCard.status")} {status}</p>
+        <p>
+          {t("objectCard.city")} {city}
+        </p>
+        <p>
+          {t("objectCard.status")} {status}
+        </p>
         {/* </div>
         <div> */}
-        <p>{t("objectCard.handover")} {handover}</p>
-        <p>{t("objectCard.apartmentsLeft")} {apartments_left}</p>
+        <p>
+          {t("objectCard.handover")} {handover}
+        </p>
+        <p>
+          {t("objectCard.apartmentsLeft")} {apartments_left}
+        </p>
         {/* </div> */}
       </div>
 
@@ -52,15 +65,17 @@ function ObjectCard({
 export default function Objects({ data }: any) {
   const { t } = useTranslation();
   return (
-    <div className="max-w-330 mx-auto mt-43" id="objects">
-      <h2 className="text-(--color-red) text-[32px] font-medium text-center uppercase">{t("objects")}</h2>
+    <div className="max-w-330 mx-auto mt-20 md:mt-43 px-4 md:px-0" id="objects">
+      <h2 className="text-(--color-red) text-[24px] md:text-[32px] font-medium text-center uppercase">
+        {t("objects")}
+      </h2>
       {/* <p className="text-[var(--color-black)] mt-4 text-center max-w-[652px] mx-auto">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
         industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
         scrambled it to make a type specimen book.
       </p> */}
 
-      <div className="grid grid-cols-3 gap-x-4 gap-y-8 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-8 mt-8">
         {data?.map((b: any) => (
           <ObjectCard
             id={b.id}

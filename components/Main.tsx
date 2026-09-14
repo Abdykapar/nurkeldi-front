@@ -91,10 +91,10 @@ export default function Main() {
             <Header menus={menus} />
 
             <div className="flex flex-col items-start justify-center gap-4 mt-16 max-w-2xl">
-              <h1 className="text-white text-5xl font-bold">
+              <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold">
                 {data?.main_text}
               </h1>
-              <p className="text-white text-lg font-medium mb-8">
+              <p className="text-white text-base md:text-lg font-medium mb-8">
                 {data?.main_description}
               </p>
               <div className="flex gap-4">
@@ -145,7 +145,7 @@ export default function Main() {
                 </div>
               </div>
 
-              <div className="flex items-center">
+              <div className="flex items-center flex-wrap gap-y-4">
                 {data?.statistics?.map((st) => (
                   <div
                     key={st.label}

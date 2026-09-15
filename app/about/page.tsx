@@ -11,7 +11,11 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { AboutResponse, getWebsiteAbout, getWebsiteHome } from "@/services/website.service";
+import {
+  AboutResponse,
+  getWebsiteAbout,
+  getWebsiteHome,
+} from "@/services/website.service";
 import BuildingAwards from "@/components/building/BuildingAwards";
 
 export default function AboutPage() {
@@ -25,7 +29,7 @@ export default function AboutPage() {
     { name: t("header.menu.news"), link: "/#news" },
     { name: t("header.menu.additional"), link: "/#additional-info" },
     { name: t("header.menu.feedback"), link: "/#feedback" },
-    { name: t("header.menu.contact"), link: "/#contact" }
+    { name: t("header.menu.contact"), link: "/#contact" },
   ];
 
   useEffect(() => {
@@ -55,8 +59,12 @@ export default function AboutPage() {
         <div className="max-w-330 mx-auto grid grid-cols-2 md:flex md:items-center md:justify-around gap-6 md:gap-0">
           {data?.statistics?.map((s) => (
             <div key={s.label} className="flex flex-col items-center gap-2">
-              <span className="text-white text-[28px] md:text-[40px] font-medium">{s.number}</span>
-              <span className="text-gray-400 text-sm md:text-[16px] text-center">{s.label}</span>
+              <span className="text-white text-[28px] md:text-[40px] font-medium">
+                {s.number}
+              </span>
+              <span className="text-gray-400 text-sm md:text-[16px] text-center">
+                {s.label}
+              </span>
             </div>
           ))}
         </div>
@@ -64,11 +72,30 @@ export default function AboutPage() {
 
       <AboutManagement data={data} />
       <AboutTeam data={data} />
-      <BuildingMedia data={{ media_links: data?.media.map((i) => i.link) ?? [] }} />
-      <BuildingGallery data={data} />
-      <BuildingAwards data={data?.awards ?? []} title={t("building.awards.title")} />
-      <BuildingAwards data={data?.licenses ?? []} title={t("building.licenses.title")} />
-      <BuildingAwards data={data?.certificates ?? []} title={t("building.certificates.title")} />
+      {(data?.media?.length ?? 0) > 0 && (
+        <BuildingMedia
+          data={{ media_links: data?.media?.map((i) => i.link) ?? [] }}
+        />
+      )}
+      {(data?.gallery?.length ?? 0) > 0 && <BuildingGallery data={data} />}
+      {(data?.awards?.length ?? 0) > 0 && (
+        <BuildingAwards
+          data={data?.awards ?? []}
+          title={t("building.awards.title")}
+        />
+      )}
+      {(data?.licenses?.length ?? 0) > 0 && (
+        <BuildingAwards
+          data={data?.licenses ?? []}
+          title={t("building.licenses.title")}
+        />
+      )}
+      {(data?.certificates?.length ?? 0) > 0 && (
+        <BuildingAwards
+          data={data?.certificates ?? []}
+          title={t("building.certificates.title")}
+        />
+      )}
       <Contact data={contact} />
       <Footer data={contact} />
     </>

@@ -13,7 +13,15 @@ type AboutUsData = {
   intro_photos?: { id: string; file: string }[];
 };
 
-export default function AboutUs({ data }: { data?: AboutUsData | null; back?: boolean; title?: string }) {
+export default function AboutUs({
+  data,
+  readMore,
+}: {
+  data?: AboutUsData | null;
+  back?: boolean;
+  title?: string;
+  readMore?: boolean;
+}) {
   const { t } = useTranslation();
   const firstTwoImages = data?.intro_photos?.slice(0, 2) ?? [];
   const otherImages = data?.intro_photos?.slice(2, 5) ?? [];
@@ -21,12 +29,22 @@ export default function AboutUs({ data }: { data?: AboutUsData | null; back?: bo
     <div className="max-w-330 mx-auto mt-14 px-4 md:px-0" id="about-us">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="flex flex-col items-start justify-center gap-4">
-          <h2 className="text-(--color-red) text-[26px] md:text-[32px] font-medium">{data?.main_text}</h2>
-          <img src="/logo-2.png" alt="About Us" width={240} height={96} className="max-w-full h-auto" />
+          <h2 className="text-(--color-red) text-[26px] md:text-[32px] font-medium">
+            {data?.main_text}
+          </h2>
+          <img
+            src="/logo-2.png"
+            alt="About Us"
+            width={240}
+            height={96}
+            className="max-w-full h-auto"
+          />
           <p className="text-(--color-black)">{data?.description}</p>
-          <div className="flex justify-start mt-4">
-            <BlackButton href={`/about`} label={t("building.readMore")} />
-          </div>
+          {readMore && (
+            <div className="flex justify-start mt-4">
+              <BlackButton href={`/about`} label={t("building.readMore")} />
+            </div>
+          )}
         </div>
 
         <div className="flex gap-4">

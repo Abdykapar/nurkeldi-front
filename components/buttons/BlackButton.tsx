@@ -13,7 +13,7 @@ export default function BlackButton({
   href,
   ...props
 }: BlackButtonProps & (React.ButtonHTMLAttributes<HTMLButtonElement> | React.AnchorHTMLAttributes<HTMLAnchorElement>)) {
-  const className = `bg-(--color-black) text-white px-4 py-2 cursor-pointer hover:bg-stone-900 transition-colors duration-300 rounded-[30px] inline-flex shadow-[0px_8px_16px_0px_rgba(43,168,29,0.24)] ${styles}`;
+  const className = `bg-(--color-black) text-white px-4 py-2 cursor-pointer hover:bg-stone-900 transition-all duration-300 rounded-[30px] inline-flex hover:shadow-[0px_8px_16px_0px_rgba(43,168,29,0.24)] ${styles}`;
 
   if (href) {
     return (

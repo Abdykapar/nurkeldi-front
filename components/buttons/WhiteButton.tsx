@@ -13,7 +13,7 @@ export default function WhiteButton({
   href,
   ...props
 }: WhiteButtonProps & (React.ButtonHTMLAttributes<HTMLButtonElement> | React.AnchorHTMLAttributes<HTMLAnchorElement>)) {
-  const className = `bg-white text-black px-4 py-2 cursor-pointer hover:bg-sky-50 transition-colors duration-300 rounded-[30px] inline-flex shadow-[0px_8px_16px_0px_rgba(43,168,29,0.24)] ${styles}`;
+  const className = `bg-white text-black px-4 py-2 cursor-pointer hover:bg-sky-50 transition-all duration-300 rounded-[30px] inline-flex hover:shadow-[0px_8px_16px_0px_rgba(43,168,29,0.24)] ${styles}`;
 
   if (href) {
     return (

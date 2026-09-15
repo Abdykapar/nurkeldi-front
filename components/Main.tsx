@@ -82,7 +82,7 @@ export default function Main() {
         className="main-component"
         style={{
           backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${
-            data?.main_image?.file ?? "/main-background.png"
+            data?.main_image?.file
           })`,
         }}
       >
@@ -163,7 +163,7 @@ export default function Main() {
         </div>
       </div>
 
-      <AboutUs data={data?.about} />
+      <AboutUs data={data?.about} readMore={true} />
       <Objects data={data?.buildings ?? []} />
       <News data={newsOnly ?? []} />
       <AdditionalInfo data={additionalInfo ?? []} />

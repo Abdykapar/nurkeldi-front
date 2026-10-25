@@ -270,5 +270,20 @@
       "error": "Failed to send resume. Please try again later.",
       "success": "Resume sent successfully!"
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet",
+    "loading": "Loading...",
+    "error": "Failed to load notifications",
+    "markAllRead": "Mark all as read",
+    "deleteAll": "Clear",
+    "deleteAllConfirm": "Delete all notifications?",
+    "delete": "Delete",
+    "loadMore": "Show more",
+    "kind": {
+      "BROADCAST": "Announcement",
+      "PAYMENT_REMINDER": "Payment"
+    }
   }
 }

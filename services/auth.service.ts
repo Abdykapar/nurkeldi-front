@@ -21,6 +21,7 @@ export interface LoginResponse {
 }
 export interface LoginUser {
   client: ClientWithUser | null;
+  client_ids: string[];
   email: string;
   first_name: string;
   last_name: string;

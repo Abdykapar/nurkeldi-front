@@ -40,6 +40,8 @@ export interface PaymentSchedule {
 
 interface CInterface {
   full_name: string;
+  deal_number: string;
+  real_estate_object: string;
   phone_numbers: string[];
   manager: string;
   square_meters: number;

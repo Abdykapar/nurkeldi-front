@@ -12,13 +12,22 @@ import { getClient, type ClientWithUser } from "@/services/user.service";
 import { useAppSelector } from "@/store/hooks";
 import { ApiError } from "@/services/errors";
 
+const getClientLabel = (client: ClientWithUser) =>
+  [client.data_source?.name, client.real_estate_object].filter(Boolean).join(" · ") ||
+  client.deal_number ||
+  client.full_name;
+
 export default function ProfileGate() {
   const { t } = useTranslation();
   const router = useRouter();
   const user = useAppSelector((state) => state.auth.user);
   const status = useAppSelector((state) => state.auth.status);
-  const [clientInfo, setClientInfo] = useState<ClientWithUser | null>(null);
+  const [clients, setClients] = useState<ClientWithUser[]>([]);
+  const [activeClientId, setActiveClientId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const clientInfo =
+    clients.find((client) => client.id === (activeClientId ?? user?.client?.id)) ?? clients[0] ?? null;
 
   const menus = [
     { name: t("header.menu.about"), link: "/about" },
@@ -30,13 +39,24 @@ export default function ProfileGate() {
   ];
 
   useEffect(() => {
-    if (!user?.client) return;
+    if (!user?.client_ids?.length) return;
 
-    getClient(user.client.id)
-      .then(setClientInfo)
-      .catch((err) => {
-        setError(err instanceof ApiError ? err.statusText : t("profile.loadError"));
-      });
+    let cancelled = false;
+
+    // allSettled so one client failing to load doesn't hide the others.
+    Promise.allSettled(user.client_ids.map(getClient)).then((results) => {
+      if (cancelled) return;
+
+      const failed = results.find((result) => result.status === "rejected");
+      setClients(results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : [])));
+      setError(
+        failed ? (failed.reason instanceof ApiError ? failed.reason.statusText : t("profile.loadError")) : null
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [user, t]);
 
   useEffect(() => {
@@ -64,6 +84,26 @@ export default function ProfileGate() {
         </div>
 
         {error && <p className="text-center text-red-600 mb-4">{error}</p>}
+
+        {clients.length > 1 && (
+          <div className="flex gap-2 overflow-x-auto pb-2 mb-6">
+            {clients.map((client) => (
+              <button
+                key={client.id}
+                type="button"
+                aria-pressed={client.id === clientInfo?.id}
+                onClick={() => setActiveClientId(client.id)}
+                className={`shrink-0 h-12 px-6 rounded-[30px] whitespace-nowrap cursor-pointer transition-all duration-300 ${
+                  client.id === clientInfo?.id
+                    ? "bg-(--color-red) text-white"
+                    : "bg-(--color-gray) text-(--color-black) hover:bg-gray-300"
+                }`}
+              >
+                {getClientLabel(client)}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="flex flex-col gap-6">

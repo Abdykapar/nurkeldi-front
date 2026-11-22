@@ -165,9 +165,9 @@ export default function Main() {
 
       <AboutUs data={data?.about} readMore={true} />
       <Objects data={data?.buildings ?? []} />
-      <News data={newsOnly ?? []} />
-      <AdditionalInfo data={additionalInfo ?? []} />
-      <Feedback data={data?.reviews ?? []} />
+      {!!newsOnly?.length && <News data={newsOnly} />}
+      {!!additionalInfo?.length && <AdditionalInfo data={additionalInfo} />}
+      {!!data?.reviews?.length && <Feedback data={data.reviews} />}
       {/* <FAQ /> */}
       <Contact data={data} />
       <Footer data={data} />

@@ -82,18 +82,21 @@ export default function AboutPage() {
         <BuildingAwards
           data={data?.awards ?? []}
           title={t("building.awards.title")}
+          document
         />
       )}
       {(data?.licenses?.length ?? 0) > 0 && (
         <BuildingAwards
           data={data?.licenses ?? []}
           title={t("building.licenses.title")}
+          document
         />
       )}
       {(data?.certificates?.length ?? 0) > 0 && (
         <BuildingAwards
           data={data?.certificates ?? []}
           title={t("building.certificates.title")}
+          document
         />
       )}
       <Contact data={contact} />

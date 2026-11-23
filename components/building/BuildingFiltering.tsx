@@ -3,7 +3,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Button from "@mui/material/Button";
-import Slider from "@mui/material/Slider";
 import Pagination from "@mui/material/Pagination";
 import { styled } from "@mui/material/styles";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -38,7 +37,6 @@ const FilterBtn = styled(Button)<{ active?: boolean }>(({ active }) => ({
 /* ─── Constants ──────────────────────────────────────────────────────────── */
 
 const PER_PAGE = 8;
-const MAX_PRICE = 10_000_000;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
@@ -50,8 +48,6 @@ export default function BuildingFiltering({
   const { t } = useTranslation();
   const [rooms, setRooms] = useState<string>("all");
   const [block, setBlock] = useState<string>("all");
-  const [price, setPrice] = useState<number>(MAX_PRICE);
-  const [appliedPrice, setAppliedPrice] = useState<number>(MAX_PRICE);
   const [page, setPage] = useState(1);
   const [filterOptions, setFilterOptions] = useState<any>(null);
   const [apartments, setApartments] = useState<ApartmentInterface[]>([]);
@@ -72,29 +68,24 @@ export default function BuildingFiltering({
   //   { label: t("building.filtering.blockShort.v"), value: "v" }
   // ];
 
-  const formatPrice = (val: number) => val.toLocaleString("ru-RU");
-
   useEffect(() => {
     if (!buildingId) return;
     apartmentsList({
       data_source: buildingId,
       room: rooms !== "all" ? Number(rooms) : undefined,
       block: block !== "all" ? block : undefined,
-      max_price: appliedPrice,
       limit: PER_PAGE,
       offset: (page - 1) * PER_PAGE,
     }).then((res) => {
       setApartments(res.results);
       setCount(res.count);
     });
-  }, [buildingId, rooms, block, appliedPrice, page]);
+  }, [buildingId, rooms, block, page]);
 
   useEffect(() => {
     if (!buildingId) return;
     apartmentsFilterOptions({ data_source: buildingId }).then((res: any) => {
       setFilterOptions(res);
-      setPrice(res.max_price ?? MAX_PRICE);
-      setAppliedPrice(res.max_price ?? MAX_PRICE);
     });
   }, [buildingId]);
 
@@ -131,13 +122,6 @@ export default function BuildingFiltering({
   const handleClear = () => {
     setRooms("all");
     setBlock("all");
-    setPrice(filterOptions?.max_price ?? MAX_PRICE);
-    setAppliedPrice(filterOptions?.max_price ?? MAX_PRICE);
-    setPage(1);
-  };
-
-  const handleFilter = () => {
-    setAppliedPrice(price);
     setPage(1);
   };
 
@@ -156,7 +140,7 @@ export default function BuildingFiltering({
           {t("building.filtering.filterLabel")}
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-x-10 gap-y-4 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-x-10 gap-y-4 items-start">
           {/* Rooms */}
           <div>
             <p className="text-sm text-gray-500 mb-2">
@@ -194,36 +178,6 @@ export default function BuildingFiltering({
               ))}
             </div>
           </div>
-
-          {/* Price */}
-          <div>
-            <div className="flex justify-between items-center mb-1">
-              <p className="text-sm text-gray-500">
-                {t("building.filtering.price")}
-              </p>
-              <p className="text-sm font-medium">
-                {t("building.filtering.upTo", { price: formatPrice(price) })}
-              </p>
-            </div>
-            <Slider
-              value={price}
-              min={0}
-              max={filterOptions?.max_price ?? MAX_PRICE}
-              step={50_000}
-              onChange={(_, val) => setPrice(val as number)}
-              sx={{
-                color: "#E31E24",
-                "& .MuiSlider-thumb": {
-                  width: 18,
-                  height: 18,
-                  "&:hover, &.Mui-focusVisible": {
-                    boxShadow: "0 0 0 8px rgba(227,30,36,0.16)",
-                  },
-                },
-                "& .MuiSlider-rail": { opacity: 0.3 },
-              }}
-            />
-          </div>
         </div>
 
         {/* Footer */}
@@ -247,22 +201,6 @@ export default function BuildingFiltering({
               }}
             >
               {t("building.filtering.clear")}
-            </Button>
-            <Button
-              variant="contained"
-              onClick={handleFilter}
-              disableRipple
-              sx={{
-                backgroundColor: "#E31E24",
-                color: "#fff",
-                borderRadius: 20,
-                paddingX: 4,
-                textTransform: "none",
-                fontWeight: 500,
-                "&:hover": { backgroundColor: "#c9191f" },
-              }}
-            >
-              {t("building.filtering.search")}
             </Button>
           </div>
         </div>
@@ -325,7 +263,8 @@ export default function BuildingFiltering({
 function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
   const { t } = useTranslation();
   const formatNum = (n: number) => n.toLocaleString("ru-RU");
-  const images = apt.photo?.file ? [apt.photo.file] : ["/general-block.png"];
+  const firstImage = apt.apartment_layout?.images?.[0]?.file;
+  const images = firstImage ? [firstImage] : [];
   const roomLabel = t(`building.filtering.rooms.${apt.room}`, {
     defaultValue: String(apt.room),
   });
@@ -337,24 +276,28 @@ function ApartmentCard({ apt }: { apt: ApartmentInterface }) {
     <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col bg-[#EEEFF2]">
       {/* Image slider */}
       <div className="w-full h-50  [&_.swiper]:h-full [&_.swiper-pagination-bullet]:bg-white [&_.swiper-pagination-bullet-active]:opacity-100 [&_.swiper-pagination-bullet]:opacity-40 [&_.swiper-pagination]:bottom-2">
-        <Swiper
-          modules={[SwiperPagination]}
-          pagination={{ clickable: true }}
-          loop={images.length > 1}
-          className="h-full"
-        >
-          {images.map((src, i) => (
-            <SwiperSlide key={i}>
-              <div className="relative w-full h-full">
-                <img
-                  src={src}
-                  alt={t("building.filtering.planAlt", { index: i + 1 })}
-                  className="absolute inset-0 w-full h-full object-contain p-2"
-                />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        {images.length === 0 ? (
+          <div className="w-full h-full bg-[#EEEFF2]" />
+        ) : (
+          <Swiper
+            modules={[SwiperPagination]}
+            pagination={{ clickable: true }}
+            loop={images.length > 1}
+            className="h-full"
+          >
+            {images.map((src, i) => (
+              <SwiperSlide key={i}>
+                <div className="relative w-full h-full">
+                  <img
+                    src={src}
+                    alt={t("building.filtering.planAlt", { index: i + 1 })}
+                    className="absolute inset-0 w-full h-full object-contain p-2"
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        )}
       </div>
 
       {/* Details */}

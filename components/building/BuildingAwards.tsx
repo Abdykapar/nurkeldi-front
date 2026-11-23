@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 
-export default function BuildingAwards({ data, title }: any) {
+export default function BuildingAwards({ data, title, document = false }: any) {
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
@@ -25,8 +25,16 @@ export default function BuildingAwards({ data, title }: any) {
         {data.map((item: any, i: number) => (
           <SwiperSlide key={i}>
             <div>
-              <div className="relative w-full h-40 rounded-xl overflow-hidden">
-                <img src={item.file} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <div
+                className={`relative w-full rounded-xl overflow-hidden ${
+                  document ? "aspect-[210/297] bg-white border border-gray-200" : "h-40"
+                }`}
+              >
+                <img
+                  src={item.file}
+                  alt=""
+                  className={`absolute inset-0 w-full h-full ${document ? "object-contain" : "object-cover"}`}
+                />
               </div>
               {/* <p className="mt-2 text-sm text-gray-700">{item.label}</p> */}
             </div>

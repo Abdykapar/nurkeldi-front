@@ -15,13 +15,27 @@ export default function ProfileInfo({ data }: { data: ClientWithUser | null }) {
     Math.min((totalPaid / (data?.total_amount ?? 1)) * 100, 100).toFixed(2),
   );
 
+  const now = new Date();
+  const toMonthKey = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const findScheduleAmount = (monthKey: string) =>
+    data?.payment_schedules?.find(
+      (schedule) => schedule.payment_date?.slice(0, 7) === monthKey,
+    )?.amount_income;
+  const monthlyPayment =
+    findScheduleAmount(toMonthKey(now)) ||
+    data?.monthly_payment ||
+    findScheduleAmount(
+      toMonthKey(new Date(now.getFullYear(), now.getMonth() - 1, 1)),
+    );
+
   const fields = [
     { label: t("profile.info.fullName"), value: data?.full_name },
     { label: t("profile.info.area"), value: data?.square_meters },
     { label: t("profile.info.complex"), value: data?.data_source?.name },
     {
       label: t("profile.info.monthlyPayment"),
-      value: data?.monthly_payment?.toLocaleString(),
+      value: monthlyPayment?.toLocaleString(),
     },
     {
       label: t("profile.info.cost"),

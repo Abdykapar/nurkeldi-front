@@ -164,7 +164,7 @@ export default function Main() {
       </div>
 
       <AboutUs data={data?.about} readMore={true} />
-      <Objects data={data?.buildings ?? []} />
+      <Objects />
       {!!newsOnly?.length && <News data={newsOnly} />}
       {!!additionalInfo?.length && <AdditionalInfo data={additionalInfo} />}
       {!!data?.reviews?.length && <Feedback data={data.reviews} />}

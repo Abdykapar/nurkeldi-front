@@ -117,8 +117,24 @@ export async function getWebsiteAbout(lang: string): Promise<AboutResponse> {
   return apiFetch(`website/about/${lang ? "?lang=" + lang : ""}`);
 }
 
-export async function getWebsiteBuildings(): Promise<BuildingListItem[]> {
-  return apiFetch(`website/buildings/`);
+export interface PaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
+export async function getWebsiteBuildings(params: {
+  limit: number;
+  offset: number;
+  lang?: string;
+}): Promise<PaginatedResponse<BuildingListItem>> {
+  const query = new URLSearchParams({
+    limit: String(params.limit),
+    offset: String(params.offset),
+  });
+  if (params.lang) query.set("lang", params.lang);
+  return apiFetch(`website/buildings/?${query.toString()}`);
 }
 export async function getWebsiteBuildingById(id: string, lang: string): Promise<BuildingDetail> {
   return apiFetch(`website/buildings/${id}/${lang ? "?lang=" + lang : ""}`);

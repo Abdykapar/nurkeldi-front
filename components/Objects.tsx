@@ -1,7 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Pagination from "@mui/material/Pagination";
 import BlackButton from "./buttons/BlackButton";
 import { useTranslation } from "react-i18next";
+import {
+  BuildingListItem,
+  getWebsiteBuildings,
+} from "@/services/website.service";
 
 function ObjectCard({
   title,
@@ -62,8 +67,39 @@ function ObjectCard({
   );
 }
 
-export default function Objects({ data }: any) {
-  const { t } = useTranslation();
+const PAGE_SIZE = 9;
+
+export default function Objects() {
+  const { t, i18n } = useTranslation();
+  const [data, setData] = useState<BuildingListItem[]>([]);
+  const [count, setCount] = useState(0);
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    let cancelled = false;
+    getWebsiteBuildings({
+      limit: PAGE_SIZE,
+      offset: (page - 1) * PAGE_SIZE,
+      lang: i18n.language,
+    })
+      .then((res) => {
+        if (cancelled) return;
+        setData(res?.results ?? []);
+        setCount(res?.count ?? 0);
+      })
+      .catch((err) => console.error("Failed to load buildings", err));
+    return () => {
+      cancelled = true;
+    };
+  }, [page, i18n.language]);
+
+  const totalPages = Math.ceil(count / PAGE_SIZE);
+
+  const handlePageChange = (_: React.ChangeEvent<unknown>, p: number) => {
+    setPage(p);
+    document.getElementById("objects")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="max-w-330 mx-auto mt-20 md:mt-43 px-4 md:px-0" id="objects">
       <h2 className="text-(--color-red) text-[24px] md:text-[32px] font-medium text-center uppercase">
@@ -89,6 +125,34 @@ export default function Objects({ data }: any) {
           />
         ))}
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center mt-10">
+          <Pagination
+            count={totalPages}
+            page={page}
+            onChange={handlePageChange}
+            sx={{
+              "& .MuiPaginationItem-root": {
+                color: "#333",
+                fontSize: 15,
+              },
+              "& .MuiPaginationItem-root.Mui-selected": {
+                backgroundColor: "transparent",
+                color: "#E31E24",
+                fontWeight: 700,
+              },
+              "& .MuiPaginationItem-root:hover": {
+                backgroundColor: "transparent",
+                color: "#E31E24",
+              },
+            }}
+            hidePrevButton
+            hideNextButton
+            shape="rounded"
+          />
+        </div>
+      )}
     </div>
   );
 }
